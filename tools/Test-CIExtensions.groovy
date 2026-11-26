@@ -74,6 +74,19 @@ try {
         menu
     }
     def tests = [
+        ABBA_SMOKE_OK: {
+            def menu = extension('ABBA')
+            onFx {
+                assert menu.items.any { it.text == 'Load Atlas Annotations into Open Image' && it.onAction != null }:
+                    'ABBA atlas import action is missing'
+                def scripts = menu.items.find { it.text == 'Scripts' }
+                ['Code snippets', 'Compute cell centroid atlas coordinates'].each { label ->
+                    assert scripts?.items?.any { it.text == label && it.onAction != null }:
+                        "ABBA did not load its bundled script menu item: $label"
+                }
+            }
+            println 'ABBA loaded its atlas import action and both bundled scripts.'
+        },
         CI_PIXEL_SMOKE_OK: {
             def menu = extension('CI Pixel Classifier')
             def data = sample('diagnostics-ci-pixel') { graphics ->

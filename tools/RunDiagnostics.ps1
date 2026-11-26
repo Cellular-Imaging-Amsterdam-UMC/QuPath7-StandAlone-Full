@@ -157,7 +157,8 @@ Test-ExpectedJar 'qupath-extension-omero' 'OMERO'
 Test-ExpectedJar 'qupath-extension-align' 'Align'
 Test-ExpectedJar 'qupath-extension-stitching' 'Stitching'
 Test-ExpectedJar 'qupath-extension-snapshots' 'Snapshots'
-Test-ExpectedJar 'qupath-extension-abba' 'ABBA'
+Test-ExpectedJar 'qupath-extension-abba' 'ABBA' 'qupath.ext.biop.abba.ABBAExtension' `
+    -Resources @('scripts/Code_snippets.groovy', 'scripts/Compute_cell_centroid_atlas_coordinates.groovy')
 Test-ExpectedJar 'qupath-extension-warpy' 'Warpy'
 
 Write-Host ""
@@ -217,7 +218,11 @@ if ($Full -and $smokeReady) {
         $output = & $console -q '-Dqupath.prefs.name=io.github.qupath/standalone-full-diagnostics' `
             script (Join-Path $repoRoot $smokeScript) | ForEach-Object { Write-Host $_; $_ }
         $exitCode = $LASTEXITCODE
-        $markers = [ordered]@{ CI_PIXEL_SMOKE_OK = 'CI Pixel Classifier'; CI_DL_SMOKE_OK = 'CI DL Segmentation' }
+        $markers = [ordered]@{
+            ABBA_SMOKE_OK = 'ABBA'
+            CI_PIXEL_SMOKE_OK = 'CI Pixel Classifier'
+            CI_DL_SMOKE_OK = 'CI DL Segmentation'
+        }
         foreach ($marker in $markers.Keys) {
             if ($output -contains $marker) {
                 Write-Check 'PASS' "$($markers[$marker]) smoke test"
