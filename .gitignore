@@ -32,3 +32,4 @@ extensions_test/spotiflow-cli-test/
 extensions_test/spotiflow-temp/
 extensions_test/cideconvolve-smoke-test/
 extensions_test/cideconvolve-smoke-test-trial*/
+/QuPathExtensions/ci-dl-library.json
