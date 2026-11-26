@@ -37,7 +37,7 @@ Close QuPath and run `.\tools\Update-CIDLSegmentation.ps1` to install the latest
 
 - `.\RunDiagnostics.cmd /quick` checks the bundle, extension JARs and local model files.
 - `.\RunDiagnostics.cmd` also imports each Python backend, reports the PyTorch version and checks CUDA availability. CPU-only systems can pass diagnostics.
-- `.\RunDiagnostics.cmd /full` additionally checks the ABBA atlas import action and both script menu items, then opens both CI extensions in QuPath using a separate preferences profile and synthetic images. It trains and checks a pixel classifier, opens the CI DL windows and runs an offline Cellpose 3 CPU prediction.
+- `.\RunDiagnostics.cmd /full` additionally checks the ABBA atlas import action and both script menu items, then opens both CI extensions in QuPath using a preferences profile specific to this bundle's location and synthetic images. It trains and checks a pixel classifier, opens the CI DL windows and runs an offline Cellpose 3 CPU prediction.
 
 The diagnostics report missing CellSAM checkpoints as warnings because they require a separate download. A failed check returns a nonzero exit code.
 

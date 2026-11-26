@@ -215,7 +215,14 @@ if ($Full -and $smokeReady) {
     $console = Join-Path $repoRoot 'QuPath-v0.7.0-Windows\QuPath-0.7.0 (console).exe'
     if (Test-Path -LiteralPath $console -PathType Leaf) {
         $env:QUPATH_BASE = $repoRoot
-        $output = & $console -q '-Dqupath.prefs.name=io.github.qupath/standalone-full-diagnostics' `
+        # The QuPath CLI loads the profile's extensions before the Groovy script starts.
+        $hasher = [Security.Cryptography.SHA256]::Create()
+        try {
+            $pathBytes = [Text.Encoding]::UTF8.GetBytes($repoRoot.ToUpperInvariant())
+            $profileId = [BitConverter]::ToString($hasher.ComputeHash($pathBytes), 0, 8).Replace('-', '').ToLowerInvariant()
+        } finally { $hasher.Dispose() }
+        $profile = "-Dqupath.prefs.name=io.github.qupath/standalone-full-diagnostics-$profileId"
+        $output = & $console -q $profile `
             script (Join-Path $repoRoot $smokeScript) | ForEach-Object { Write-Host $_; $_ }
         $exitCode = $LASTEXITCODE
         $markers = [ordered]@{
