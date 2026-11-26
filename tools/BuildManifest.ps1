@@ -62,7 +62,7 @@ $jars = Get-ChildItem -LiteralPath (Join-Path $repoRoot "QuPathExtensions\extens
     Sort-Object FullName |
     ForEach-Object { Get-FileInfoEntry $_ }
 
-$modelFolders = foreach ($rel in @("stardist_models", "cellpose_models", "instanseg_models", "spotiflow_models", "models/cellpose3", "models/cellpose-sam", "models/stardist", "models/instanseg")) {
+$modelFolders = foreach ($rel in @("stardist_models", "cellpose_models", "instanseg_models", "spotiflow_models", "models/cellpose3", "models/cellpose-sam", "models/stardist", "models/instanseg", "models/microsam", "models/cellsam")) {
     $path = Join-Path $repoRoot $rel
     $files = if (Test-Path -LiteralPath $path -PathType Container) {
         Get-ChildItem -LiteralPath $path -Recurse -File -ErrorAction SilentlyContinue

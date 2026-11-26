@@ -20,3 +20,5 @@ opencv-python-headless==4.12.0.88
 pyqtgraph==0.14.0
 superqt
 seaborn==0.13.2
+micro-sam==1.8.14
+cellSAM @ git+https://github.com/vanvalenlab/cellSAM.git@362a8e521bcd7313d5cb280bcd4cfc12977c1e9f

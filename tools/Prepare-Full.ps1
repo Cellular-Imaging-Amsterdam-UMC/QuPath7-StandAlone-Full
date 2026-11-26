@@ -46,4 +46,23 @@ foreach ($model in $expected.Keys) {
     }
     if ((Get-Item -LiteralPath $file).Length -ne $expected[$model]) { throw "Unexpected size for $file." }
 }
+$microDirectory = (New-Item -ItemType Directory -Force (Join-Path $root 'models/microsam')).FullName
+$micro = Join-Path $microDirectory 'vit_b_lm.pt'
+$hash = 'ffe862fa5b58d78375506041faf0eb3927ced5b5391e8be383e6d7ac07aed924'
+if (-not (Test-Path -LiteralPath $micro -PathType Leaf)) {
+    $upstream = 'https://uk1s3.embassy.ebi.ac.uk/public-datasets/bioimage.io/diplomatic-bug/1.2/files/vit_b.pt'
+    & curl.exe -fLsS --connect-timeout 15 --max-time 180 $upstream --output "$micro.partial"
+    if ($LASTEXITCODE -ne 0) {
+        $mirror = 'https://huggingface.co/amorsi/micro-sam-vit-b-lm/resolve/main/model.pt'
+        & curl.exe -fLsS --connect-timeout 15 --max-time 180 $mirror --output "$micro.partial"
+    }
+    if ($LASTEXITCODE -ne 0 -or (Get-FileHash -LiteralPath "$micro.partial").Hash -ne $hash) {
+        throw 'Could not download the verified µSAM light microscopy checkpoint.'
+    }
+    Move-Item -LiteralPath "$micro.partial" -Destination $micro
+}
+if ((Get-FileHash -LiteralPath $micro).Hash -ne $hash) {
+    throw "Unexpected checkpoint checksum for $micro."
+}
+& (Join-Path $PSScriptRoot 'Update-QuPathExtensions.ps1')
 Write-Host '[PASS] Runtime and local model caches prepared.'

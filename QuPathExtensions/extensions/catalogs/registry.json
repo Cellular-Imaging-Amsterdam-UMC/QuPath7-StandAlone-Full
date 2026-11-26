@@ -14,7 +14,7 @@
         },
         {
           "name": "QuPath OMERO extension",
-          "installedVersion": "v0.2.4",
+          "installedVersion": "v0.2.6",
           "optionalDependenciesInstalled": true
         },
         {

@@ -12,6 +12,8 @@ Extract the ZIP and run **RunQuPath7.0.cmd**. Open **Extensions → CI Deep Lear
 | StarDist-QP | `stardist_models` |
 | InstanSeg | `models/instanseg` |
 | Spotiflow | `spotiflow_models/models` |
+| µSAM | `models/microsam/vit_b_lm.pt` |
+| CellSAM | Place your DeepCell checkpoint in `models/cellsam` or browse to it in Prediction. |
 
 The environment uses Cellpose 4 and the namespaced `cellpose3_legacy` package. It also includes DINOv3, Transformers, and the original CI-Deconvolve backend. The legacy BIOP scripts use a wrapper that selects Cellpose 3 in the shared environment. The bundled PyTorch supports CPU and CUDA.
 
@@ -25,7 +27,7 @@ The private repository contains the configuration, scripts and extension JARs. P
 .\createzip\createzip.ps1 -OutputPath .\dist\QuPath7-StandAlone-Full-Windows.zip
 ```
 
-The build script uses 7-Zip, generates the manifest and verifies the archive. Preparation downloads the two CellposeDINO checkpoints if they are missing. The ZIP includes the checkpoints.
+The build script uses 7-Zip, generates the manifest and verifies the archive. Preparation installs the three pinned QuPath extension updates and downloads the CellposeDINO and µSAM checkpoints if they are missing. CellSAM needs an authorized checkpoint from [DeepCell](https://users.deepcell.org/).
 
 ## Update CI DL Segmentation
 
