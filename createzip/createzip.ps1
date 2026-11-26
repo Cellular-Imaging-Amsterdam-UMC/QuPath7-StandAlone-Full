@@ -36,6 +36,7 @@ $requiredPaths = @(
     "models\stardist\SD_Nuclei_Versatile\config.json",
     "models\instanseg\single_channel_nuclei\instanseg.pt",
     "models\microsam\vit_b_lm.pt",
+    "models\microsam\vit_t_lm.pt",
     "spotiflow_models\models\general\best.pt",
     "QuPath-v0.7.0-Windows\QuPath-0.7.0.exe",
     "QuPath-v0.7.0-Windows\QuPath-0.7.0 (console).exe",

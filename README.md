@@ -12,7 +12,7 @@ Extract the ZIP and run **RunQuPath7.0.cmd**. Open **Extensions → CI Deep Lear
 | StarDist-QP | `stardist_models` |
 | InstanSeg | `models/instanseg` |
 | Spotiflow | `spotiflow_models/models` |
-| µSAM | `models/microsam/vit_b_lm.pt` |
+| µSAM | `models/microsam/vit_b_lm.pt` and `vit_t_lm.pt` |
 | CellSAM | Place your DeepCell checkpoint in `models/cellsam` or browse to it in Prediction. |
 
 The environment uses Cellpose 4 and the namespaced `cellpose3_legacy` package. It also includes DINOv3, Transformers, and the original CI-Deconvolve backend. The legacy BIOP scripts use a wrapper that selects Cellpose 3 in the shared environment. The bundled PyTorch supports CPU and CUDA.
