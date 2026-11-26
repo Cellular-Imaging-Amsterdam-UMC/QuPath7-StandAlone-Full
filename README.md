@@ -1,0 +1,40 @@
+# QuPath 7 Standalone Full for Windows
+
+This bundle combines QuPath 0.7.0, the existing portable extensions and scripts, CI DL Segmentation, and a shared Python 3.12 runtime. It has a dedicated QuPath preferences profile and includes the checkpoints for offline use.
+
+Extract the ZIP and run **RunQuPath7.0.cmd**. Open **Extensions → CI Deep Learning Segmentation → Prediction** or **Training**.
+
+| Backend | Local checkpoints |
+| --- | --- |
+| Cellpose 3.x | `models/cellpose3` |
+| Cellpose-SAM 4+ | `models/cellpose-sam` with `cpsam_v2`, `cpsam`, `cpdino`, and `cpdino-vitb` |
+| StarDist PyTorch | `models/stardist` |
+| StarDist-QP | `stardist_models` |
+| InstanSeg | `models/instanseg` |
+| Spotiflow | `spotiflow_models/models` |
+
+The environment uses Cellpose 4 and the namespaced `cellpose3_legacy` package. It also includes DINOv3, Transformers, and the original CI-Deconvolve backend. The legacy BIOP scripts use a wrapper that selects Cellpose 3 in the shared environment. The bundled PyTorch supports CPU and CUDA.
+
+## Rebuild locally
+
+The private repository contains the configuration, scripts and extension JARs. Populate the local QuPath binaries, Python environment and checkpoints before building a ZIP.
+
+```powershell
+.\tools\Prepare-Full.ps1 -BaseStandalone 'C:\rahoebe\QuPath7-StandAlone' -CiSegmentation 'C:\rahoebe\Python\cisegmentation'
+.\RunQuPath7.0.cmd --bootstrap-only
+.\createzip\createzip.ps1 -OutputPath .\dist\QuPath7-StandAlone-Full-Windows.zip
+```
+
+The build script uses 7-Zip, generates the manifest and verifies the archive. Preparation downloads the two CellposeDINO checkpoints if they are missing. The ZIP includes the checkpoints.
+
+## Update CI DL Segmentation
+
+Close QuPath and run `.\tools\Update-CIDLSegmentation.ps1` to install the latest release. Use `-Version` to select a release or `-JarPath` to install a local build. A GitHub Actions workflow checks daily and on demand for a new public release and updates the bundled JAR in this private repository. Offline QuPath startup uses the JAR already included.
+
+## Model documentation
+
+- [CI DL Segmentation workflows](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-dl-segmentation)
+- [Cellpose model options and license information](https://github.com/MouseLand/cellpose)
+- [DINOv3 license](https://github.com/facebookresearch/dinov3/blob/main/LICENSE.md)
+- [InstanSeg model and training documentation](https://instanseg.github.io/instanseg/)
+- [QuPath StarDist documentation](https://qupath.readthedocs.io/en/stable/docs/deep/stardist.html)

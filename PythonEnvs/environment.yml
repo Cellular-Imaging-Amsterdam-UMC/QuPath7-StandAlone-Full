@@ -1,0 +1,10 @@
+name: qupath-full
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - git
+  - setuptools
+  - wheel
+

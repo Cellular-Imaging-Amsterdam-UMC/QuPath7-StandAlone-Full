@@ -1,0 +1,149 @@
+param(
+    [string]$OutputPath = "",
+    [switch]$DryRun,
+    [string]$SevenZipPath = ""
+)
+
+$ErrorActionPreference = "Stop"
+$repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
+$repoParent = Split-Path -Parent $repoRoot
+$rootName = Split-Path -Leaf $repoRoot
+
+if ([string]::IsNullOrWhiteSpace($OutputPath)) {
+    $stamp = Get-Date -Format "yyyyMMdd_HHmmss"
+    $OutputPath = Join-Path $PSScriptRoot ("{0}_portable_{1}.zip" -f $rootName, $stamp)
+} elseif (-not [IO.Path]::IsPathRooted($OutputPath)) {
+    $OutputPath = Join-Path (Get-Location).Path $OutputPath
+}
+$OutputPath = [IO.Path]::GetFullPath($OutputPath)
+if ([IO.Path]::GetExtension($OutputPath) -ne ".zip") {
+    throw "OutputPath must end in .zip: $OutputPath"
+}
+if (Test-Path -LiteralPath $OutputPath) {
+    throw "Output ZIP already exists: $OutputPath"
+}
+
+$requiredPaths = @(
+    "RunQuPath7.0.cmd",
+    "RunDiagnostics.cmd",
+    "tools\FullEnvironment.cmd",
+    "PythonEnvs\requirements-models.txt",
+    "models\cellpose-sam\cpsam_v2",
+    "models\cellpose-sam\cpsam",
+    "models\cellpose-sam\cpdino",
+    "models\cellpose-sam\cpdino-vitb",
+    "models\cellpose3\cyto3",
+    "models\stardist\SD_Nuclei_Versatile\config.json",
+    "models\instanseg\single_channel_nuclei\instanseg.pt",
+    "spotiflow_models\models\general\best.pt",
+    "QuPath-v0.7.0-Windows\QuPath-0.7.0.exe",
+    "QuPath-v0.7.0-Windows\QuPath-0.7.0 (console).exe",
+    "QuPathPrefs\QuPathPlus.xml",
+    "QuPathPrefs\BootstrapAndImportPrefs.groovy",
+    "QuPathExtensions\extensions",
+    "QuPathSharedScripts\README.md",
+    "PythonEnvs\qupathenv\python.exe",
+    "PythonEnvs\requirements-cuda.txt",
+    "PythonEnvs\requirements-cpu.txt",
+    "tools\RunDiagnostics.ps1",
+    "tools\CheckExtensionCatalog.ps1",
+    "tools\BuildManifest.ps1"
+)
+$ciDl = @(Get-ChildItem -LiteralPath (Join-Path $repoRoot 'QuPathExtensions/extensions') -File |
+    Where-Object Name -match '^qupath-ci-dl-segmentation-[0-9]+\.[0-9]+\.[0-9]+\.jar$')
+if ($ciDl.Count -ne 1) { throw 'Install exactly one CI DL Segmentation JAR before packaging.' }
+$requiredPaths += "QuPathExtensions\extensions\$($ciDl[0].Name)"
+$missing = foreach ($relativePath in $requiredPaths) {
+    if (-not (Test-Path -LiteralPath (Join-Path $repoRoot $relativePath))) { $relativePath }
+}
+if ($missing) {
+    throw "Cannot create portable ZIP. Required paths are missing:`n  $($missing -join "`n  ")"
+}
+
+if ([string]::IsNullOrWhiteSpace($SevenZipPath)) {
+    $candidates = @(
+        (Get-Command 7z.exe, 7za.exe -CommandType Application -ErrorAction SilentlyContinue).Source
+        (Join-Path $repoRoot "tools\7zip\7z.exe")
+        (Join-Path $repoRoot "tools\7-Zip\7z.exe")
+        (Join-Path $PSScriptRoot "7z.exe")
+        (Join-Path $env:ProgramFiles "7-Zip\7z.exe")
+        if (${env:ProgramFiles(x86)}) { Join-Path ${env:ProgramFiles(x86)} "7-Zip\7z.exe" }
+    )
+    $SevenZipPath = $candidates | Where-Object { $_ -and (Test-Path -LiteralPath $_ -PathType Leaf) } | Select-Object -First 1
+}
+if (-not $SevenZipPath -or -not (Test-Path -LiteralPath $SevenZipPath -PathType Leaf)) {
+    throw "7-Zip was not found. Install it or pass -SevenZipPath with the path to 7z.exe."
+}
+$SevenZipPath = (Resolve-Path -LiteralPath $SevenZipPath).Path
+
+# Keep the existing release exclusions. Apply bytecode exclusions at every depth.
+$excludedPaths = @(
+    ".git", ".gitignore", "createzip", "dist", "releases_zips", "QuPath-Course.zip", "spotiflow_cache",
+    "PythonEnvs\cellpose3_spotiflow",
+    "extensions_test\qupath-extension-smoke-project", "extensions_test\spotiflow-cli-test",
+    "extensions_test\spotiflow-temp", "extensions_test\cideconvolve-smoke-test",
+    "extensions_test\cideconvolve-smoke-test-trial*", "extensions_test\segmentation_extension_montage.png",
+    "extensions_test\cideconvolve_extension_montage.png"
+)
+$exclusions = @($excludedPaths | ForEach-Object { "-x!$rootName\$_" })
+$exclusions += @("-xr!__pycache__", "-xr!*.pyc", "-xr!*.pyo", "-xr!$rootName\PythonEnvs\qupathenv\*.pdb", "-x!$rootName\spotiflow_models\models\*.zip")
+
+Write-Host "[INFO] Repository : $repoRoot"
+Write-Host "[INFO] Output ZIP : $OutputPath"
+Write-Host "[INFO] 7-Zip      : $SevenZipPath (ZIP, Deflate, level 3)"
+if ($DryRun) {
+    Write-Host "[DRYRUN] Required paths and 7-Zip verified."
+    exit 0
+}
+
+$outputDir = Split-Path -Parent $OutputPath
+if (-not (Test-Path -LiteralPath $outputDir -PathType Container)) {
+    New-Item -ItemType Directory -Path $outputDir | Out-Null
+}
+$partial = Join-Path $outputDir (([guid]::NewGuid()).ToString("N") + ".partial.zip")
+$parentPrefix = $repoParent.TrimEnd('\') + '\'
+if ($partial.StartsWith($repoRoot + '\', [StringComparison]::OrdinalIgnoreCase)) {
+    $exclusions += "-x!$($partial.Substring($parentPrefix.Length))"
+}
+
+& powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $repoRoot "tools\BuildManifest.ps1")
+if ($LASTEXITCODE -ne 0) { throw "Manifest generation failed with exit code $LASTEXITCODE" }
+
+try {
+    Push-Location -LiteralPath $repoParent
+    try {
+        & $SevenZipPath a -tzip -mm=Deflate -mx=3 -mmt=on -bt $partial @exclusions -- $rootName
+        if ($LASTEXITCODE -ne 0) { throw "7-Zip creation failed with exit code $LASTEXITCODE" }
+    } finally {
+        Pop-Location
+    }
+
+    Write-Host "[INFO] Testing the ZIP and verifying launcher files..."
+    & $SevenZipPath t -bd -- $partial
+    if ($LASTEXITCODE -ne 0) { throw "7-Zip integrity test failed with exit code $LASTEXITCODE" }
+
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $archive = [IO.Compression.ZipFile]::OpenRead($partial)
+    try {
+        foreach ($relativePath in $requiredPaths) {
+            $entryName = "$rootName/$($relativePath.Replace('\', '/'))"
+            if ((Get-Item -LiteralPath (Join-Path $repoRoot $relativePath)).PSIsContainer) { $entryName += '/' }
+            if ($null -eq $archive.GetEntry($entryName)) {
+                throw "The ZIP is missing a required entry: $entryName"
+            }
+        }
+        $cache = $archive.Entries | Where-Object { $_.FullName -match '(^|/)__pycache__(/|$)|\.(pyc|pyo)$' } | Select-Object -First 1
+        if ($cache) { throw "The ZIP contains a Python cache entry: $($cache.FullName)" }
+    } finally {
+        $archive.Dispose()
+    }
+
+    [IO.File]::Move($partial, $OutputPath)
+} finally {
+    if (Test-Path -LiteralPath $partial -PathType Leaf) { Remove-Item -LiteralPath $partial -Force }
+}
+
+$zipFile = Get-Item -LiteralPath $OutputPath
+Write-Host ("[PASS] Created and verified {0:N1} MB ZIP: {1}" -f ($zipFile.Length / 1MB), $OutputPath)
+Write-Host "Extract the ZIP and run $rootName\RunQuPath7.0.cmd"
+

@@ -1,0 +1,34 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+PythonEnvs/cellpose3_spotiflow/
+PythonEnvs/qupathenv/
+QuPath-v0.6.0-Windows/
+QuPath-v0.7.0-Windows/
+QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/
+releases_zips/  
+dist/
+/models/
+/cellpose_models/
+/instanseg_models/
+/stardist_models/*.pb
+/manifest.local.json
+*.partial
+
+QuPath-Course.zip
+ConvertLeicaGUI.exe
+createzip/*.zip
+createzip/*.7z
+createzip/*.exe
+createzip/output/
+
+# Local model caches and generated extension-test outputs
+spotiflow_cache/
+spotiflow_models/*
+!spotiflow_models/download.txt
+extensions_test/qupath-extension-smoke-project/
+extensions_test/spotiflow-cli-test/
+extensions_test/spotiflow-temp/
+extensions_test/cideconvolve-smoke-test/
+extensions_test/cideconvolve-smoke-test-trial*/
