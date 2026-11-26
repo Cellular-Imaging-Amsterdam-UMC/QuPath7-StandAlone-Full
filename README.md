@@ -27,7 +27,7 @@ The private repository contains the configuration, scripts and extension JARs. P
 .\createzip\createzip.ps1 -OutputPath .\dist\QuPath7-StandAlone-Full-Windows.zip
 ```
 
-The build script uses 7-Zip, generates the manifest and verifies the archive. Preparation installs the three pinned QuPath extension updates and downloads the CellposeDINO and µSAM checkpoints if they are missing. CellSAM needs an authorized checkpoint from [DeepCell](https://users.deepcell.org/).
+The build script uses 7-Zip, generates the manifest and verifies the archive. Preparation installs the three pinned QuPath extension updates and downloads the CellposeDINO and µSAM checkpoints if they are missing. For CellSAM, request access to the [official archive](https://huggingface.co/vanvalenlab/cellsam) on Hugging Face. After downloading, run `PythonEnvs\qupathenv\python.exe tools\Install-CellSAMModels.py <path-to-archive>`. The script verifies the official SHA-256 and installs the two checkpoints for offline use. The model weights have non-commercial terms.
 
 ## Update CI DL Segmentation
 

@@ -80,7 +80,7 @@ $SevenZipPath = (Resolve-Path -LiteralPath $SevenZipPath).Path
 # Keep the existing release exclusions. Apply bytecode exclusions at every depth.
 $excludedPaths = @(
     ".git", ".gitignore", "createzip", "dist", "releases_zips", "QuPath-Course.zip", "spotiflow_cache",
-    "PythonEnvs\cellpose3_spotiflow", "QuPathExtensions\ci-dl-library.json",
+    "PythonEnvs\cellpose3_spotiflow", "QuPathExtensions\ci-dl-library.json", "QuPathExtensions\ci-dl-library.json.lock", "QuPathExtensions\ci-dl-models",
     "extensions_test\qupath-extension-smoke-project", "extensions_test\spotiflow-cli-test",
     "extensions_test\spotiflow-temp", "extensions_test\cideconvolve-smoke-test",
     "extensions_test\cideconvolve-smoke-test-trial*", "extensions_test\segmentation_extension_montage.png",
