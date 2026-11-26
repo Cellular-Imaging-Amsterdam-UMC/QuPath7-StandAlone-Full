@@ -10,6 +10,7 @@ if not exist "%SCRIPT%" (
   echo         "%SCRIPT%"
   exit /b 1
 )
+if exist "%BASE%\tools\FullEnvironment.cmd" call "%BASE%\tools\FullEnvironment.cmd"
 
 set "ARGS="
 :ParseArgs

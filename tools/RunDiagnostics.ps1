@@ -43,6 +43,10 @@ function Test-RequiredPath {
     $path = Join-Path $repoRoot $RelativePath
     $exists = if ($Directory) { Test-Path -LiteralPath $path -PathType Container } else { Test-Path -LiteralPath $path -PathType Leaf }
     if ($exists) {
+        if (-not $Directory -and (Get-Item -LiteralPath $path).Length -eq 0) {
+            Add-Fail "$Label file is empty: $RelativePath"
+            return $false
+        }
         Write-Check "PASS" "$Label found: $RelativePath"
         return $true
     }
@@ -50,35 +54,50 @@ function Test-RequiredPath {
     return $false
 }
 
-function Test-NonEmptyDirectory {
-    param(
-        [string]$RelativePath,
-        [string]$Label
-    )
-    $path = Join-Path $repoRoot $RelativePath
-    if (-not (Test-Path -LiteralPath $path -PathType Container)) {
-        Add-Fail "$Label folder missing: $RelativePath"
-        return
-    }
-    $first = Get-ChildItem -LiteralPath $path -Force | Select-Object -First 1
-    if ($null -eq $first) {
-        Add-Fail "$Label folder is empty: $RelativePath"
-        return
-    }
-    Write-Check "PASS" "$Label folder has content: $RelativePath"
-}
-
 function Test-ExpectedJar {
     param(
-        [string]$Pattern,
-        [string]$Label
+        [string]$Stem,
+        [string]$Label,
+        [string]$ExtensionClass,
+        [string[]]$Resources = @()
     )
-    $matches = Get-ChildItem -LiteralPath (Join-Path $repoRoot "QuPathExtensions\extensions") -Recurse -Filter $Pattern -File -ErrorAction SilentlyContinue
-    if ($matches.Count -gt 0) {
-        Write-Check "PASS" "$Label jar found: $($matches[0].FullName.Substring($repoRoot.Length + 1))"
-    } else {
-        Add-Fail "$Label jar missing: $Pattern"
+    $pattern = '^{0}-\d+\.\d+\.\d+\.jar$' -f [regex]::Escape($Stem)
+    $jars = @(Get-ChildItem -LiteralPath (Join-Path $repoRoot 'QuPathExtensions\extensions') -Recurse `
+        -Filter "$Stem-*.jar" -File -ErrorAction SilentlyContinue | Where-Object Name -Match $pattern)
+    if ($jars.Count -eq 0) {
+        Add-Fail "$Label JAR missing ($Stem-*.jar)"
+        return
     }
+    if ($ExtensionClass) {
+        if ($jars.Count -ne 1) {
+            Add-Fail "$Label has multiple JARs: $($jars.Name -join ', ')"
+            return
+        }
+        try {
+            $jar = [IO.Compression.ZipFile]::OpenRead($jars[0].FullName)
+            try {
+                $classFile = $ExtensionClass.Replace('.', '/') + '.class'
+                $service = $jar.GetEntry('META-INF/services/qupath.lib.gui.extensions.QuPathExtension')
+                if ($null -eq $service -or $null -eq $jar.GetEntry($classFile)) {
+                    throw 'QuPath extension class or service registration missing.'
+                }
+                $reader = [IO.StreamReader]::new($service.Open())
+                try {
+                    if (($reader.ReadToEnd() -split '\r?\n').Trim() -notcontains $ExtensionClass) {
+                        throw 'QuPath extension service registration is invalid.'
+                    }
+                } finally { $reader.Dispose() }
+                foreach ($resource in $Resources) {
+                    $entry = $jar.GetEntry($resource)
+                    if ($null -eq $entry -or $entry.Length -eq 0) { throw "Missing resource $resource." }
+                }
+            } finally { $jar.Dispose() }
+        } catch {
+            Add-Fail "$Label JAR $($jars[0].Name): $($_.Exception.Message)"
+            return
+        }
+    }
+    Write-Check 'PASS' "$Label JAR: $($jars.Name -join ', ')"
 }
 
 Write-Host "========== QuPath standalone diagnostics =========="
@@ -88,6 +107,7 @@ Write-Host ""
 
 Write-Host "---- Core paths ----"
 Test-RequiredPath "RunQuPath7.0.cmd" "Launcher" | Out-Null
+Test-RequiredPath "tools\FullEnvironment.cmd" "Portable environment configuration" | Out-Null
 Test-RequiredPath "QuPath-v0.7.0-Windows\QuPath-0.7.0.exe" "QuPath GUI" | Out-Null
 Test-RequiredPath "QuPath-v0.7.0-Windows\QuPath-0.7.0 (console).exe" "QuPath console" | Out-Null
 Test-RequiredPath "QuPathPrefs\QuPathPlus.xml" "Preferences XML" | Out-Null
@@ -97,72 +117,115 @@ Test-RequiredPath "QuPathSharedScripts" "Shared scripts folder" -Directory | Out
 Test-RequiredPath "PythonEnvs\qupathenv\python.exe" "Portable Python" | Out-Null
 
 Write-Host ""
-Write-Host "---- Model folders ----"
-Test-NonEmptyDirectory "stardist_models" "StarDist models"
-Test-NonEmptyDirectory "cellpose_models" "Cellpose models"
-Test-NonEmptyDirectory "instanseg_models" "InstanSeg models"
-Test-NonEmptyDirectory "spotiflow_models\models\general" "Spotiflow general model"
+Write-Host '---- CI DL Segmentation offline models ----'
+Test-RequiredPath 'models\cellpose3\cyto3' 'Cellpose 3 cyto3' | Out-Null
+foreach ($model in @('cpsam_v2', 'cpsam', 'cpdino', 'cpdino-vitb')) {
+    Test-RequiredPath "models\cellpose-sam\$model" "Cellpose-SAM $model" | Out-Null
+}
+foreach ($file in @('SD_Nuclei_Versatile.pt', 'config.json', 'thresholds.json')) {
+    Test-RequiredPath "models\stardist\SD_Nuclei_Versatile\$file" 'StarDist PyTorch nuclei model' | Out-Null
+}
+Test-RequiredPath 'stardist_models\dsb2018_heavy_augment.pb' 'StarDist-QP nuclei model' | Out-Null
+Test-RequiredPath 'models\instanseg\single_channel_nuclei\instanseg.pt' 'InstanSeg single-channel nuclei model' | Out-Null
+foreach ($file in @('best.pt', 'config.yaml')) {
+    Test-RequiredPath "spotiflow_models\models\general\$file" 'Spotiflow general model' | Out-Null
+}
+Test-RequiredPath 'models\microsam\vit_b_lm.pt' 'microSAM ViT-B checkpoint' | Out-Null
+Test-RequiredPath 'models\microsam\vit_t_lm.pt' 'microSAM ViT-Tiny checkpoint' | Out-Null
+foreach ($model in @('cellsam_general', 'cellsam_extra')) {
+    $path = "models\cellsam\$model.pt"
+    $checkpoint = Get-Item -LiteralPath (Join-Path $repoRoot $path) -ErrorAction SilentlyContinue
+    if ($checkpoint -and -not $checkpoint.PSIsContainer -and $checkpoint.Length -gt 0) {
+        Write-Check 'PASS' "CellSAM checkpoint found: $path"
+    } else {
+        Add-Warn "Optional CellSAM checkpoint is missing or empty: $path (see the CellSAM installation steps in README.md)."
+    }
+}
 
 Write-Host ""
 Write-Host "---- Extension jars ----"
-Test-ExpectedJar "qupath-extension-stardist-0.6.0.jar" "StarDist"
-Test-ExpectedJar "qupath-ci-pixel-classifier-0.3.2.jar" "CI Pixel Classifier"
-Test-ExpectedJar "qupath-extension-cellpose-0.12.1.jar" "Cellpose"
-Test-ExpectedJar "qupath-extension-instanseg-0.1.7.jar" "InstanSeg"
-Test-ExpectedJar "qupath-extension-spotiflow-0.4.1.jar" "Spotiflow"
-Test-ExpectedJar "qupath-extension-cideconvolve-0.4.0.jar" "CI-Deconvolve"
-Test-ExpectedJar "qupath-extension-omero-0.2.4.jar" "OMERO"
-Test-ExpectedJar "qupath-extension-align-0.5.0.jar" "Align"
-Test-ExpectedJar "qupath-extension-stitching-0.2.1.jar" "Stitching"
-Test-ExpectedJar "qupath-extension-snapshots-0.1.0.jar" "Snapshots"
-Test-ExpectedJar "qupath-extension-abba-0.5.0.jar" "ABBA"
-Test-ExpectedJar "qupath-extension-warpy-0.5.0.jar" "Warpy"
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+Test-ExpectedJar 'qupath-ci-dl-segmentation' 'CI DL Segmentation' 'qupath.ext.cidl.CiDeepLearningExtension' `
+    -Resources @('qupath/ext/cidl/backend.py', 'qupath/ext/cidl/workspace.css')
+Test-ExpectedJar 'qupath-ci-pixel-classifier' 'CI Pixel Classifier' 'qupath.ext.cipixel.CiPixelClassifierExtension'
+Test-ExpectedJar 'qupath-extension-stardist' 'StarDist'
+Test-ExpectedJar 'qupath-extension-cellpose' 'Cellpose'
+Test-ExpectedJar 'qupath-extension-instanseg' 'InstanSeg'
+Test-ExpectedJar 'qupath-extension-spotiflow' 'Spotiflow'
+Test-ExpectedJar 'qupath-extension-cideconvolve' 'CI-Deconvolve'
+Test-ExpectedJar 'qupath-extension-omero' 'OMERO'
+Test-ExpectedJar 'qupath-extension-align' 'Align'
+Test-ExpectedJar 'qupath-extension-stitching' 'Stitching'
+Test-ExpectedJar 'qupath-extension-snapshots' 'Snapshots'
+Test-ExpectedJar 'qupath-extension-abba' 'ABBA'
+Test-ExpectedJar 'qupath-extension-warpy' 'Warpy'
 
 Write-Host ""
-Write-Host "---- Smoke-test readiness ----"
-Test-RequiredPath "extensions_test\ci_pixel_classifier_test.cmd" "CI Pixel Classifier smoke-test launcher" | Out-Null
-Test-RequiredPath "extensions_test\Test_ci_pixel_classifier.groovy" "CI Pixel Classifier smoke-test script" | Out-Null
-Test-RequiredPath "extensions_test\extensions_test.cmd" "Segmentation smoke-test launcher" | Out-Null
-Test-RequiredPath "extensions_test\Test_segmentation_extensions.groovy" "Segmentation smoke-test script" | Out-Null
-Test-RequiredPath "extensions_test\cideconvolve_test.cmd" "CI-Deconvolve smoke-test launcher" | Out-Null
-Test-RequiredPath "extensions_test\Test_cideconvolve_extension.groovy" "CI-Deconvolve smoke-test script" | Out-Null
-Test-RequiredPath "extensions_test\lipids.ome.tif" "Segmentation test image" | Out-Null
-Test-RequiredPath "extensions_test\DNAcropSmall.ome.tiff" "CI-Deconvolve test image" | Out-Null
+$smokeScript = 'tools\Test-CIExtensions.groovy'
+$smokeReady = Test-RequiredPath $smokeScript 'CI extension smoke tests'
 
 Write-Host ""
-Write-Host "---- Python imports ----"
 $python = Join-Path $repoRoot "PythonEnvs\qupathenv\python.exe"
-if (Test-Path -LiteralPath $python -PathType Leaf) {
-    $code = "import torch, cellpose, spotiflow, ci_deconvolve; print('torch=' + torch.__version__); print('cuda_available=' + str(torch.cuda.is_available()))"
-    & $python -c $code
+if ((-not $Quick -or $Full) -and (Test-Path -LiteralPath $python -PathType Leaf)) {
+    Write-Host '---- Python backends ----'
+    $code = @'
+from importlib import import_module
+import sys
+
+checks = {
+    'PyTorch': ('torch',),
+    'Cellpose 3': ('cellpose3_legacy.models',),
+    'Cellpose-SAM and DINOv3': ('cellpose.models', 'dinov3.models.vision_transformer', 'transformers'),
+    'StarDist PyTorch': ('cistardist_pytorch', 'stardist.geometry', 'onnx'),
+    'InstanSeg': ('instanseg',),
+    'Spotiflow': ('spotiflow.model',),
+    'CellSAM': ('cellSAM',),
+    'microSAM': ('micro_sam.util',),
+    'CI-Deconvolve': ('ci_deconvolve',),
+}
+print('Python ' + sys.version.split()[0], flush=True)
+failed = False
+for name, modules in checks.items():
+    available = True
+    for module in modules:
+        try:
+            imported = import_module(module)
+            if module == 'torch':
+                print(f'torch={imported.__version__}, CUDA available={imported.cuda.is_available()}', flush=True)
+        except Exception as error:
+            print(f'[FAIL] {name} ({module}): {type(error).__name__}: {error}', flush=True)
+            available = False
+            failed = True
+    if available:
+        print(f'[PASS] {name} imports', flush=True)
+raise SystemExit(int(failed))
+'@
+    $code | & $python -
     if ($LASTEXITCODE -eq 0) {
         Write-Check "PASS" "Python backend imports succeeded"
     } else {
         Add-Fail "Python backend imports failed"
     }
-} else {
-    Add-Warn "Python import checks skipped because Python is missing"
 }
 
-if ($Full) {
+if ($Full -and $smokeReady) {
     Write-Host ""
     Write-Host "---- Full smoke tests ----"
-    $tests = @(
-        "extensions_test\ci_pixel_classifier_test.cmd",
-        "extensions_test\extensions_test.cmd",
-        "extensions_test\cideconvolve_test.cmd"
-    )
-    foreach ($test in $tests) {
-        $testPath = Join-Path $repoRoot $test
-        if (Test-Path -LiteralPath $testPath -PathType Leaf) {
-            Write-Check "INFO" "Running $test /nopause"
-            & $testPath /nopause
-            if ($LASTEXITCODE -eq 0) {
-                Write-Check "PASS" "$test passed"
+    $console = Join-Path $repoRoot 'QuPath-v0.7.0-Windows\QuPath-0.7.0 (console).exe'
+    if (Test-Path -LiteralPath $console -PathType Leaf) {
+        $env:QUPATH_BASE = $repoRoot
+        $output = & $console -q '-Dqupath.prefs.name=io.github.qupath/standalone-full-diagnostics' `
+            script (Join-Path $repoRoot $smokeScript) | ForEach-Object { Write-Host $_; $_ }
+        $exitCode = $LASTEXITCODE
+        $markers = [ordered]@{ CI_PIXEL_SMOKE_OK = 'CI Pixel Classifier'; CI_DL_SMOKE_OK = 'CI DL Segmentation' }
+        foreach ($marker in $markers.Keys) {
+            if ($output -contains $marker) {
+                Write-Check 'PASS' "$($markers[$marker]) smoke test"
             } else {
-                Add-Fail "$test failed with exit code $LASTEXITCODE"
+                Add-Fail "$($markers[$marker]) smoke test did not complete successfully. See the QuPath output above."
             }
         }
+        if ($exitCode -ne 0) { Add-Fail "QuPath smoke tests exited with code $exitCode." }
     }
 }
 

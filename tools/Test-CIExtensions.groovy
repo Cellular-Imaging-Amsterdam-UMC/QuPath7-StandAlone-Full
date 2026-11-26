@@ -1,0 +1,180 @@
+import java.awt.Color
+import java.awt.image.BufferedImage
+import java.util.concurrent.Callable
+import java.util.concurrent.FutureTask
+import java.util.concurrent.TimeUnit
+import javafx.application.Platform
+import javafx.scene.control.Button
+import javafx.scene.control.ComboBox
+import javafx.scene.control.TabPane
+import javafx.scene.control.TitledPane
+import javafx.stage.Stage
+import javafx.stage.Window
+import qupath.lib.gui.QuPathGUI
+import qupath.lib.gui.prefs.PathPrefs
+import qupath.lib.gui.viewer.overlays.PixelClassificationOverlay
+import qupath.lib.images.ImageData
+import qupath.lib.images.servers.WrappedBufferedImageServer
+import qupath.lib.objects.PathObjects
+import qupath.lib.objects.classes.PathClass
+import qupath.lib.regions.ImagePlane
+import qupath.lib.regions.RegionRequest
+import qupath.lib.roi.ROIs
+
+def userDirectory = new File(System.getenv('QUPATH_BASE'), 'QuPathExtensions').canonicalFile
+def extensions = new File(userDirectory, 'extensions')
+PathPrefs.userPathProperty().set(userDirectory.absolutePath)
+
+def onFx = { Closure action ->
+    def task = new FutureTask(action as Callable)
+    Platform.runLater(task)
+    task.get(30, TimeUnit.SECONDS)
+}
+def waitFor = { int seconds, Closure probe ->
+    def deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(seconds)
+    def result
+    while (!(result = onFx(probe)) && System.nanoTime() < deadline)
+        Thread.sleep(100)
+    result
+}
+def window = { String title ->
+    Window.windows.find { it instanceof Stage && it.showing && it.title == title }
+}
+def actionFrom = { menu, String label, String jarStem ->
+    def item = menu.items.find { it.text.startsWith(label) }
+    assert item?.onAction != null: "Menu action missing: $label"
+    def jar = new File(item.onAction.class.protectionDomain.codeSource.location.toURI()).canonicalFile
+    assert jar.parentFile == extensions && jar.name.startsWith(jarStem + '-'): "Unexpected extension source: $jar"
+    item
+}
+def rectangle = { int x, int y, int width, int height, PathClass pathClass ->
+    PathObjects.createAnnotationObject(ROIs.createRectangleROI(x, y, width, height, ImagePlane.getDefaultPlane()), pathClass)
+}
+def sample = { String name, Closure paint ->
+    def image = new BufferedImage(256, 192, BufferedImage.TYPE_INT_RGB)
+    def graphics = image.createGraphics()
+    try {
+        paint(graphics)
+    } finally {
+        graphics.dispose()
+    }
+    new ImageData(new WrappedBufferedImageServer(name, image), ImageData.ImageType.OTHER)
+}
+def startup = new FutureTask({
+    Platform.setImplicitExit(false)
+    QuPathGUI.createInstance(new Stage())
+} as Callable)
+Platform.startup(startup)
+
+try {
+    def gui = startup.get(30, TimeUnit.SECONDS)
+    def extension = { String name ->
+        def menu = waitFor(30) { gui.getMenu('Extensions', false)?.items?.find { it.text == name } }
+        assert menu != null: "$name did not register its Extensions menu"
+        menu
+    }
+    def tests = [
+        CI_PIXEL_SMOKE_OK: {
+            def menu = extension('CI Pixel Classifier')
+            def data = sample('diagnostics-ci-pixel') { graphics ->
+                graphics.color = Color.RED
+                graphics.fillRect(0, 0, 128, 192)
+                graphics.color = Color.GREEN
+                graphics.fillRect(128, 0, 128, 192)
+            }
+            def red = PathClass.fromString('Smoke red')
+            def green = PathClass.fromString('Smoke green')
+            def status = onFx {
+                data.hierarchy.addObjects([rectangle(28, 28, 64, 64, red), rectangle(156, 28, 64, 64, green)])
+                gui.viewer.setImageData(data)
+                actionFrom(menu, 'Load classifier', 'qupath-ci-pixel-classifier').fire()
+                def loader = window('CI Pixel Classifier \u00B7 Load classifier')
+                assert loader != null: 'CI Pixel classifier loader did not open'
+                loader.hide()
+                actionFrom(menu, 'Train classifier', 'qupath-ci-pixel-classifier').fire()
+                def workspace = window('CI Pixel Classifier')
+                assert workspace != null: 'CI Pixel training workspace did not open'
+                def train = workspace.scene.lookup('#train')
+                assert train != null && !train.disabled: 'Train classifier button is unavailable'
+                train.fire()
+                workspace.scene.lookup('#workspace-status')
+            }
+            def prediction = waitFor(45) {
+                def overlay = gui.viewer.customPixelLayerOverlay
+                overlay instanceof PixelClassificationOverlay ? overlay.getPixelClassificationServer(data) : null
+            }
+            assert prediction != null: "Classifier produced no prediction: ${onFx { status.text }}"
+            def labels = prediction.metadata.classificationLabels
+            def raster = prediction.readRegion(RegionRequest.createInstance(prediction.path, 1, 0, 0, 256, 192)).raster
+            assert labels[raster.getSample(60, 145, 0)] == red: 'Expected the red class outside the training annotations'
+            assert labels[raster.getSample(188, 145, 0)] == green: 'Expected the green class outside the training annotations'
+            println 'CI Pixel Classifier loaded, trained on two classes and correctly classified unseen pixels.'
+        },
+        CI_DL_SMOKE_OK: {
+            def menuName = 'CI Deep Learning Segmentation'
+            def menu = extension(menuName)
+            def data = sample('diagnostics-ci-dl') { graphics ->
+                graphics.color = Color.BLACK
+                graphics.fillRect(0, 0, 256, 192)
+                graphics.color = Color.WHITE
+                graphics.fillOval(54, 46, 28, 28)
+                graphics.fillOval(160, 103, 35, 35)
+            }
+            def controls = onFx {
+                gui.viewer.setImageData(data)
+                def region = rectangle(5, 5, 246, 182, null)
+                data.hierarchy.addObject(region)
+                data.hierarchy.selectionModel.setSelectedObject(region)
+                def jar = 'qupath-ci-dl-segmentation'
+                ['Training', 'Model Manager', '\u00B5SAM'].each { name ->
+                    actionFrom(menu, name, jar).fire()
+                    def opened = window("$menuName \u00B7 $name".toString())
+                    assert opened != null: "$name did not open"
+                    opened.hide()
+                }
+                actionFrom(menu, 'Prediction', jar).fire()
+                def workspace = window("$menuName \u00B7 Prediction".toString())
+                assert workspace != null: 'Prediction workspace did not open'
+                def root = workspace.scene.root
+                root.applyCss()
+                root.layout()
+                def tabs = (TabPane) root.lookup('.tab-pane')
+                assert tabs?.tabs?.size() == 7: 'Expected seven prediction methods'
+                def advanced = tabs.selectionModel.selectedItem.content.lookupAll('.titled-pane')
+                    .find { it instanceof TitledPane && it.text == 'Advanced settings' }
+                def device = advanced?.content?.children?.find { it instanceof ComboBox && it.items.contains('CPU') }
+                assert device != null: 'Cellpose compute device setting is missing'
+                device.value = 'CPU'
+                def run = root.lookupAll('.button').find { it instanceof Button && it.text == 'Run prediction' }
+                assert run != null && !run.disabled: 'Run prediction button is unavailable'
+                run.fire()
+                [status: root.lookup('.workspace-footer .label'), log: root.lookup('.runtime-log'),
+                 stop: root.lookupAll('.button').find { it instanceof Button && it.text == 'Stop' }]
+            }
+            def outcome = waitFor(120) { ['Finished', 'Failed', 'Check inputs', 'Stopped'].find { it == controls.status?.text } }
+            def log = onFx {
+                if (!outcome)
+                    controls.stop?.fire()
+                controls.log?.text
+            }
+            assert outcome == 'Finished' && log?.contains('Added '): "Cellpose did not finish: $log"
+            println 'CI DL Segmentation opened its four windows and completed an offline Cellpose 3 CPU prediction.'
+        }
+    ]
+    def failures = []
+    tests.each { marker, test ->
+        try {
+            test()
+            println marker
+        } catch (AssertionError | Exception error) {
+            failures.add(marker)
+            error.printStackTrace(System.out)
+        } finally {
+            onFx { Window.windows.findAll { it != gui.stage }.each { it.hide() } }
+        }
+    }
+    if (failures)
+        throw new IllegalStateException("CI extension smoke tests failed: $failures")
+} finally {
+    Platform.exit()
+}

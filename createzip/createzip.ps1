@@ -48,6 +48,7 @@ $requiredPaths = @(
     "PythonEnvs\requirements-cuda.txt",
     "PythonEnvs\requirements-cpu.txt",
     "tools\RunDiagnostics.ps1",
+    "tools\Test-CIExtensions.groovy",
     "tools\CheckExtensionCatalog.ps1",
     "tools\BuildManifest.ps1"
 )
