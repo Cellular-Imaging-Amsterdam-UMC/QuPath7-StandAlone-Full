@@ -152,7 +152,8 @@ Test-ExpectedJar 'qupath-extension-stardist' 'StarDist'
 Test-ExpectedJar 'qupath-extension-cellpose' 'Cellpose'
 Test-ExpectedJar 'qupath-extension-instanseg' 'InstanSeg'
 Test-ExpectedJar 'qupath-extension-spotiflow' 'Spotiflow'
-Test-ExpectedJar 'qupath-extension-cideconvolve' 'CI-Deconvolve'
+Test-ExpectedJar 'qupath-extension-cideconvolve' 'CI Deconvolve' 'qupath.ext.cideconvolve.CIDeconvolveExtension' `
+    -Resources @('qupath/ext/cideconvolve/workspace.css')
 Test-ExpectedJar 'qupath-extension-omero' 'OMERO'
 Test-ExpectedJar 'qupath-extension-align' 'Align'
 Test-ExpectedJar 'qupath-extension-stitching' 'Stitching'
@@ -182,7 +183,7 @@ checks = {
     'Spotiflow': ('spotiflow.model',),
     'CellSAM': ('cellSAM',),
     'microSAM': ('micro_sam.util',),
-    'CI-Deconvolve': ('ci_deconvolve',),
+    'CI Deconvolve': ('ci_deconvolve',),
 }
 print('Python ' + sys.version.split()[0], flush=True)
 failed = False
@@ -227,6 +228,7 @@ if ($Full -and $smokeReady) {
         $exitCode = $LASTEXITCODE
         $markers = [ordered]@{
             ABBA_SMOKE_OK = 'ABBA'
+            CI_DECONVOLVE_SMOKE_OK = 'CI Deconvolve'
             CI_PIXEL_SMOKE_OK = 'CI Pixel Classifier'
             CI_DL_SMOKE_OK = 'CI DL Segmentation'
         }

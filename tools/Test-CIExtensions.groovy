@@ -87,6 +87,15 @@ try {
             }
             println 'ABBA loaded its atlas import action and both bundled scripts.'
         },
+        CI_DECONVOLVE_SMOKE_OK: {
+            def menu = extension('CI Deconvolve')
+            onFx {
+                def run = actionFrom(menu, 'Run deconvolution', 'qupath-extension-cideconvolve')
+                assert menu.graphic instanceof javafx.scene.image.ImageView && run.graphic == null:
+                    'CI Deconvolve branding should appear on the extension menu'
+            }
+            println 'CI Deconvolve registered the branded extension menu and deconvolution action.'
+        },
         CI_PIXEL_SMOKE_OK: {
             def menu = extension('CI Pixel Classifier')
             def data = sample('diagnostics-ci-pixel') { graphics ->

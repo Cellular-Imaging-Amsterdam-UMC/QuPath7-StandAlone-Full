@@ -4,6 +4,8 @@ This bundle combines QuPath 0.7.0, the existing portable extensions and scripts,
 
 Extract the ZIP and run **RunQuPath7.0.cmd**. Open **Extensions → CI Deep Learning Segmentation → Prediction** or **Training**.
 
+**CI Deconvolve** is included and uses the shared Python runtime. Open an image and choose **Extensions → CI Deconvolve → Run deconvolution**.
+
 | Backend | Local checkpoints |
 | --- | --- |
 | Cellpose 3.x | `models/cellpose3` |
@@ -37,7 +39,7 @@ Close QuPath and run `.\tools\Update-CIDLSegmentation.ps1` to install the latest
 
 - `.\RunDiagnostics.cmd /quick` checks the bundle, extension JARs and local model files.
 - `.\RunDiagnostics.cmd` also imports each Python backend, reports the PyTorch version and checks CUDA availability. CPU-only systems can pass diagnostics.
-- `.\RunDiagnostics.cmd /full` additionally checks the ABBA atlas import action and both script menu items, then opens both CI extensions in QuPath using a preferences profile specific to this bundle's location and synthetic images. It trains and checks a pixel classifier, opens the CI DL windows and runs an offline Cellpose 3 CPU prediction.
+- `.\RunDiagnostics.cmd /full` also checks the ABBA atlas import action and both script menu items, and validates the bundled CI Deconvolve menu. It trains and checks a pixel classifier, opens the CI DL windows and runs an offline Cellpose 3 CPU prediction using a preferences profile specific to this bundle's location.
 
 The diagnostics report missing CellSAM checkpoints as warnings because they require a separate download. A failed check returns a nonzero exit code.
 
