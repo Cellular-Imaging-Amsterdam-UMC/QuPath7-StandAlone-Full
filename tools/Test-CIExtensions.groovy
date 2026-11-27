@@ -166,7 +166,7 @@ try {
                 root.applyCss()
                 root.layout()
                 assert ((TabPane)root.lookup('.tab-pane')).tabs*.text == ['Compare']
-                assert root.lookup('#ci-tools-slider')?.disabled
+                assert root.lookup('#ci-tools-run-compare')?.disabled
                 stage.close()
             }
             println 'CI Tools opened the Compare workspace.'

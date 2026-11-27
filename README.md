@@ -8,7 +8,7 @@ Extract the ZIP and run **RunQuPath7.0.cmd**. Open **Extensions → CI Deep Lear
 
 **CI Denoise** includes the Noise2Noise-FMD model and runs offline. Open a fluorescence image and choose **Extensions → CI Denoise → Run Denoising**. Results can open in the current viewer, and imported results appear immediately in the project list. **Auto** in **Advanced settings** uses NVIDIA CUDA when the bundled PyTorch environment can initialize it, with a CPU fallback. Select the full image or annotations, choose OME-Zarr or OME-TIFF, and optionally enable **Create max-Z projection** to project the denoised slices. [CI Denoise documentation](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-denoise)
 
-**CI Tools** includes **Compare**. Select two project images and right-click **Compare images…**, or open **Extensions → CI Tools → Compare images…**. Drag the slider to reveal each image. [CI Tools documentation](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-tools)
+**CI Tools** includes **Compare**. Select two project images and right-click **Compare images…**, or open **Extensions → CI Tools → Compare images…**. The comparison opens in the QuPath viewer. Drag the divider to reveal each image and use QuPath to pan and zoom. [CI Tools documentation](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-tools)
 
 | Backend | Local checkpoints |
 | --- | --- |
