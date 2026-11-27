@@ -113,6 +113,7 @@ try {
             }
             def run = onFx {
                 gui.viewer.setImageData(data)
+                assert menu.graphic instanceof javafx.scene.image.ImageView: 'CI Denoise icon missing from the menu'
                 actionFrom(menu, 'Validate Noise2Noise model', 'qupath-ci-denoise')
                 actionFrom(menu, 'Run denoising', 'qupath-ci-denoise')
             }
@@ -120,15 +121,33 @@ try {
                 .getMethod('validateModel').invoke(null)
             Platform.runLater { run.fire() }
             assert waitFor(20) { window('CI Denoise') } != null: 'CI Denoise dialog did not open'
+            def stableHeight = waitFor(20) {
+                def stage = window('CI Denoise')
+                stage?.icons ? stage.height : null
+            }
+            assert stableHeight != null: 'CI Denoise window icon is missing'
+            Thread.sleep(250)
+            def collapsed = onFx { window('CI Denoise').height }
             onFx {
                 def root = window('CI Denoise').scene.root
                 assert root.lookupAll('.check-box').any { it.text == 'Create max-Z projection' }:
                     'The max-Z projection control is missing'
                 assert root.lookupAll('.combo-box').any { it.items*.toString().containsAll(['OME-Zarr', 'OME-TIFF']) }:
                     'The OME export formats are missing'
-                root.lookupAll('.button').find { it.text == 'Cancel' }.fire()
+                root.lookupAll('.titled-pane').find { it.text == 'Advanced settings' }.expanded = true
             }
-            println 'CI Denoise ran Noise2Noise-FMD on the CPU and opened the denoising dialog.'
+            assert waitFor(8) { window('CI Denoise').height > collapsed + 20 }:
+                'CI Denoise window did not grow when Advanced settings opened'
+            onFx {
+                def root = window('CI Denoise').scene.root
+                assert root.lookupAll('.combo-box').any { it.items*.toString().containsAll(['Auto', 'CPU', 'NVIDIA CUDA']) }:
+                    'The Device options are missing'
+                root.lookupAll('.titled-pane').find { it.text == 'Advanced settings' }.expanded = false
+            }
+            assert waitFor(8) { window('CI Denoise').height <= collapsed + 5 }:
+                'CI Denoise window did not shrink when Advanced settings closed'
+            onFx { window('CI Denoise').scene.root.lookupAll('.button').find { it.text == 'Cancel' }.fire() }
+            println 'CI Denoise ran Noise2Noise-FMD on the CPU and resized its settings dialog.'
         },
         CI_PIXEL_SMOKE_OK: {
             def menu = extension('CI Pixel Classifier')

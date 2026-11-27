@@ -155,7 +155,9 @@ Test-ExpectedJar 'qupath-extension-spotiflow' 'Spotiflow'
 Test-ExpectedJar 'qupath-ci-deconvolve' 'CI Deconvolve' 'qupath.ext.cideconvolve.CIDeconvolveExtension' `
     -Resources @('qupath/ext/cideconvolve/workspace.css')
 Test-ExpectedJar 'qupath-ci-denoise' 'CI Denoise' 'qupath.ext.cidenoise.CIDenoiseExtension' `
-    -Resources @('qupath/ext/cidenoise/workspace.css', 'qupath/ext/cidenoise/noise2noise-fmd.onnx')
+    -Resources @('qupath/ext/cidenoise/workspace.css', 'qupath/ext/cidenoise/icon.png',
+        'qupath/ext/cidenoise/noise2noise-fmd.onnx', 'qupath/ext/cidenoise/noise2noise-fmd.pt',
+        'qupath/ext/cidenoise/cuda_worker.py')
 if (Get-ChildItem -LiteralPath (Join-Path $repoRoot 'QuPathExtensions\extensions') `
         -Filter 'qupath-extension-cideconvolve-*.jar' -File -ErrorAction SilentlyContinue) {
     Add-Fail 'A legacy CI Deconvolve JAR remains in the extensions folder. Keep only qupath-ci-deconvolve-*.jar.'
