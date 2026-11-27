@@ -89,6 +89,7 @@ try {
         },
         CI_DECONVOLVE_SMOKE_OK: {
             def menu = extension('CI Deconvolve')
+            extension('CI Denoise')
             extension('CI Deep Learning Segmentation')
             extension('CI Pixel Classifier')
             onFx {
@@ -96,13 +97,38 @@ try {
                 assert menu.graphic instanceof javafx.scene.image.ImageView && run.graphic == null:
                     'CI Deconvolve branding should appear on the extension menu'
                 def names = gui.getMenu('Extensions', false).items*.text
-                def expected = ['CI Deconvolve', 'CI Deep Learning Segmentation', 'CI Pixel Classifier']
+                def expected = ['CI Deconvolve', 'CI Denoise', 'CI Deep Learning Segmentation', 'CI Pixel Classifier']
                 def start = names.indexOf(expected.first())
                 assert names.drop(start).take(expected.size()) == expected:
                     "CI extensions are not grouped in the Extensions menu: $names"
                 println "QuPath Extensions menu order: ${names.findAll { it }.join(' → ')}"
             }
             println 'CI Deconvolve registered the branded extension menu and deconvolution action.'
+        },
+        CI_DENOISE_SMOKE_OK: {
+            def menu = extension('CI Denoise')
+            def data = sample('diagnostics-ci-denoise') { graphics ->
+                graphics.color = Color.GREEN
+                graphics.fillRect(0, 0, 128, 192)
+            }
+            def run = onFx {
+                gui.viewer.setImageData(data)
+                actionFrom(menu, 'Validate Noise2Noise model', 'qupath-ci-denoise')
+                actionFrom(menu, 'Run denoising', 'qupath-ci-denoise')
+            }
+            run.onAction.class.classLoader.loadClass('qupath.ext.cidenoise.CIDenoise')
+                .getMethod('validateModel').invoke(null)
+            Platform.runLater { run.fire() }
+            assert waitFor(20) { window('CI Denoise') } != null: 'CI Denoise dialog did not open'
+            onFx {
+                def root = window('CI Denoise').scene.root
+                assert root.lookupAll('.check-box').any { it.text == 'Create max-Z projection' }:
+                    'The max-Z projection control is missing'
+                assert root.lookupAll('.combo-box').any { it.items*.toString().containsAll(['OME-Zarr', 'OME-TIFF']) }:
+                    'The OME export formats are missing'
+                root.lookupAll('.button').find { it.text == 'Cancel' }.fire()
+            }
+            println 'CI Denoise ran Noise2Noise-FMD on the CPU and opened the denoising dialog.'
         },
         CI_PIXEL_SMOKE_OK: {
             def menu = extension('CI Pixel Classifier')

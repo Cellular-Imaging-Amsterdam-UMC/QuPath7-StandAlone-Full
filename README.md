@@ -6,6 +6,8 @@ Extract the ZIP and run **RunQuPath7.0.cmd**. Open **Extensions → CI Deep Lear
 
 **CI Deconvolve** is included and uses the shared Python runtime. Open an image and choose **Extensions → CI Deconvolve → Run deconvolution**.
 
+**CI Denoise** includes the Noise2Noise-FMD model and runs offline on the CPU. Open a fluorescence image and choose **Extensions → CI Denoise → Run denoising…**. Select the full image or annotations, choose OME-Zarr or OME-TIFF, and optionally enable **Create max-Z projection** to project the denoised slices. [CI Denoise documentation](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-denoise)
+
 | Backend | Local checkpoints |
 | --- | --- |
 | Cellpose 3.x | `models/cellpose3` |
@@ -39,7 +41,7 @@ Close QuPath and run `.\tools\Update-CIDLSegmentation.ps1` to install the latest
 
 - `.\RunDiagnostics.cmd /quick` checks the bundle, extension JARs and local model files.
 - `.\RunDiagnostics.cmd` also imports each Python backend, reports the PyTorch version and checks CUDA availability. CPU-only systems can pass diagnostics.
-- `.\RunDiagnostics.cmd /full` also checks the ABBA atlas import action and both script menu items, and validates the bundled CI Deconvolve menu. It trains and checks a pixel classifier, opens the CI DL windows and runs an offline Cellpose 3 CPU prediction using a preferences profile specific to this bundle's location.
+- `.\RunDiagnostics.cmd /full` also checks the ABBA atlas import action and both script menu items, validates the CI Deconvolve and CI Denoise menus, and runs Noise2Noise-FMD inference. It trains and checks a pixel classifier, opens the CI DL windows and runs an offline Cellpose 3 CPU prediction using a preferences profile specific to this bundle's location.
 
 The diagnostics report missing CellSAM checkpoints as warnings because they require a separate download. A failed check returns a nonzero exit code.
 

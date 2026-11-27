@@ -56,6 +56,10 @@ $ciDl = @(Get-ChildItem -LiteralPath (Join-Path $repoRoot 'QuPathExtensions/exte
     Where-Object Name -match '^qupath-ci-dl-segmentation-[0-9]+\.[0-9]+\.[0-9]+\.jar$')
 if ($ciDl.Count -ne 1) { throw 'Install exactly one CI DL Segmentation JAR before packaging.' }
 $requiredPaths += "QuPathExtensions\extensions\$($ciDl[0].Name)"
+$ciDenoise = @(Get-ChildItem -LiteralPath (Join-Path $repoRoot 'QuPathExtensions/extensions') -File |
+    Where-Object Name -match '^qupath-ci-denoise-[0-9]+\.[0-9]+\.[0-9]+\.jar$')
+if ($ciDenoise.Count -ne 1) { throw 'Install exactly one CI Denoise JAR before packaging.' }
+$requiredPaths += "QuPathExtensions\extensions\$($ciDenoise[0].Name)"
 $missing = foreach ($relativePath in $requiredPaths) {
     if (-not (Test-Path -LiteralPath (Join-Path $repoRoot $relativePath))) { $relativePath }
 }

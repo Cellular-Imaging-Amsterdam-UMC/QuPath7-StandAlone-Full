@@ -154,6 +154,8 @@ Test-ExpectedJar 'qupath-extension-instanseg' 'InstanSeg'
 Test-ExpectedJar 'qupath-extension-spotiflow' 'Spotiflow'
 Test-ExpectedJar 'qupath-ci-deconvolve' 'CI Deconvolve' 'qupath.ext.cideconvolve.CIDeconvolveExtension' `
     -Resources @('qupath/ext/cideconvolve/workspace.css')
+Test-ExpectedJar 'qupath-ci-denoise' 'CI Denoise' 'qupath.ext.cidenoise.CIDenoiseExtension' `
+    -Resources @('qupath/ext/cidenoise/workspace.css', 'qupath/ext/cidenoise/noise2noise-fmd.onnx')
 if (Get-ChildItem -LiteralPath (Join-Path $repoRoot 'QuPathExtensions\extensions') `
         -Filter 'qupath-extension-cideconvolve-*.jar' -File -ErrorAction SilentlyContinue) {
     Add-Fail 'A legacy CI Deconvolve JAR remains in the extensions folder. Keep only qupath-ci-deconvolve-*.jar.'
@@ -233,6 +235,7 @@ if ($Full -and $smokeReady) {
         $markers = [ordered]@{
             ABBA_SMOKE_OK = 'ABBA'
             CI_DECONVOLVE_SMOKE_OK = 'CI Deconvolve'
+            CI_DENOISE_SMOKE_OK = 'CI Denoise'
             CI_PIXEL_SMOKE_OK = 'CI Pixel Classifier'
             CI_DL_SMOKE_OK = 'CI DL Segmentation'
         }
