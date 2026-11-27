@@ -89,10 +89,18 @@ try {
         },
         CI_DECONVOLVE_SMOKE_OK: {
             def menu = extension('CI Deconvolve')
+            extension('CI Deep Learning Segmentation')
+            extension('CI Pixel Classifier')
             onFx {
-                def run = actionFrom(menu, 'Run deconvolution', 'qupath-extension-cideconvolve')
+                def run = actionFrom(menu, 'Run deconvolution', 'qupath-ci-deconvolve')
                 assert menu.graphic instanceof javafx.scene.image.ImageView && run.graphic == null:
                     'CI Deconvolve branding should appear on the extension menu'
+                def names = gui.getMenu('Extensions', false).items*.text
+                def expected = ['CI Deconvolve', 'CI Deep Learning Segmentation', 'CI Pixel Classifier']
+                def start = names.indexOf(expected.first())
+                assert names.drop(start).take(expected.size()) == expected:
+                    "CI extensions are not grouped in the Extensions menu: $names"
+                println "QuPath Extensions menu order: ${names.findAll { it }.join(' → ')}"
             }
             println 'CI Deconvolve registered the branded extension menu and deconvolution action.'
         },

@@ -152,8 +152,12 @@ Test-ExpectedJar 'qupath-extension-stardist' 'StarDist'
 Test-ExpectedJar 'qupath-extension-cellpose' 'Cellpose'
 Test-ExpectedJar 'qupath-extension-instanseg' 'InstanSeg'
 Test-ExpectedJar 'qupath-extension-spotiflow' 'Spotiflow'
-Test-ExpectedJar 'qupath-extension-cideconvolve' 'CI Deconvolve' 'qupath.ext.cideconvolve.CIDeconvolveExtension' `
+Test-ExpectedJar 'qupath-ci-deconvolve' 'CI Deconvolve' 'qupath.ext.cideconvolve.CIDeconvolveExtension' `
     -Resources @('qupath/ext/cideconvolve/workspace.css')
+if (Get-ChildItem -LiteralPath (Join-Path $repoRoot 'QuPathExtensions\extensions') `
+        -Filter 'qupath-extension-cideconvolve-*.jar' -File -ErrorAction SilentlyContinue) {
+    Add-Fail 'A legacy CI Deconvolve JAR remains in the extensions folder. Keep only qupath-ci-deconvolve-*.jar.'
+}
 Test-ExpectedJar 'qupath-extension-omero' 'OMERO'
 Test-ExpectedJar 'qupath-extension-align' 'Align'
 Test-ExpectedJar 'qupath-extension-stitching' 'Stitching'

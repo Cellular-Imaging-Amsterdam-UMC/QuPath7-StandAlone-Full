@@ -46,7 +46,7 @@ def extDir = new File(base, "QuPathExtensions/extensions")
     [label: "Cellpose", matcher: { it == "qupath-extension-cellpose-0.12.1.jar" }],
     [label: "InstanSeg", matcher: { it == "qupath-extension-instanseg-0.1.7.jar" }],
     [label: "Spotiflow", matcher: { it == "qupath-extension-spotiflow-0.4.1.jar" }],
-    [label: "CI-Deconvolve", matcher: { it ==~ /qupath-extension-cideconvolve-.*\.jar/ }]
+    [label: "CI Deconvolve", matcher: { it ==~ /qupath-ci-deconvolve-.*\.jar/ }]
 ].each { ext ->
     def foundName = null
     def found = extDir.exists() && extDir.listFiles()?.any {
