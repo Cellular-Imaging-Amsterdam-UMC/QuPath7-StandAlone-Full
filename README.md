@@ -4,11 +4,11 @@ This bundle combines QuPath 0.7.0, the existing portable extensions and scripts,
 
 Extract the ZIP and run **RunQuPath7.0.cmd**. Open **Extensions → CI Deep Learning Segmentation → Prediction** or **Training**.
 
-**CI Deconvolve** is included and uses the shared Python runtime. Open an image and choose **Extensions → CI Deconvolve → Run deconvolution**. The export keeps the source channel colors and the run log closes when processing succeeds. [CI Deconvolve documentation](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-extension-cideconvolve)
+**CI Deconvolve** is included and uses the shared Python runtime. Open an image and choose **Extensions → CI Deconvolve → Run deconvolution**. The run log closes after a successful export. QuPath adds compatible results to the project, preserves channel colors and opens the first result. [CI Deconvolve documentation](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-deconvolve)
 
-**CI Denoise** includes the Noise2Noise-FMD model and runs offline. Open a fluorescence image and choose **Extensions → CI Denoise → Run Denoising**. Results can open in the current viewer, and imported results appear immediately in the project list. **Auto** in **Advanced settings** uses NVIDIA CUDA when the bundled PyTorch environment can initialize it, with a CPU fallback. Select the full image or annotations, choose OME-Zarr or OME-TIFF, and optionally enable **Create max-Z projection** to project the denoised slices. [CI Denoise documentation](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-denoise)
+**CI Denoise** includes the Noise2Noise-FMD model and runs offline. Open a fluorescence image and choose **Extensions → CI Denoise → Run Denoising**. QuPath adds successful results to the project and opens the first result. The progress display counts processing and export tiles. **Auto** in **Advanced settings** uses NVIDIA CUDA when the bundled PyTorch environment can initialize it, with a CPU fallback. Select the full image or annotations, choose OME-Zarr or OME-TIFF, and optionally enable **Create max-Z projection** to project the denoised slices. [CI Denoise documentation](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-denoise)
 
-**CI Tools** includes **Compare**. Select two project images and right-click **Compare images…**, or open **Extensions → CI Tools → Compare images…**. The comparison opens in the QuPath viewer. Drag the divider to reveal each image and use QuPath to pan and zoom. [CI Tools documentation](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-tools)
+**CI Tools** includes **Compare**. Select two project images and right-click **Compare images…**, or open **Extensions → CI Tools → Compare images…**. The comparison opens in the QuPath viewer. The image names appear above the slider. Drag the divider to reveal each image and use QuPath to pan, zoom or adjust brightness and contrast for matching channels. [CI Tools documentation](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-tools)
 
 | Backend | Local checkpoints |
 | --- | --- |
@@ -28,7 +28,7 @@ The environment uses Cellpose 4 and the namespaced `cellpose3_legacy` package. I
 The private repository contains the configuration, scripts and extension JARs. Populate the local QuPath binaries, Python environment and checkpoints before building a ZIP.
 
 ```powershell
-.\tools\Prepare-Full.ps1 -BaseStandalone 'C:\rahoebe\QuPath7-StandAlone' -CiSegmentation 'C:\rahoebe\Python\cisegmentation'
+.\tools\Prepare-Full.ps1 -BaseStandalone '..\QuPath7-StandAlone' -CiSegmentation 'C:\rahoebe\Python\cisegmentation'
 .\RunQuPath7.0.cmd --bootstrap-only
 .\createzip\createzip.ps1 -OutputPath .\dist\QuPath7-StandAlone-Full-Windows.zip
 ```

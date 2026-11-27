@@ -136,6 +136,8 @@ try {
                 def runButton = root.lookupAll('.button').find { it.text == run.text }
                 assert runButton?.text == 'Run Denoising' && runButton.width >= runButton.prefWidth(-1) - 1:
                     'CI Denoise run button label is inconsistent or clipped'
+                assert !root.lookupAll('.check-box').any { it.text in ['Open result after processing', 'Add results to the project'] }:
+                    'Project import and opening should be automatic'
                 assert root.lookupAll('.check-box').any { it.text == 'Create max-Z projection' }:
                     'The max-Z projection control is missing'
                 assert root.lookupAll('.combo-box').any { it.items*.toString().containsAll(['OME-Zarr', 'OME-TIFF']) }:

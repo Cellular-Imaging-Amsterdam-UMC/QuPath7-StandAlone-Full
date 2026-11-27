@@ -1072,19 +1072,19 @@
                                         "sha256":  "72f82f31aa2241caddbfbc6e119523737e28ff4248018fa6521d22d27b24c8be"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-deconvolve-0.4.4.jar",
-                                        "bytes":  98675,
-                                        "sha256":  "7ba6d1ff1c9ef281cc66f25a0d616681f0c3805e57d56954394244cd0497dbb6"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-deconvolve-0.4.5.jar",
+                                        "bytes":  99777,
+                                        "sha256":  "756e011f60ea4132af0d853dc9ae8e4621c89df98c952e6c2ebe9adc0eac77d4"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-denoise-0.2.3.jar",
-                                        "bytes":  8530495,
-                                        "sha256":  "56d9cac07d3591880ff4ac134dfbbc86ae3b7a0dad1fcfbd6c1b895e3f28a687"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-denoise-0.3.0.jar",
+                                        "bytes":  8536665,
+                                        "sha256":  "b45b878cff6fada90c6835bc6d3641ec9fd79cf92f896f9736955ec20b2c350f"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-tools-0.2.0.jar",
-                                        "bytes":  45100,
-                                        "sha256":  "c4d763e6884085b6c31525ea73f95537ab2d6078896700bed0ac160bb2fb536c"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-tools-0.3.0.jar",
+                                        "bytes":  46472,
+                                        "sha256":  "fba4c9cbdbc74e15bc40102ec6c0077007af1f56ebf4f2e56ae8315ff4ece827"
                                     },
                                     {
                                         "path":  "QuPathExtensions/extensions/qupath-extension-spotiflow-0.4.1.jar",
