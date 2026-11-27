@@ -92,12 +92,13 @@ try {
             extension('CI Denoise')
             extension('CI Deep Learning Segmentation')
             extension('CI Pixel Classifier')
+            extension('CI Tools')
             onFx {
                 def run = actionFrom(menu, 'Run deconvolution', 'qupath-ci-deconvolve')
                 assert menu.graphic instanceof javafx.scene.image.ImageView && run.graphic == null:
                     'CI Deconvolve branding should appear on the extension menu'
                 def names = gui.getMenu('Extensions', false).items*.text
-                def expected = ['CI Deconvolve', 'CI Denoise', 'CI Deep Learning Segmentation', 'CI Pixel Classifier']
+                def expected = ['CI Deconvolve', 'CI Denoise', 'CI Deep Learning Segmentation', 'CI Pixel Classifier', 'CI Tools']
                 def start = names.indexOf(expected.first())
                 assert names.drop(start).take(expected.size()) == expected:
                     "CI extensions are not grouped in the Extensions menu: $names"
@@ -153,6 +154,22 @@ try {
                 'CI Denoise window did not shrink when Advanced settings closed'
             onFx { window('CI Denoise').scene.root.lookupAll('.button').find { it.text == 'Cancel' }.fire() }
             println 'CI Denoise ran Noise2Noise-FMD on the CPU and resized its settings dialog.'
+        },
+        CI_TOOLS_SMOKE_OK: {
+            def menu = extension('CI Tools')
+            onFx {
+                assert menu.graphic instanceof javafx.scene.image.ImageView: 'CI Tools icon is missing'
+                actionFrom(menu, 'Compare images', 'qupath-ci-tools').fire()
+                def stage = window('CI Tools')
+                assert stage?.icons: 'CI Tools window did not open with its icon'
+                def root = stage.scene.root
+                root.applyCss()
+                root.layout()
+                assert ((TabPane)root.lookup('.tab-pane')).tabs*.text == ['Compare']
+                assert root.lookup('#ci-tools-slider')?.disabled
+                stage.close()
+            }
+            println 'CI Tools opened the Compare workspace.'
         },
         CI_PIXEL_SMOKE_OK: {
             def menu = extension('CI Pixel Classifier')

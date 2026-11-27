@@ -158,6 +158,8 @@ Test-ExpectedJar 'qupath-ci-denoise' 'CI Denoise' 'qupath.ext.cidenoise.CIDenois
     -Resources @('qupath/ext/cidenoise/workspace.css', 'qupath/ext/cidenoise/icon.png',
         'qupath/ext/cidenoise/noise2noise-fmd.onnx', 'qupath/ext/cidenoise/noise2noise-fmd.pt',
         'qupath/ext/cidenoise/cuda_worker.py')
+Test-ExpectedJar 'qupath-ci-tools' 'CI Tools' 'qupath.ext.citools.CIToolsExtension' `
+    -Resources @('qupath/ext/citools/workspace.css')
 if (Get-ChildItem -LiteralPath (Join-Path $repoRoot 'QuPathExtensions\extensions') `
         -Filter 'qupath-extension-cideconvolve-*.jar' -File -ErrorAction SilentlyContinue) {
     Add-Fail 'A legacy CI Deconvolve JAR remains in the extensions folder. Keep only qupath-ci-deconvolve-*.jar.'
@@ -238,6 +240,7 @@ if ($Full -and $smokeReady) {
             ABBA_SMOKE_OK = 'ABBA'
             CI_DECONVOLVE_SMOKE_OK = 'CI Deconvolve'
             CI_DENOISE_SMOKE_OK = 'CI Denoise'
+            CI_TOOLS_SMOKE_OK = 'CI Tools'
             CI_PIXEL_SMOKE_OK = 'CI Pixel Classifier'
             CI_DL_SMOKE_OK = 'CI DL Segmentation'
         }

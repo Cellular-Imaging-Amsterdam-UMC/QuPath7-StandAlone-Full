@@ -4,9 +4,11 @@ This bundle combines QuPath 0.7.0, the existing portable extensions and scripts,
 
 Extract the ZIP and run **RunQuPath7.0.cmd**. Open **Extensions → CI Deep Learning Segmentation → Prediction** or **Training**.
 
-**CI Deconvolve** is included and uses the shared Python runtime. Open an image and choose **Extensions → CI Deconvolve → Run deconvolution**. The export keeps the source channel colors. [CI Deconvolve documentation](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-extension-cideconvolve)
+**CI Deconvolve** is included and uses the shared Python runtime. Open an image and choose **Extensions → CI Deconvolve → Run deconvolution**. The export keeps the source channel colors and the run log closes when processing succeeds. [CI Deconvolve documentation](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-extension-cideconvolve)
 
-**CI Denoise** includes the Noise2Noise-FMD model and runs offline. Open a fluorescence image and choose **Extensions → CI Denoise → Run Denoising**. Results can open alongside the source, and imported results appear immediately in the project list. **Auto** in **Advanced settings** uses NVIDIA CUDA when the bundled PyTorch environment can initialize it, with a CPU fallback. Select the full image or annotations, choose OME-Zarr or OME-TIFF, and optionally enable **Create max-Z projection** to project the denoised slices. [CI Denoise documentation](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-denoise)
+**CI Denoise** includes the Noise2Noise-FMD model and runs offline. Open a fluorescence image and choose **Extensions → CI Denoise → Run Denoising**. Results can open in the current viewer, and imported results appear immediately in the project list. **Auto** in **Advanced settings** uses NVIDIA CUDA when the bundled PyTorch environment can initialize it, with a CPU fallback. Select the full image or annotations, choose OME-Zarr or OME-TIFF, and optionally enable **Create max-Z projection** to project the denoised slices. [CI Denoise documentation](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-denoise)
+
+**CI Tools** includes **Compare**. Select two project images and right-click **Compare images…**, or open **Extensions → CI Tools → Compare images…**. Drag the slider to reveal each image. [CI Tools documentation](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-tools)
 
 | Backend | Local checkpoints |
 | --- | --- |
