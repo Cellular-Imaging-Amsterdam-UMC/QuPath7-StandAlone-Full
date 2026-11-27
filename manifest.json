@@ -1077,9 +1077,9 @@
                                         "sha256":  "39e6e6eba01e0479d1dea57cfca356472d34919ab112ec1d15f7c13c443f9430"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-denoise-0.2.0.jar",
-                                        "bytes":  8528371,
-                                        "sha256":  "9718eadccadd69295d61c72bb56c3fd68aad0a39a049a097cbb3f3e03d2c1b5b"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-denoise-0.2.2.jar",
+                                        "bytes":  8533518,
+                                        "sha256":  "5ee4b030d8c016a4721f9fffa862f4480171c88a226929c706d53e318f891391"
                                     },
                                     {
                                         "path":  "QuPathExtensions/extensions/qupath-extension-spotiflow-0.4.1.jar",

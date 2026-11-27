@@ -115,7 +115,7 @@ try {
                 gui.viewer.setImageData(data)
                 assert menu.graphic instanceof javafx.scene.image.ImageView: 'CI Denoise icon missing from the menu'
                 actionFrom(menu, 'Validate Noise2Noise model', 'qupath-ci-denoise')
-                actionFrom(menu, 'Run denoising', 'qupath-ci-denoise')
+                actionFrom(menu, 'Run Denoising', 'qupath-ci-denoise')
             }
             run.onAction.class.classLoader.loadClass('qupath.ext.cidenoise.CIDenoise')
                 .getMethod('validateModel').invoke(null)
@@ -130,6 +130,11 @@ try {
             def collapsed = onFx { window('CI Denoise').height }
             onFx {
                 def root = window('CI Denoise').scene.root
+                root.applyCss()
+                root.layout()
+                def runButton = root.lookupAll('.button').find { it.text == run.text }
+                assert runButton?.text == 'Run Denoising' && runButton.width >= runButton.prefWidth(-1) - 1:
+                    'CI Denoise run button label is inconsistent or clipped'
                 assert root.lookupAll('.check-box').any { it.text == 'Create max-Z projection' }:
                     'The max-Z projection control is missing'
                 assert root.lookupAll('.combo-box').any { it.items*.toString().containsAll(['OME-Zarr', 'OME-TIFF']) }:

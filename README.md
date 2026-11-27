@@ -6,7 +6,7 @@ Extract the ZIP and run **RunQuPath7.0.cmd**. Open **Extensions → CI Deep Lear
 
 **CI Deconvolve** is included and uses the shared Python runtime. Open an image and choose **Extensions → CI Deconvolve → Run deconvolution**. The export keeps the source channel colors. [CI Deconvolve documentation](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-extension-cideconvolve)
 
-**CI Denoise** includes the Noise2Noise-FMD model and runs offline. Open a fluorescence image and choose **Extensions → CI Denoise → Run denoising…**. **Auto** in **Advanced settings** uses NVIDIA CUDA when the bundled PyTorch environment can initialize it, with a CPU fallback. Select the full image or annotations, choose OME-Zarr or OME-TIFF, and optionally enable **Create max-Z projection** to project the denoised slices. [CI Denoise documentation](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-denoise)
+**CI Denoise** includes the Noise2Noise-FMD model and runs offline. Open a fluorescence image and choose **Extensions → CI Denoise → Run Denoising**. Results can open alongside the source, and imported results appear immediately in the project list. **Auto** in **Advanced settings** uses NVIDIA CUDA when the bundled PyTorch environment can initialize it, with a CPU fallback. Select the full image or annotations, choose OME-Zarr or OME-TIFF, and optionally enable **Create max-Z projection** to project the denoised slices. [CI Denoise documentation](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-denoise)
 
 | Backend | Local checkpoints |
 | --- | --- |
