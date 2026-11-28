@@ -1077,9 +1077,9 @@
                                         "sha256":  "756e011f60ea4132af0d853dc9ae8e4621c89df98c952e6c2ebe9adc0eac77d4"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-denoise-0.3.0.jar",
-                                        "bytes":  8536665,
-                                        "sha256":  "b45b878cff6fada90c6835bc6d3641ec9fd79cf92f896f9736955ec20b2c350f"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-denoise-0.4.0.jar",
+                                        "bytes":  8556832,
+                                        "sha256":  "4d74466eb73738a3189fb029e4dac7ff7dc0ef8be501f1831ecb34c54b62af06"
                                     },
                                     {
                                         "path":  "QuPathExtensions/extensions/qupath-ci-tools-0.3.0.jar",
