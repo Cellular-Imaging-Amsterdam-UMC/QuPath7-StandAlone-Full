@@ -1,5 +1,7 @@
 import java.awt.Color
 import java.awt.image.BufferedImage
+import java.awt.image.DataBuffer
+import java.awt.image.Raster
 import java.util.concurrent.Callable
 import java.util.concurrent.FutureTask
 import java.util.concurrent.TimeUnit
@@ -10,10 +12,13 @@ import javafx.scene.control.TabPane
 import javafx.scene.control.TitledPane
 import javafx.stage.Stage
 import javafx.stage.Window
+import qupath.lib.color.ColorModelFactory
 import qupath.lib.gui.QuPathGUI
 import qupath.lib.gui.prefs.PathPrefs
 import qupath.lib.gui.viewer.overlays.PixelClassificationOverlay
 import qupath.lib.images.ImageData
+import qupath.lib.images.servers.ImageChannel
+import qupath.lib.images.servers.PixelType
 import qupath.lib.images.servers.WrappedBufferedImageServer
 import qupath.lib.objects.PathObjects
 import qupath.lib.objects.classes.PathClass
@@ -92,13 +97,14 @@ try {
             extension('CI Denoise')
             extension('CI Deep Learning Segmentation')
             extension('CI Pixel Classifier')
+            extension('CI Spectral Unmixing')
             extension('CI Tools')
             onFx {
                 def run = actionFrom(menu, 'Run deconvolution', 'qupath-ci-deconvolve')
                 assert menu.graphic instanceof javafx.scene.image.ImageView && run.graphic == null:
                     'CI Deconvolve branding should appear on the extension menu'
                 def names = gui.getMenu('Extensions', false).items*.text
-                def expected = ['CI Deconvolve', 'CI Denoise', 'CI Deep Learning Segmentation', 'CI Pixel Classifier', 'CI Tools']
+                def expected = ['CI Deconvolve', 'CI Denoise', 'CI Deep Learning Segmentation', 'CI Pixel Classifier', 'CI Spectral Unmixing', 'CI Tools']
                 def start = names.indexOf(expected.first())
                 assert names.drop(start).take(expected.size()) == expected:
                     "CI extensions are not grouped in the Extensions menu: $names"
@@ -156,6 +162,29 @@ try {
                 'CI Denoise window did not shrink when Advanced settings closed'
             onFx { window('CI Denoise').scene.root.lookupAll('.button').find { it.text == 'Cancel' }.fire() }
             println 'CI Denoise ran Noise2Noise-FMD on the CPU and resized its settings dialog.'
+        },
+        CI_SPECTRAL_UNMIXING_SMOKE_OK: {
+            def menu = extension('CI Spectral Unmixing')
+            def channels = [ImageChannel.getInstance('Source', 0x00ff00), ImageChannel.getInstance('Target', 0xff00ff)]
+            def pixels = Raster.createBandedRaster(DataBuffer.TYPE_USHORT, 256, 192, 2, null)
+            def color = ColorModelFactory.createColorModel(PixelType.UINT16, channels)
+            def image = new BufferedImage(color, pixels, false, null)
+            def server = new WrappedBufferedImageServer('diagnostics-ci-spectral-unmixing', image, channels)
+            def run = onFx {
+                gui.viewer.setImageData(new ImageData(server, ImageData.ImageType.FLUORESCENCE))
+                assert menu.graphic instanceof javafx.scene.image.ImageView: 'CI Spectral Unmixing menu icon is missing'
+                actionFrom(menu, 'Run Unmixing', 'qupath-ci-spectral-unmixing')
+            }
+            Platform.runLater { run.fire() }
+            assert waitFor(20) { window('CI Spectral Unmixing')?.icons }:
+                'CI Spectral Unmixing dialog did not open with its icon'
+            onFx {
+                def root = window('CI Spectral Unmixing').scene.root
+                assert root.lookupAll('.combo-box').any { it.items*.toString().any { label -> label.startsWith('PICASSO-style') } }:
+                    'CI Spectral Unmixing is missing its PICASSO method'
+                root.lookupAll('.button').find { it.text == 'Cancel' }.fire()
+            }
+            println 'CI Spectral Unmixing loaded from the bundled JAR and opened its branded dialog.'
         },
         CI_TOOLS_SMOKE_OK: {
             def menu = extension('CI Tools')

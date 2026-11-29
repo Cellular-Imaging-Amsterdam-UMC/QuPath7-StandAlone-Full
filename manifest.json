@@ -1082,6 +1082,11 @@
                                         "sha256":  "4d74466eb73738a3189fb029e4dac7ff7dc0ef8be501f1831ecb34c54b62af06"
                                     },
                                     {
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-spectral-unmixing-0.1.0.jar",
+                                        "bytes":  74936,
+                                        "sha256":  "18ecb87272cf3e0469deb17d0a154450ec175d91099bed271bbaf08cd007c786"
+                                    },
+                                    {
                                         "path":  "QuPathExtensions/extensions/qupath-ci-tools-0.3.0.jar",
                                         "bytes":  46472,
                                         "sha256":  "fba4c9cbdbc74e15bc40102ec6c0077007af1f56ebf4f2e56ae8315ff4ece827"

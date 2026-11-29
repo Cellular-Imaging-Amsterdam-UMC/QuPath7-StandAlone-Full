@@ -60,6 +60,10 @@ $ciDenoise = @(Get-ChildItem -LiteralPath (Join-Path $repoRoot 'QuPathExtensions
     Where-Object Name -match '^qupath-ci-denoise-[0-9]+\.[0-9]+\.[0-9]+\.jar$')
 if ($ciDenoise.Count -ne 1) { throw 'Install exactly one CI Denoise JAR before packaging.' }
 $requiredPaths += "QuPathExtensions\extensions\$($ciDenoise[0].Name)"
+$ciSpectralUnmixing = @(Get-ChildItem -LiteralPath (Join-Path $repoRoot 'QuPathExtensions/extensions') -File |
+    Where-Object Name -match '^qupath-ci-spectral-unmixing-[0-9]+\.[0-9]+\.[0-9]+\.jar$')
+if ($ciSpectralUnmixing.Count -ne 1) { throw 'Install exactly one CI Spectral Unmixing JAR before packaging.' }
+$requiredPaths += "QuPathExtensions\extensions\$($ciSpectralUnmixing[0].Name)"
 $ciTools = @(Get-ChildItem -LiteralPath (Join-Path $repoRoot 'QuPathExtensions/extensions') -File |
     Where-Object Name -match '^qupath-ci-tools-[0-9]+\.[0-9]+\.[0-9]+\.jar$')
 if ($ciTools.Count -ne 1) { throw 'Install exactly one CI Tools JAR before packaging.' }
