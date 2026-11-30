@@ -117,21 +117,53 @@ Test-RequiredPath "QuPathSharedScripts" "Shared scripts folder" -Directory | Out
 Test-RequiredPath "PythonEnvs\qupathenv\python.exe" "Portable Python" | Out-Null
 
 Write-Host ""
-Write-Host '---- CI DL Segmentation offline models ----'
-Test-RequiredPath 'models\cellpose3\cyto3' 'Cellpose 3 cyto3' | Out-Null
+Write-Host '---- Offline model assets ----'
+$cellpose3 = @(
+    'cyto3', 'nucleitorch_0', 'cyto2_cp3', 'tissuenet_cp3', 'livecell_cp3', 'yeast_PhC_cp3', 'yeast_BF_cp3',
+    'bact_phase_cp3', 'bact_fluor_cp3', 'deepbacs_cp3', 'cyto2torch_0', 'cytotorch_0', 'CPx', 'transformer_cp3',
+    'neurips_cellpose_default', 'neurips_cellpose_transformer', 'neurips_grayscale_cyto2',
+    'CP', 'TN1', 'TN2', 'TN3', 'LC1', 'LC2', 'LC3', 'LC4',
+    'size_cyto3.npy', 'size_cytotorch_0.npy', 'size_cyto2torch_0.npy', 'size_nucleitorch_0.npy'
+)
+foreach ($file in $cellpose3) {
+    Test-RequiredPath "models\cellpose3\$file" 'Cellpose 3 asset' | Out-Null
+}
 foreach ($model in @('cpsam_v2', 'cpsam', 'cpdino', 'cpdino-vitb')) {
     Test-RequiredPath "models\cellpose-sam\$model" "Cellpose-SAM $model" | Out-Null
 }
-foreach ($file in @('SD_Nuclei_Versatile.pt', 'config.json', 'thresholds.json')) {
-    Test-RequiredPath "models\stardist\SD_Nuclei_Versatile\$file" 'StarDist PyTorch nuclei model' | Out-Null
+foreach ($model in @('SD_Nuclei_Versatile', 'SD_Foci_Aggregates', 'SD_Foci_Finn')) {
+    foreach ($file in @("$model.pt", 'config.json', 'thresholds.json')) {
+        Test-RequiredPath "models\stardist\$model\$file" 'StarDist PyTorch asset' | Out-Null
+    }
 }
-Test-RequiredPath 'stardist_models\dsb2018_heavy_augment.pb' 'StarDist-QP nuclei model' | Out-Null
-Test-RequiredPath 'models\instanseg\single_channel_nuclei\instanseg.pt' 'InstanSeg single-channel nuclei model' | Out-Null
-foreach ($file in @('best.pt', 'config.yaml')) {
-    Test-RequiredPath "spotiflow_models\models\general\$file" 'Spotiflow general model' | Out-Null
+foreach ($file in @('dsb2018_heavy_augment.pb', 'he_heavy_augment.pb', 'aggr.pb', 'NucleiFoci.pb')) {
+    Test-RequiredPath "stardist_models\$file" 'StarDist-QP model' | Out-Null
+}
+foreach ($folder in @('models\instanseg', 'instanseg_models')) {
+    foreach ($model in @('brightfield_nuclei', 'fluorescence_nuclei_and_cells', 'single_channel_nuclei')) {
+        foreach ($file in @('instanseg.pt', 'rdf.yaml')) {
+            Test-RequiredPath "$folder\$model\$file" 'InstanSeg asset' | Out-Null
+        }
+    }
+}
+foreach ($model in @('general', 'hybiss', 'synth_complex', 'synth_3d', 'smfish_3d', 'fluo_live')) {
+    Test-RequiredPath "spotiflow_models\models\$model.zip" 'Spotiflow offline archive' | Out-Null
+    foreach ($file in @('best.pt', 'config.yaml', 'thresholds.yaml')) {
+        Test-RequiredPath "spotiflow_models\models\$model\$file" 'Spotiflow asset' | Out-Null
+    }
 }
 Test-RequiredPath 'models\microsam\vit_b_lm.pt' 'microSAM ViT-B checkpoint' | Out-Null
 Test-RequiredPath 'models\microsam\vit_t_lm.pt' 'microSAM ViT-Tiny checkpoint' | Out-Null
+$fluoresfmReady = $true
+foreach ($file in @('epoch_0_iter_700000.pt', 'open_clip_pytorch_model.bin',
+        'tokenizer\config.json', 'tokenizer\tokenizer_config.json', 'tokenizer\vocab.txt')) {
+    if (-not (Test-RequiredPath "models\fluoresfm\$file" 'FluoResFM asset')) {
+        $fluoresfmReady = $false
+    }
+}
+if (-not $fluoresfmReady) {
+    Write-Check 'INFO' 'Install FluoResFM with tools\Install-FluoResFMModels.ps1 and rerun diagnostics.'
+}
 foreach ($model in @('cellsam_general', 'cellsam_extra')) {
     $path = "models\cellsam\$model.pt"
     $checkpoint = Get-Item -LiteralPath (Join-Path $repoRoot $path) -ErrorAction SilentlyContinue
@@ -157,7 +189,8 @@ Test-ExpectedJar 'qupath-ci-deconvolve' 'CI Deconvolve' 'qupath.ext.cideconvolve
 Test-ExpectedJar 'qupath-ci-denoise' 'CI Denoise' 'qupath.ext.cidenoise.CIDenoiseExtension' `
     -Resources @('qupath/ext/cidenoise/workspace.css', 'qupath/ext/cidenoise/icon.png',
         'qupath/ext/cidenoise/noise2noise-fmd.onnx', 'qupath/ext/cidenoise/noise2noise-fmd.pt',
-        'qupath/ext/cidenoise/cuda_worker.py')
+        'qupath/ext/cidenoise/cuda_worker.py', 'qupath/ext/cidenoise/fluoresfm_worker.py',
+        'qupath/ext/cidenoise/fluoresfm_unet.py', 'qupath/ext/cidenoise/fluoresfm_attention.py')
 Test-ExpectedJar 'qupath-ci-spectral-unmixing' 'CI Spectral Unmixing' 'qupath.ext.cispectralunmixing.CISpectralUnmixingExtension' `
     -Resources @('qupath/ext/cispectralunmixing/workspace.css',
         'META-INF/licenses/cispectralunmixing/LICENSE', 'META-INF/licenses/cispectralunmixing/THIRD_PARTY.md')
@@ -181,6 +214,7 @@ $smokeReady = Test-RequiredPath $smokeScript 'CI extension smoke tests'
 
 Write-Host ""
 $python = Join-Path $repoRoot "PythonEnvs\qupathenv\python.exe"
+$hasCuda = $false
 if ((-not $Quick -or $Full) -and (Test-Path -LiteralPath $python -PathType Leaf)) {
     Write-Host '---- Python backends ----'
     $code = @'
@@ -215,7 +249,8 @@ for name, modules in checks.items():
         print(f'[PASS] {name} imports', flush=True)
 raise SystemExit(int(failed))
 '@
-    $code | & $python -
+    $pythonOutput = $code | & $python - | ForEach-Object { Write-Host $_; $_ }
+    $hasCuda = [bool]($pythonOutput -match '^torch=.*CUDA available=True$')
     if ($LASTEXITCODE -eq 0) {
         Write-Check "PASS" "Python backend imports succeeded"
     } else {
@@ -229,6 +264,11 @@ if ($Full -and $smokeReady) {
     $console = Join-Path $repoRoot 'QuPath-v0.7.0-Windows\QuPath-0.7.0 (console).exe'
     if (Test-Path -LiteralPath $console -PathType Leaf) {
         $env:QUPATH_BASE = $repoRoot
+        $testFluoresfm = $fluoresfmReady -and $hasCuda
+        $env:QUPATH_DIAGNOSTICS_TEST_FLUORESFM = if ($testFluoresfm) { '1' } else { '0' }
+        if ($fluoresfmReady -and -not $hasCuda) {
+            Write-Check 'INFO' 'FluoResFM inference skipped because PyTorch CUDA is unavailable.'
+        }
         # The QuPath CLI loads the profile's extensions before the Groovy script starts.
         $hasher = [Security.Cryptography.SHA256]::Create()
         try {
@@ -248,6 +288,7 @@ if ($Full -and $smokeReady) {
             CI_PIXEL_SMOKE_OK = 'CI Pixel Classifier'
             CI_DL_SMOKE_OK = 'CI DL Segmentation'
         }
+        if ($testFluoresfm) { $markers['FLUORESFM_SMOKE_OK'] = 'FluoResFM CUDA inference and export' }
         foreach ($marker in $markers.Keys) {
             if ($output -contains $marker) {
                 Write-Check 'PASS' "$($markers[$marker]) smoke test"

@@ -289,6 +289,44 @@ try {
             println 'CI DL Segmentation opened its four windows and completed an offline Cellpose 3 CPU prediction.'
         }
     ]
+    if (System.getenv('QUPATH_DIAGNOSTICS_TEST_FLUORESFM') == '1') {
+        tests.FLUORESFM_SMOKE_OK = {
+            def menu = extension('CI Denoise')
+            def loader = onFx { actionFrom(menu, 'Run Denoising', 'qupath-ci-denoise').onAction.class.classLoader }
+            def denoise = loader.loadClass('qupath.ext.cidenoise.CIDenoise')
+            def model = loader.loadClass('qupath.ext.cidenoise.CIDenoise$Model')
+            def device = loader.loadClass('qupath.ext.cidenoise.CIDenoise$Device')
+            def format = loader.loadClass('qupath.ext.cidenoise.CIDenoise$Format')
+            def region = loader.loadClass('qupath.ext.cidenoise.CIDenoise$Region')
+            def settings = loader.loadClass('qupath.ext.cidenoise.CIDenoise$FluoResFMSettings')
+            def options = loader.loadClass('qupath.ext.cidenoise.CIDenoise$Options')
+            def base = userDirectory.parentFile.toPath()
+            def input = new BufferedImage(64, 64, BufferedImage.TYPE_USHORT_GRAY)
+            for (int y = 0; y < 64; y++) {
+                for (int x = 0; x < 64; x++) {
+                    input.raster.setSample(x, y, 0, 100 + 2 * x + y)
+                }
+            }
+            def output = java.nio.file.Files.createTempDirectory('qupath-fluoresfm-diagnostics-')
+            def source = new WrappedBufferedImageServer('diagnostics-fluoresfm', input)
+            try {
+                def testOptions = options.newInstance(format.OME_TIFF, false, 64, 16, [0], device.CUDA,
+                        base.resolve('PythonEnvs/qupathenv/python.exe'), model.FLUORESFM, 100,
+                        settings.newInstance(base.resolve('models/fluoresfm'), 'widefield fluorescence microscopy'))
+                def path = denoise.run(source, region.fullImage(source), output, testOptions)
+                assert path.fileName.toString().contains('_fluoresfm'): "Unexpected FluoResFM output: $path"
+                def image = javax.imageio.ImageIO.read(path.toFile())
+                assert image?.width == 64 && image.height == 64: 'FluoResFM returned an invalid image'
+                def samples = image.raster.getSamples(0, 0, 64, 64, 0, (float[])null)
+                assert samples.every { Float.isFinite(it) }: 'FluoResFM output contains non-finite values'
+                assert samples.min() < samples.max(): 'FluoResFM output is constant'
+                println 'CI Denoise ran FluoResFM on NVIDIA CUDA and exported a readable OME-TIFF.'
+            } finally {
+                source.close()
+                output.toFile().deleteDir()
+            }
+        }
+    }
     def failures = []
     tests.each { marker, test ->
         try {

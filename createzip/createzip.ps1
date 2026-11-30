@@ -37,7 +37,18 @@ $requiredPaths = @(
     "models\instanseg\single_channel_nuclei\instanseg.pt",
     "models\microsam\vit_b_lm.pt",
     "models\microsam\vit_t_lm.pt",
+    "models\fluoresfm\epoch_0_iter_700000.pt",
+    "models\fluoresfm\open_clip_pytorch_model.bin",
+    "models\fluoresfm\tokenizer\config.json",
+    "models\fluoresfm\tokenizer\tokenizer_config.json",
+    "models\fluoresfm\tokenizer\vocab.txt",
     "spotiflow_models\models\general\best.pt",
+    "spotiflow_models\models\general.zip",
+    "spotiflow_models\models\hybiss.zip",
+    "spotiflow_models\models\synth_complex.zip",
+    "spotiflow_models\models\synth_3d.zip",
+    "spotiflow_models\models\smfish_3d.zip",
+    "spotiflow_models\models\fluo_live.zip",
     "QuPath-v0.7.0-Windows\QuPath-0.7.0.exe",
     "QuPath-v0.7.0-Windows\QuPath-0.7.0 (console).exe",
     "QuPathPrefs\QuPathPlus.xml",
@@ -47,6 +58,7 @@ $requiredPaths = @(
     "PythonEnvs\qupathenv\python.exe",
     "PythonEnvs\requirements-cuda.txt",
     "PythonEnvs\requirements-cpu.txt",
+    "tools\Install-FluoResFMModels.ps1",
     "tools\RunDiagnostics.ps1",
     "tools\Test-CIExtensions.groovy",
     "tools\CheckExtensionCatalog.ps1",
@@ -101,7 +113,7 @@ $excludedPaths = @(
     "extensions_test\cideconvolve_extension_montage.png"
 )
 $exclusions = @($excludedPaths | ForEach-Object { "-x!$rootName\$_" })
-$exclusions += @("-xr!__pycache__", "-xr!*.pyc", "-xr!*.pyo", "-xr!$rootName\PythonEnvs\qupathenv\*.pdb", "-x!$rootName\spotiflow_models\models\*.zip")
+$exclusions += @("-xr!__pycache__", "-xr!*.pyc", "-xr!*.pyo", "-xr!$rootName\PythonEnvs\qupathenv\*.pdb")
 
 Write-Host "[INFO] Repository : $repoRoot"
 Write-Host "[INFO] Output ZIP : $OutputPath"

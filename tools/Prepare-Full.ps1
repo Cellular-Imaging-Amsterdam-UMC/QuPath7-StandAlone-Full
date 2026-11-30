@@ -31,6 +31,21 @@ if ($LASTEXITCODE -ne 0) { throw 'Dependency installation failed.' }
 & $python -m pip check
 if ($LASTEXITCODE -ne 0) { throw 'The shared Python environment has inconsistent dependencies.' }
 
+# Spotiflow looks up its registered ZIPs even when the model folders already exist.
+$spotiflowCache = Join-Path $root 'spotiflow_models/models'
+$prepareSpotiflow = @'
+from pathlib import Path
+import sys
+
+from spotiflow.model.pretrained import get_pretrained_model_path, list_registered
+
+cache = Path(sys.argv[1])
+for name in list_registered():
+    print(get_pretrained_model_path(name, cache_dir=cache))
+'@
+$prepareSpotiflow | & $python - $spotiflowCache
+if ($LASTEXITCODE -ne 0) { throw 'Could not prepare the offline Spotiflow cache.' }
+
 foreach ($folder in 'cellpose3', 'cellpose-sam', 'stardist', 'instanseg') {
     Copy-Directory (Join-Path $ci "models/$folder") (Join-Path $root "models/$folder")
 }
@@ -73,5 +88,6 @@ Install-MicroSamModel 'vit_t_lm.pt' '32b92ab64959088878a1cc3e52b9b64aaa0ba4b24c9
     'https://uk1s3.embassy.ebi.ac.uk/public-datasets/bioimage.io/faithful-chicken/1.1/files/vit_t.pt'
     'https://huggingface.co/amorsi/micro-sam-vit-t-lm/resolve/main/model.pt'
 )
+& (Join-Path $PSScriptRoot 'Install-FluoResFMModels.ps1')
 & (Join-Path $PSScriptRoot 'Update-QuPathExtensions.ps1')
 Write-Host '[PASS] Runtime and local model caches prepared.'

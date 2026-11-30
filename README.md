@@ -2,11 +2,15 @@
 
 This bundle combines QuPath 0.7.0, the existing portable extensions and scripts, CI DL Segmentation, and a shared Python 3.12 runtime. It has a dedicated QuPath preferences profile and includes the checkpoints for offline use.
 
-Extract the ZIP and run **RunQuPath7.0.cmd**. Open **Extensions → CI Deep Learning Segmentation → Prediction** or **Training**.
+## Install on Windows
+
+1. Extract the prepared Standalone Full ZIP. For a Git checkout, follow [Build from a checkout](#build-from-a-checkout) to install the runtime and model files.
+2. Run `.\RunDiagnostics.cmd /quick` from the extracted folder. ZIPs built with the current preparation script include FluoResFM and its text encoder files. To add them to an existing installation that has the current scripts, run `.\tools\Install-FluoResFMModels.ps1` from PowerShell in the standalone folder. This downloads about 3.5 GB and verifies the files against the CI Denoise checksums.
+3. Start **RunQuPath7.0.cmd**. Open **Extensions → CI Deep Learning Segmentation → Prediction** or **Training**.
 
 **CI Deconvolve** is included and uses the shared Python runtime. Open an image and choose **Extensions → CI Deconvolve → Run deconvolution**. The run log closes after a successful export. QuPath adds compatible results to the project, preserves channel colors and opens the first result. [CI Deconvolve documentation](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-deconvolve)
 
-**CI Denoise** includes Noise2Noise-FMD and a **Denoising strength** control that starts at 100%. It also offers **FluoResFM (deconvolution)** on NVIDIA CUDA using optional model files. For a new installation, follow the setup in the linked CI Denoise documentation and place the files under `models/fluoresfm`. Open a fluorescence image and choose **Extensions → CI Denoise → Run Denoising**. QuPath adds successful results to the project and opens the first result. The progress display counts processing and export tiles. **Auto** in **Advanced settings** uses NVIDIA CUDA when the bundled PyTorch environment can initialize it, with a CPU fallback. Select the full image or annotations, choose OME-Zarr or OME-TIFF, and optionally enable **Create max-Z projection** to project the denoised slices. [CI Denoise documentation](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-denoise)
+**CI Denoise** includes Noise2Noise-FMD and a **Denoising strength** control that starts at 100%. **FluoResFM (deconvolution)** uses the bundled model files and requires NVIDIA CUDA. Open a fluorescence image and choose **Extensions → CI Denoise → Run Denoising**. QuPath adds successful results to the project and opens the first result. The progress display counts processing and export tiles. For Noise2Noise-FMD, **Auto** in **Advanced settings** uses NVIDIA CUDA when the bundled PyTorch environment can initialize it, with a CPU fallback. Select the full image or annotations, choose OME-Zarr or OME-TIFF, and optionally enable **Create max-Z projection** to project the denoised slices. [CI Denoise documentation](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-denoise)
 
 **CI Spectral Unmixing** is bundled as v0.1.0. Open a multichannel fluorescence image and choose **Extensions → CI Spectral Unmixing → Run Unmixing**. Choose linear bleed-through correction or PICASSO-style unmixing and export an OME-TIFF plus a JSON report. The bundled JAR includes the GPL-3.0-or-later license and upstream notices. [Release and corresponding source](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-spectral-unmixing/releases/tag/v0.1.0)
 
@@ -19,15 +23,16 @@ Extract the ZIP and run **RunQuPath7.0.cmd**. Open **Extensions → CI Deep Lear
 | StarDist PyTorch | `models/stardist` |
 | StarDist-QP | `stardist_models` |
 | InstanSeg | `models/instanseg` |
-| Spotiflow | `spotiflow_models/models` |
+| Spotiflow | `spotiflow_models/models` with all six registered model folders and their ZIPs |
 | µSAM | `models/microsam/vit_b_lm.pt` and `vit_t_lm.pt` |
-| CellSAM | Place your DeepCell checkpoint in `models/cellsam` or browse to it in Prediction. |
+| CellSAM | `models/cellsam/cellsam_general.pt` and `cellsam_extra.pt` from the access-controlled archive |
+| CI Denoise | Noise2Noise-FMD in the extension JAR. FluoResFM weights, BiomedCLIP text weights and the BiomedBERT tokenizer in `models/fluoresfm` |
 
 The environment uses Cellpose 4 and the namespaced `cellpose3_legacy` package. It also includes DINOv3, Transformers, and the original CI-Deconvolve backend. The legacy BIOP scripts use a wrapper that selects Cellpose 3 in the shared environment. The bundled PyTorch supports CPU and CUDA.
 
-## Rebuild locally
+## Build from a checkout
 
-The private repository contains the configuration, scripts and extension JARs. Populate the local QuPath binaries, Python environment and checkpoints before building a ZIP.
+The private repository contains the configuration, scripts and extension JARs. Run the preparation script for each fresh checkout. Supply a separate Windows portable QuPath installation and a CI Segmentation checkout with its offline model cache. Close QuPath before running preparation.
 
 ```powershell
 .\tools\Prepare-Full.ps1 -BaseStandalone '..\QuPath7-StandAlone' -CiSegmentation 'C:\rahoebe\Python\cisegmentation'
@@ -35,7 +40,7 @@ The private repository contains the configuration, scripts and extension JARs. P
 .\createzip\createzip.ps1 -OutputPath .\dist\QuPath7-StandAlone-Full-Windows.zip
 ```
 
-The build script uses 7-Zip, generates the manifest and verifies the archive. Preparation installs the three pinned QuPath extension updates and downloads the CellposeDINO and µSAM checkpoints if they are missing. For CellSAM, request access to the [official archive](https://huggingface.co/vanvalenlab/cellsam) on Hugging Face. After downloading, run `PythonEnvs\qupathenv\python.exe tools\Install-CellSAMModels.py <path-to-archive>`. The script verifies the official SHA-256 and installs the two checkpoints for offline use. The model weights have non-commercial terms.
+The build script uses 7-Zip, generates the manifest and verifies the archive. Preparation installs the pinned QuPath extension updates, fills the Spotiflow cache and downloads missing CellposeDINO, µSAM and FluoResFM files. The ZIP includes the FluoResFM files and keeps the Spotiflow ZIPs for offline model lookup. For CellSAM, request access to the [official archive](https://huggingface.co/vanvalenlab/cellsam) on Hugging Face. After downloading, run `PythonEnvs\qupathenv\python.exe tools\Install-CellSAMModels.py <path-to-archive>`. With an existing Hugging Face login that has access, you can pass `--download` to the same script instead of the archive path. The script verifies the official SHA-256 and installs both checkpoints for offline use. The model weights have non-commercial terms.
 
 ## Update CI DL Segmentation
 
@@ -43,9 +48,9 @@ Close QuPath and run `.\tools\Update-CIDLSegmentation.ps1` to install the latest
 
 ## Diagnostics
 
-- `.\RunDiagnostics.cmd /quick` checks the bundle, extension JARs and local model files.
+- `.\RunDiagnostics.cmd /quick` checks the bundle, extension JARs and model files for each bundled model family, including FluoResFM and the six Spotiflow caches.
 - `.\RunDiagnostics.cmd` also imports each Python backend, reports the PyTorch version and checks CUDA availability. CPU-only systems can pass diagnostics.
-- `.\RunDiagnostics.cmd /full` also checks the ABBA atlas import action and both script menu items, validates the CI Deconvolve, CI Denoise and CI Spectral Unmixing menus, opens the unmixing dialog, and runs Noise2Noise-FMD inference. It trains and checks a pixel classifier, opens the CI DL windows and runs an offline Cellpose 3 CPU prediction using a preferences profile specific to this bundle's location.
+- `.\RunDiagnostics.cmd /full` also checks the ABBA atlas import action and both script menu items, validates the CI Deconvolve, CI Denoise and CI Spectral Unmixing menus, opens the unmixing dialog, and runs Noise2Noise-FMD inference. With PyTorch CUDA available it also runs FluoResFM deconvolution and verifies the OME-TIFF output. It trains and checks a pixel classifier, opens the CI DL windows and runs an offline Cellpose 3 CPU prediction using a preferences profile specific to this bundle's location.
 
 The diagnostics report missing CellSAM checkpoints as warnings because they require a separate download. A failed check returns a nonzero exit code.
 
