@@ -178,24 +178,33 @@ Write-Host ""
 Write-Host "---- Extension jars ----"
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 Test-ExpectedJar 'qupath-ci-dl-segmentation' 'CI DL Segmentation' 'qupath.ext.cidl.CiDeepLearningExtension' `
-    -Resources @('qupath/ext/cidl/backend.py', 'qupath/ext/cidl/workspace.css')
-Test-ExpectedJar 'qupath-ci-pixel-classifier' 'CI Pixel Classifier' 'qupath.ext.cipixel.CiPixelClassifierExtension'
+    -Resources @('qupath/ext/cidl/backend.py', 'qupath/ext/cidl/workspace.css', 'qupath/ext/cidl/WorkflowSegmentation.class')
+Test-ExpectedJar 'qupath-ci-pixel-classifier' 'CI Pixel Classifier' 'qupath.ext.cipixel.CiPixelClassifierExtension' `
+    -Resources @('qupath/ext/cipixel/WorkflowPixels.class')
+Test-ExpectedJar 'qupath-ci-object-classifier' 'CI Object Classifier' 'qupath.ext.ciobjects.CIObjectClassifierExtension' `
+    -Resources @('qupath/ext/ciobjects/WorkflowObjects.class', 'META-INF/qupath-ci/skills/qupath-ci-object-classifier/SKILL.md')
+Test-ExpectedJar 'qupath-ci-workflow' 'CI Workflow' 'qupath.ext.ciworkflow.CIWorkflowExtension' `
+    -Resources @('qupath/ext/ciworkflow/graph/index.html', 'qupath/ext/ciworkflow/WorkflowRunDirectory.class')
+Test-ExpectedJar 'qupath-ci-analysis' 'CI Analysis' 'qupath.ext.cianalysis.CIAnalysisExtension' `
+    -Resources @('qupath/ext/cianalysis/SaveResults.class', 'qupath/ext/cianalysis/results-report.py')
+Test-ExpectedJar 'qupath-ci-mcp-server' 'CI MCP Server' 'qupath.ext.cimcp.CIMcpServer'
 Test-ExpectedJar 'qupath-extension-stardist' 'StarDist'
 Test-ExpectedJar 'qupath-extension-cellpose' 'Cellpose'
 Test-ExpectedJar 'qupath-extension-instanseg' 'InstanSeg'
 Test-ExpectedJar 'qupath-extension-spotiflow' 'Spotiflow'
 Test-ExpectedJar 'qupath-ci-deconvolve' 'CI Deconvolve' 'qupath.ext.cideconvolve.CIDeconvolveExtension' `
-    -Resources @('qupath/ext/cideconvolve/workspace.css')
+    -Resources @('qupath/ext/cideconvolve/workspace.css', 'qupath/ext/cideconvolve/WorkflowDeconvolution.class')
 Test-ExpectedJar 'qupath-ci-denoise' 'CI Denoise' 'qupath.ext.cidenoise.CIDenoiseExtension' `
     -Resources @('qupath/ext/cidenoise/workspace.css', 'qupath/ext/cidenoise/icon.png',
         'qupath/ext/cidenoise/noise2noise-fmd.onnx', 'qupath/ext/cidenoise/noise2noise-fmd.pt',
         'qupath/ext/cidenoise/cuda_worker.py', 'qupath/ext/cidenoise/fluoresfm_worker.py',
-        'qupath/ext/cidenoise/fluoresfm_unet.py', 'qupath/ext/cidenoise/fluoresfm_attention.py')
+        'qupath/ext/cidenoise/fluoresfm_unet.py', 'qupath/ext/cidenoise/fluoresfm_attention.py',
+        'qupath/ext/cidenoise/WorkflowDenoise.class')
 Test-ExpectedJar 'qupath-ci-spectral-unmixing' 'CI Spectral Unmixing' 'qupath.ext.cispectralunmixing.CISpectralUnmixingExtension' `
-    -Resources @('qupath/ext/cispectralunmixing/workspace.css',
+    -Resources @('qupath/ext/cispectralunmixing/workspace.css', 'qupath/ext/cispectralunmixing/WorkflowUnmixing.class',
         'META-INF/licenses/cispectralunmixing/LICENSE', 'META-INF/licenses/cispectralunmixing/THIRD_PARTY.md')
 Test-ExpectedJar 'qupath-ci-tools' 'CI Tools' 'qupath.ext.citools.CIToolsExtension' `
-    -Resources @('qupath/ext/citools/workspace.css')
+    -Resources @('qupath/ext/citools/workspace.css', 'qupath/ext/citools/WorkflowCalibration.class')
 if (Get-ChildItem -LiteralPath (Join-Path $repoRoot 'QuPathExtensions\extensions') `
         -Filter 'qupath-extension-cideconvolve-*.jar' -File -ErrorAction SilentlyContinue) {
     Add-Fail 'A legacy CI Deconvolve JAR remains in the extensions folder. Keep only qupath-ci-deconvolve-*.jar.'
@@ -231,6 +240,7 @@ checks = {
     'CellSAM': ('cellSAM',),
     'microSAM': ('micro_sam.util',),
     'CI Deconvolve': ('ci_deconvolve',),
+    'CI Analysis PDF reports': ('reportlab', 'resvg_py'),
 }
 print('Python ' + sys.version.split()[0], flush=True)
 failed = False
@@ -287,6 +297,7 @@ if ($Full -and $smokeReady) {
             CI_TOOLS_SMOKE_OK = 'CI Tools'
             CI_PIXEL_SMOKE_OK = 'CI Pixel Classifier'
             CI_DL_SMOKE_OK = 'CI DL Segmentation'
+            CI_WORKFLOW_BUNDLE_SMOKE_OK = 'CI Workflow, Analysis, Object Classifier and MCP'
         }
         if ($testFluoresfm) { $markers['FLUORESFM_SMOKE_OK'] = 'FluoResFM CUDA inference and export' }
         foreach ($marker in $markers.Keys) {

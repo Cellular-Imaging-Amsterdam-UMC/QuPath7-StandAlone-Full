@@ -80,6 +80,13 @@ $ciTools = @(Get-ChildItem -LiteralPath (Join-Path $repoRoot 'QuPathExtensions/e
     Where-Object Name -match '^qupath-ci-tools-[0-9]+\.[0-9]+\.[0-9]+\.jar$')
 if ($ciTools.Count -ne 1) { throw 'Install exactly one CI Tools JAR before packaging.' }
 $requiredPaths += "QuPathExtensions\extensions\$($ciTools[0].Name)"
+foreach ($stem in 'qupath-ci-workflow', 'qupath-ci-analysis', 'qupath-ci-mcp-server', 'qupath-ci-object-classifier') {
+    $pattern = '^' + [regex]::Escape($stem) + '-[0-9]+\.[0-9]+\.[0-9]+\.jar$'
+    $bundled = @(Get-ChildItem -LiteralPath (Join-Path $repoRoot 'QuPathExtensions/extensions') -File |
+        Where-Object Name -match $pattern)
+    if ($bundled.Count -ne 1) { throw "Install exactly one $stem JAR before packaging." }
+    $requiredPaths += "QuPathExtensions\extensions\$($bundled[0].Name)"
+}
 $missing = foreach ($relativePath in $requiredPaths) {
     if (-not (Test-Path -LiteralPath (Join-Path $repoRoot $relativePath))) { $relativePath }
 }

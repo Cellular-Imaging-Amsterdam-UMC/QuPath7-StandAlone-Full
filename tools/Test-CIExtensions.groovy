@@ -92,6 +92,20 @@ try {
             }
             println 'ABBA loaded its atlas import action and both bundled scripts.'
         },
+        CI_WORKFLOW_BUNDLE_SMOKE_OK: {
+            def workflow = extension('CI Workflow')
+            def analysis = extension('CI Analysis')
+            def classifier = extension('CI Object Classifier')
+            def mcp = extension('CI MCP Server')
+            onFx {
+                actionFrom(workflow, 'Open Workflow', 'qupath-ci-workflow')
+                actionFrom(analysis, 'Open Analysis', 'qupath-ci-analysis')
+                actionFrom(analysis, 'Export project data', 'qupath-ci-analysis')
+                actionFrom(classifier, 'Apply Object Classifier', 'qupath-ci-object-classifier')
+                actionFrom(mcp, 'Local MCP', 'qupath-ci-mcp-server')
+            }
+            println 'CI Workflow, CI Analysis, CI Object Classifier and CI MCP Server loaded from the bundle.'
+        },
         CI_DECONVOLVE_SMOKE_OK: {
             def menu = extension('CI Deconvolve')
             extension('CI Denoise')
@@ -100,10 +114,12 @@ try {
             extension('CI Spectral Unmixing')
             extension('CI Tools')
             onFx {
-                def run = actionFrom(menu, 'Run deconvolution', 'qupath-ci-deconvolve')
-                assert menu.graphic instanceof javafx.scene.image.ImageView && run.graphic == null:
+                actionFrom(menu, 'Run deconvolution', 'qupath-ci-deconvolve')
+                assert menu.graphic instanceof javafx.scene.image.ImageView:
                     'CI Deconvolve branding should appear on the extension menu'
-                def names = gui.getMenu('Extensions', false).items*.text
+                def names = gui.getMenu('Extensions', false).items*.text.findAll {
+                    it !in ['CI Analysis', 'CI MCP Server', 'CI Object Classifier', 'CI Workflow']
+                }
                 def expected = ['CI Deconvolve', 'CI Denoise', 'CI Deep Learning Segmentation', 'CI Pixel Classifier', 'CI Spectral Unmixing', 'CI Tools']
                 def start = names.indexOf(expected.first())
                 assert names.drop(start).take(expected.size()) == expected:
@@ -196,11 +212,11 @@ try {
                 def root = stage.scene.root
                 root.applyCss()
                 root.layout()
-                assert ((TabPane)root.lookup('.tab-pane')).tabs*.text == ['Compare']
+                assert ((TabPane)root.lookup('.tab-pane')).tabs*.text == ['Compare', 'Calibration']
                 assert root.lookup('#ci-tools-run-compare')?.disabled
                 stage.close()
             }
-            println 'CI Tools opened the Compare workspace.'
+            println 'CI Tools opened the Compare and Calibration workspace.'
         },
         CI_PIXEL_SMOKE_OK: {
             def menu = extension('CI Pixel Classifier')

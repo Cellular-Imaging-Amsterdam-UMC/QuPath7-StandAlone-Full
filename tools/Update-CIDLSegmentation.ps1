@@ -9,6 +9,7 @@ $extensions = (Resolve-Path -LiteralPath (Join-Path $root 'QuPathExtensions/exte
 $assetPattern = '^qupath-ci-dl-segmentation-[0-9]+\.[0-9]+\.[0-9]+\.jar$'
 $digest = $null
 $url = $null
+$automatic = -not $Version -and -not $JarPath
 
 if ($JarPath) {
     $source = Get-Item -LiteralPath $JarPath
@@ -25,6 +26,25 @@ if ($JarPath) {
 }
 if ($name -notmatch $assetPattern) { throw "Unexpected CI DL Segmentation JAR name: $name" }
 $target = Join-Path $extensions $name
+$old = @(Get-ChildItem -LiteralPath $extensions -File | Where-Object { $_.Name -match $assetPattern })
+$workflowEntry = 'qupath/ext/cidl/WorkflowSegmentation.class'
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+if ($automatic -and $old.Count -eq 1) {
+    $installedVersion = [version]($old[0].BaseName -replace '^qupath-ci-dl-segmentation-', '')
+    $releaseVersion = [version]([IO.Path]::GetFileNameWithoutExtension($name) -replace '^qupath-ci-dl-segmentation-', '')
+    if ($installedVersion -ge $releaseVersion) {
+        $currentJar = [IO.Compression.ZipFile]::OpenRead($old[0].FullName)
+        try { $supportsWorkflow = $null -ne $currentJar.GetEntry($workflowEntry) }
+        finally { $currentJar.Dispose() }
+        if ($supportsWorkflow) {
+            Write-Host "[PASS] Keeping bundled Workflow-compatible CI DL Segmentation $installedVersion."
+            exit 0
+        }
+        if ($installedVersion -gt $releaseVersion) {
+            throw 'The installed CI DL Segmentation is newer than the latest release and lacks workflow support.'
+        }
+    }
+}
 $staged = Join-Path $extensions ('.ci-dl-' + [guid]::NewGuid().ToString('N') + '.partial')
 if (Test-Path -LiteralPath $target) {
     $current = (Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash.ToLowerInvariant()
@@ -43,17 +63,18 @@ try {
     }
     $hash = (Get-FileHash -LiteralPath $staged -Algorithm SHA256).Hash.ToLowerInvariant()
     if ($digest -and $digest -ne "sha256:$hash") { throw 'Downloaded extension checksum did not match GitHub.' }
-    Add-Type -AssemblyName System.IO.Compression.FileSystem
     $zip = [IO.Compression.ZipFile]::OpenRead($staged)
     try {
         if ($null -eq $zip.GetEntry('qupath/ext/cidl/CiDeepLearningExtension.class')) {
             throw 'The JAR does not contain CI Deep Learning Segmentation.'
         }
+        if ($automatic -and $null -eq $zip.GetEntry($workflowEntry)) {
+            throw 'The published CI DL Segmentation JAR lacks workflow support.'
+        }
     } finally {
         $zip.Dispose()
     }
 
-    $old = @(Get-ChildItem -LiteralPath $extensions -File | Where-Object { $_.Name -match $assetPattern })
     $retired = Join-Path $root ('dist/retired-ci-dl/' + [guid]::NewGuid().ToString('N'))
     if ($old.Count) { New-Item -ItemType Directory -Path $retired -Force | Out-Null }
     $moved = [Collections.Generic.List[string]]::new()
