@@ -8,19 +8,24 @@ This bundle combines QuPath 0.7.0, the existing portable extensions and scripts,
 2. Run `.\RunDiagnostics.cmd /quick` from the extracted folder. ZIPs built with the current preparation script include FluoResFM and its text encoder files. To add them to an existing installation that has the current scripts, run `.\tools\Install-FluoResFMModels.ps1` from PowerShell in the standalone folder. This downloads about 3.5 GB and verifies the files against the CI Denoise checksums.
 3. Start **RunQuPath7.0.cmd**. Open **Extensions → CI Deep Learning Segmentation → Prediction** or **Training**.
 
-**CI Workflow v0.1.2** and **CI Analysis v0.5.3** are included. Open
+**CI Workflow v0.1.3** and **CI Analysis v0.5.4** are included. Open
 **Extensions → CI Workflow → Open Workflow…** to connect steps, or
 **Extensions → CI Analysis → Open Analysis…** to run a script.
 Connect the **Results** output to **Save Results** to save script output and
 optionally one PDF. The bundle includes CI MCP Server, CI Object Classifier,
 the workflow-enabled CI extensions, and the Python packages for PDF reports.
-[CI Workflow release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-workflow/releases/tag/v0.1.2) · [CI Analysis release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-analysis/releases/tag/v0.5.3)
+[CI Workflow release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-workflow/releases/tag/v0.1.3) · [CI Analysis release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-analysis/releases/tag/v0.5.4)
+
+The [CI extension update ZIP](https://github.com/Cellular-Imaging-Amsterdam-UMC/QuPath7-StandAlone-Full/releases/tag/v0.7.0-standalone.1)
+updates the JARs in an existing Standalone Full installation. It includes
+installation steps and checksums. The workflow palette shows the extensions
+available in QuPath, and prediction methods check their local model files.
 
 **CI Deconvolve** is included and uses the shared Python runtime. Open an image and choose **Extensions → CI Deconvolve → Run deconvolution**. The run log closes after a successful export. QuPath adds compatible results to the project, preserves channel colors and opens the first result. [CI Deconvolve documentation](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-deconvolve)
 
 **CI Denoise** includes Noise2Noise-FMD and a **Denoising strength** control that starts at 100%. **FluoResFM (deconvolution)** uses the bundled model files and requires NVIDIA CUDA. Open a fluorescence image and choose **Extensions → CI Denoise → Run Denoising**. QuPath adds successful results to the project and opens the first result. The progress display counts processing and export tiles. For Noise2Noise-FMD, **Auto** in **Advanced settings** uses NVIDIA CUDA when the bundled PyTorch environment can initialize it, with a CPU fallback. Select the full image or annotations, choose OME-Zarr or OME-TIFF, and optionally enable **Create max-Z projection** to project the denoised slices. [CI Denoise documentation](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-denoise)
 
-**CI Spectral Unmixing** is bundled as v0.1.0. Open a multichannel fluorescence image and choose **Extensions → CI Spectral Unmixing → Run Unmixing**. Choose linear bleed-through correction or PICASSO-style unmixing and export an OME-TIFF plus a JSON report. The bundled JAR includes the GPL-3.0-or-later license and upstream notices. [Release and corresponding source](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-spectral-unmixing/releases/tag/v0.1.0)
+**CI Spectral Unmixing** is bundled as v0.1.1. Open a multichannel fluorescence image and choose **Extensions → CI Spectral Unmixing → Run Unmixing**. Choose linear bleed-through correction or PICASSO-style unmixing and export an OME-TIFF plus a JSON report. The bundled JAR includes the GPL-3.0-or-later license and upstream notices. [Release and corresponding source](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-spectral-unmixing/releases/tag/v0.1.1)
 
 **CI Tools** includes **Compare**. Select two to four project images and right-click **Compare images…**, or open **Extensions → CI Tools → Compare images…**. Use the horizontal and vertical split controls when comparing three or four images. The Calibration tab sets spatial and optional time calibration and is also available as a workflow step. [CI Tools documentation](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-tools)
 
