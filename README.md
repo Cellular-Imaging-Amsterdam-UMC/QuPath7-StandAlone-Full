@@ -8,15 +8,15 @@ This bundle combines QuPath 0.7.0, the existing portable extensions and scripts,
 2. Run `.\RunDiagnostics.cmd /quick` from the extracted folder. ZIPs built with the current preparation script include FluoResFM and its text encoder files. To add them to an existing installation that has the current scripts, run `.\tools\Install-FluoResFMModels.ps1` from PowerShell in the standalone folder. This downloads about 3.5 GB and verifies the files against the CI Denoise checksums.
 3. Start **RunQuPath7.0.cmd**. Open **Extensions → CI Deep Learning Segmentation → Prediction** or **Training**.
 
-**CI Workflow v0.1.4**, **CI HCS OME-Zarr v0.1.1** and **CI Analysis v0.5.4** are included. Open
+**CI Workflow v0.1.5**, **CI HCS OME-Zarr v0.1.2** and **CI Analysis v0.5.4** are included. Open
 **Extensions → CI Workflow → Open Workflow…** to connect steps, or
 **Extensions → CI Analysis → Open Analysis…** to run a script.
 Connect the **Results** output to **Save Results** to save script output and
 optionally one PDF. The bundle includes CI MCP Server, CI Object Classifier,
 the workflow-enabled CI extensions, and the Python packages for PDF reports.
-Use the **Plates** tab to browse local OME-Zarr 0.4 screens in color. Preview a field and choose **Add to project** when it belongs in the project. In CI Workflow, **HCS Plate** selects wells on a plate map or from a CSV template and forwards their fields as Images.
+Use the **Plates** tab to browse local OME-Zarr 0.4 screens in color. Preview fields in the main viewer and use the controls beneath the field thumbnails. Choose **Add to project** when a field belongs in the project. In CI Workflow, **HCS Plate** selects wells on a plate map or from a CSV template and forwards their fields as Images. **Import QuPath cells** also supplies an Objects output for fields with imported cell objects.
 
-[CI Workflow release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-workflow/releases/tag/v0.1.4) · [CI Analysis release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-analysis/releases/tag/v0.5.4)
+[CI Workflow release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-workflow/releases/tag/v0.1.5) · [CI Analysis release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-analysis/releases/tag/v0.5.4)
 
 The [CI extension update ZIP](https://github.com/Cellular-Imaging-Amsterdam-UMC/QuPath7-StandAlone-Full/releases/tag/v0.7.0-standalone.1)
 updates the JARs in an existing Standalone Full installation. It includes
