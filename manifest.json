@@ -1,6 +1,6 @@
 {
     "schemaVersion":  1,
-    "generatedAt":  "2026-12-02T17:07:34.982283Z",
+    "generatedAt":  "2026-12-02T17:25:07.878160Z",
     "platform":  "windows",
     "qupath":  {
                    "version":  "0.7.0",
@@ -1107,14 +1107,14 @@
                                         "sha256":  "961409b8f28dab3d2f57cdb2f8ae29ecf724e0acea945be6e5e175679fbfd838"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-hcs-ome-zarr-0.1.3.jar",
-                                        "bytes":  152090,
-                                        "sha256":  "611bc801f45d829b959e872e25c201968edabdb604bc80c499174b497f3bd907"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-hcs-ome-zarr-0.1.4.jar",
+                                        "bytes":  176442,
+                                        "sha256":  "7713ba28657861cbd32ec8b32a19572d23b578fe76b0f9f9b6c54c5f0811f729"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-workflow-0.1.5.jar",
-                                        "bytes":  221462,
-                                        "sha256":  "eac7dfd9fd6b5b4ade110ae20d9c50b0cfe83e42d4bee6f72db309926eef5cb7"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-workflow-0.1.6.jar",
+                                        "bytes":  221482,
+                                        "sha256":  "0b386a353b72875ee71b73a7506c6ca1884171bfbd6bf22284dbd79e138f979b"
                                     },
                                     {
                                         "path":  "QuPathExtensions/extensions/qupath-extension-spotiflow-0.4.1.jar",
