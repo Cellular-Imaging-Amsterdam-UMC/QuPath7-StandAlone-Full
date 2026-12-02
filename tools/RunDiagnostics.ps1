@@ -185,6 +185,8 @@ Test-ExpectedJar 'qupath-ci-object-classifier' 'CI Object Classifier' 'qupath.ex
     -Resources @('qupath/ext/ciobjects/WorkflowObjects.class', 'META-INF/qupath-ci/skills/qupath-ci-object-classifier/SKILL.md')
 Test-ExpectedJar 'qupath-ci-workflow' 'CI Workflow' 'qupath.ext.ciworkflow.CIWorkflowExtension' `
     -Resources @('qupath/ext/ciworkflow/graph/index.html', 'qupath/ext/ciworkflow/WorkflowRunDirectory.class')
+Test-ExpectedJar 'qupath-ci-hcs-ome-zarr' 'CI HCS OME-Zarr' 'qupath.ext.cihcs.CIHcsExtension' `
+    -Resources @('qupath/ext/cihcs/HcsServerBuilder.class', 'qupath/ext/cihcs/WorkflowHcsPlate.class', 'qupath/ext/cihcs/hcs.css')
 Test-ExpectedJar 'qupath-ci-analysis' 'CI Analysis' 'qupath.ext.cianalysis.CIAnalysisExtension' `
     -Resources @('qupath/ext/cianalysis/SaveResults.class', 'qupath/ext/cianalysis/results-report.py')
 Test-ExpectedJar 'qupath-ci-mcp-server' 'CI MCP Server' 'qupath.ext.cimcp.CIMcpServer'
