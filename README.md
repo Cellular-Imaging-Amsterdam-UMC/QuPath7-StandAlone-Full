@@ -8,7 +8,7 @@ This bundle combines QuPath 0.7.0, the existing portable extensions and scripts,
 2. Run `.\RunDiagnostics.cmd /quick` from the extracted folder. ZIPs built with the current preparation script include FluoResFM and its text encoder files. To add them to an existing installation that has the current scripts, run `.\tools\Install-FluoResFMModels.ps1` from PowerShell in the standalone folder. This downloads about 3.5 GB and verifies the files against the CI Denoise checksums.
 3. Start **RunQuPath7.0.cmd**. Open **Extensions → CI Deep Learning Segmentation → Prediction** or **Training**.
 
-**CI Workflow v0.1.6**, **CI HCS v0.1.7** and **CI Analysis v0.5.4** are included. Open
+**CI Workflow v0.1.6**, **CI HCS v0.1.8** and **CI Analysis v0.5.4** are included. Open
 **Extensions → CI Workflow → Open Workflow…** to connect steps, or
 **Extensions → CI Analysis → Open Analysis…** to run a script.
 Connect the **Results** output to **Save Results** to save script output and
