@@ -1,6 +1,6 @@
 {
     "schemaVersion":  1,
-    "generatedAt":  "2026-12-02T15:24:39.247271Z",
+    "generatedAt":  "2026-12-02T16:02:26.804537Z",
     "platform":  "windows",
     "qupath":  {
                    "version":  "0.7.0",
@@ -1107,9 +1107,9 @@
                                         "sha256":  "961409b8f28dab3d2f57cdb2f8ae29ecf724e0acea945be6e5e175679fbfd838"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-hcs-ome-zarr-0.1.0.jar",
-                                        "bytes":  94879,
-                                        "sha256":  "d0fd47131712fdc7d5bedbd0a667e5f80e384d16685b9fb40e67c538cb08b698"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-hcs-ome-zarr-0.1.1.jar",
+                                        "bytes":  134337,
+                                        "sha256":  "c1b051cd69abce17dc2f2d3912fc3e0654b82936f1f8aaf2d09c62fd3ee0bb33"
                                     },
                                     {
                                         "path":  "QuPathExtensions/extensions/qupath-ci-workflow-0.1.4.jar",
