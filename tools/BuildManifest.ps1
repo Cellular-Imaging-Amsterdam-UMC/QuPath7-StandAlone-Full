@@ -1,5 +1,6 @@
 param(
-    [string]$OutputPath = ""
+    [string]$OutputPath = "",
+    [ValidatePattern('^([a-fA-F0-9]{40})?$')][string]$SourceCommit = ""
 )
 
 $ErrorActionPreference = "Stop"
@@ -86,11 +87,10 @@ if (Test-Path -LiteralPath $python -PathType Leaf) {
     }
 }
 
-$gitCommit = $null
-try {
-    $gitCommit = (git -C $repoRoot rev-parse HEAD 2>$null)
-} catch {
-    $gitCommit = $null
+$gitCommit = $SourceCommit
+if (-not $gitCommit) {
+    try { $gitCommit = git -C $repoRoot rev-parse HEAD 2>$null }
+    catch { $gitCommit = $null }
 }
 
 $manifest = [ordered]@{

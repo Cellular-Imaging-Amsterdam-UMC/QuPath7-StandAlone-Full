@@ -1,7 +1,8 @@
 param(
     [string]$OutputPath = "",
     [switch]$DryRun,
-    [string]$SevenZipPath = ""
+    [string]$SevenZipPath = "",
+    [string]$SourceCommit = ""
 )
 
 $ErrorActionPreference = "Stop"
@@ -80,12 +81,20 @@ $ciTools = @(Get-ChildItem -LiteralPath (Join-Path $repoRoot 'QuPathExtensions/e
     Where-Object Name -match '^qupath-ci-tools-[0-9]+\.[0-9]+\.[0-9]+\.jar$')
 if ($ciTools.Count -ne 1) { throw 'Install exactly one CI Tools JAR before packaging.' }
 $requiredPaths += "QuPathExtensions\extensions\$($ciTools[0].Name)"
-foreach ($stem in 'qupath-ci-workflow', 'qupath-ci-analysis', 'qupath-ci-mcp-server', 'qupath-ci-object-classifier') {
+foreach ($stem in 'qupath-ci-workflow', 'qupath-ci-analysis', 'qupath-ci-mcp-server', 'qupath-ci-object-classifier',
+        'qupath-ci-hcs-ome-zarr', 'qupath-ci-omero') {
     $pattern = '^' + [regex]::Escape($stem) + '-[0-9]+\.[0-9]+\.[0-9]+\.jar$'
     $bundled = @(Get-ChildItem -LiteralPath (Join-Path $repoRoot 'QuPathExtensions/extensions') -File |
         Where-Object Name -match $pattern)
     if ($bundled.Count -ne 1) { throw "Install exactly one $stem JAR before packaging." }
     $requiredPaths += "QuPathExtensions\extensions\$($bundled[0].Name)"
+}
+$omero = 'QuPathExtensions\extensions\catalogs\QuPath catalog\QuPath OMERO extension\v0.2.6'
+$requiredPaths += "$omero\main-jar\qupath-extension-omero-0.2.6.jar"
+$requiredPaths += 'QuPathExtensions\extensions\catalogs\registry.json'
+$iceLibs = "$omero\optional-dependencies\OMERO.java-5.6.17-ice36\libs"
+foreach ($name in 'ice.jar', 'icegrid.jar', 'omero-blitz.jar', 'omero-gateway.jar', 'omero-model.jar') {
+    $requiredPaths += "$iceLibs\$name"
 }
 $missing = foreach ($relativePath in $requiredPaths) {
     if (-not (Test-Path -LiteralPath (Join-Path $repoRoot $relativePath))) { $relativePath }
@@ -113,6 +122,7 @@ $SevenZipPath = (Resolve-Path -LiteralPath $SevenZipPath).Path
 # Keep the existing release exclusions. Apply bytecode exclusions at every depth.
 $excludedPaths = @(
     ".git", ".gitignore", "createzip", "dist", "releases_zips", "QuPath-Course.zip", "spotiflow_cache",
+    "manifest.local.json", "PythonEnvs\qupathenv\Scripts\.portable_prefix",
     "PythonEnvs\cellpose3_spotiflow", "QuPathExtensions\ci-dl-library.json", "QuPathExtensions\ci-dl-library.json.lock", "QuPathExtensions\ci-dl-models",
     "extensions_test\qupath-extension-smoke-project", "extensions_test\spotiflow-cli-test",
     "extensions_test\spotiflow-temp", "extensions_test\cideconvolve-smoke-test",
@@ -140,7 +150,9 @@ if ($partial.StartsWith($repoRoot + '\', [StringComparison]::OrdinalIgnoreCase))
     $exclusions += "-x!$($partial.Substring($parentPrefix.Length))"
 }
 
-& powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $repoRoot "tools\BuildManifest.ps1")
+$manifestArgs = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', (Join-Path $repoRoot "tools\BuildManifest.ps1"))
+if ($SourceCommit) { $manifestArgs += @('-SourceCommit', $SourceCommit) }
+& powershell.exe @manifestArgs
 if ($LASTEXITCODE -ne 0) { throw "Manifest generation failed with exit code $LASTEXITCODE" }
 
 try {

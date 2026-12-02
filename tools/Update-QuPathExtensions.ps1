@@ -61,18 +61,19 @@ $download = 'https://github.com/qupath/qupath-extension-omero/releases/download/
 Install-Asset $download 'qupath-extension-omero-0.2.6.jar' (Join-Path $version 'main-jar')
 Install-Asset $download 'qupath-extension-omero-0.2.6-javadoc.jar' (Join-Path $version 'javadocs-dependencies')
 $dependencies = Join-Path $version 'optional-dependencies'
-$gateway = 'OMERO.java-5.6.17-ice36/libs/omero-gateway.jar'
-if (-not (Test-Path -LiteralPath (Join-Path $dependencies $gateway) -PathType Leaf)) {
-    $existing = Join-Path $omero 'v0.2.4/optional-dependencies'
-    if (Test-Path -LiteralPath (Join-Path $existing $gateway) -PathType Leaf) {
-        Copy-Item -LiteralPath $existing -Destination $version -Recurse
-    } else {
-        $archive = Get-Asset 'https://github.com/ome/openmicroscopy/releases/download/v5.6.17' 'OMERO.java-5.6.17-ice36.zip'
-        Expand-Archive -LiteralPath $archive -DestinationPath $dependencies -Force
+$libs = Join-Path $dependencies 'OMERO.java-5.6.17-ice36/libs'
+$requiredIce = 'ice.jar', 'icegrid.jar', 'omero-blitz.jar', 'omero-gateway.jar', 'omero-model.jar'
+function Test-IceDependencies {
+    foreach ($name in $requiredIce) {
+        $file = Get-Item -LiteralPath (Join-Path $libs $name) -ErrorAction SilentlyContinue
+        if (-not $file -or $file.PSIsContainer -or $file.Length -eq 0) { return $false }
     }
-    if (-not (Test-Path -LiteralPath (Join-Path $dependencies $gateway) -PathType Leaf)) {
-        throw 'The OMERO optional gateway dependency is missing.'
-    }
+    return $true
+}
+if (-not (Test-IceDependencies)) {
+    $archive = Get-Asset 'https://github.com/ome/openmicroscopy/releases/download/v5.6.17' 'OMERO.java-5.6.17-ice36.zip'
+    Expand-Archive -LiteralPath $archive -DestinationPath $dependencies -Force
+    if (-not (Test-IceDependencies)) { throw 'The OMERO.java Ice dependencies are incomplete.' }
 }
 
 foreach ($config in Get-ChildItem -LiteralPath $app -Filter '*.cfg' -File) {

@@ -186,7 +186,10 @@ Test-ExpectedJar 'qupath-ci-object-classifier' 'CI Object Classifier' 'qupath.ex
 Test-ExpectedJar 'qupath-ci-workflow' 'CI Workflow' 'qupath.ext.ciworkflow.CIWorkflowExtension' `
     -Resources @('qupath/ext/ciworkflow/graph/index.html', 'qupath/ext/ciworkflow/WorkflowRunDirectory.class')
 Test-ExpectedJar 'qupath-ci-hcs-ome-zarr' 'CI HCS' 'qupath.ext.cihcs.CIHcsExtension' `
-    -Resources @('qupath/ext/cihcs/HcsServerBuilder.class', 'qupath/ext/cihcs/WorkflowHcsPlate.class', 'qupath/ext/cihcs/hcs.css')
+    -Resources @('qupath/ext/cihcs/HcsServerBuilder.class', 'qupath/ext/cihcs/WorkflowHcsPlate.class',
+        'qupath/ext/cihcs/HcsPlateProvider.class', 'qupath/ext/cihcs/hcs.css')
+Test-ExpectedJar 'qupath-ci-omero' 'CI OMERO' 'qupath.ext.ciomero.CIOmeroExtension' `
+    -Resources @('qupath/ext/ciomero/WorkflowOmeroResults.class', 'META-INF/services/qupath.ext.cihcs.HcsPlateProvider')
 Test-ExpectedJar 'qupath-ci-analysis' 'CI Analysis' 'qupath.ext.cianalysis.CIAnalysisExtension' `
     -Resources @('qupath/ext/cianalysis/SaveResults.class', 'qupath/ext/cianalysis/results-report.py')
 Test-ExpectedJar 'qupath-ci-mcp-server' 'CI MCP Server' 'qupath.ext.cimcp.CIMcpServer'
@@ -211,7 +214,11 @@ if (Get-ChildItem -LiteralPath (Join-Path $repoRoot 'QuPathExtensions\extensions
         -Filter 'qupath-extension-cideconvolve-*.jar' -File -ErrorAction SilentlyContinue) {
     Add-Fail 'A legacy CI Deconvolve JAR remains in the extensions folder. Keep only qupath-ci-deconvolve-*.jar.'
 }
-Test-ExpectedJar 'qupath-extension-omero' 'OMERO'
+Test-ExpectedJar 'qupath-extension-omero' 'OMERO' 'qupath.ext.omero.gui.OmeroExtension'
+$iceLibs = 'QuPathExtensions\extensions\catalogs\QuPath catalog\QuPath OMERO extension\v0.2.6\optional-dependencies\OMERO.java-5.6.17-ice36\libs'
+foreach ($name in 'ice.jar', 'icegrid.jar', 'omero-blitz.jar', 'omero-gateway.jar', 'omero-model.jar') {
+    Test-RequiredPath "$iceLibs\$name" 'OMERO.java Ice dependency' | Out-Null
+}
 Test-ExpectedJar 'qupath-extension-align' 'Align'
 Test-ExpectedJar 'qupath-extension-stitching' 'Stitching'
 Test-ExpectedJar 'qupath-extension-snapshots' 'Snapshots'
