@@ -1057,9 +1057,9 @@
                                         "sha256":  "e4bc1c636adbcfd6e6dafde32d615afa032d3c0a21458660b2de380a884f5cb8"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-dl-segmentation-0.4.10.jar",
-                                        "bytes":  623023,
-                                        "sha256":  "b1b4eccae972c960f9c77235bd268c67be193b217b5a74bef775d8241d52a641"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-dl-segmentation-0.4.11.jar",
+                                        "bytes":  624616,
+                                        "sha256":  "67b4ea9e331ad45c4b9127fa87d12abbdda9a629ba0099312f4be7e7ad31f62c"
                                     },
                                     {
                                         "path":  "QuPathExtensions/extensions/qupath-ci-pixel-classifier-0.3.3.jar",

@@ -16,7 +16,7 @@ Open a chat with terminal access and paste the following prompt. [Full installat
 Install QuPath 7 Standalone Full for Windows on my computer. Read INSTALL_WITH_AI.md and README.md at https://github.com/Cellular-Imaging-Amsterdam-UMC/QuPath7-StandAlone-Full and follow the installation checklist. Ask for the destination and resolve CPU or CUDA before installing. Use the original release and model sources, keep the installation separate from existing projects, and verify it with RunDiagnostics.cmd before reporting the outcome.
 ```
 
-**CI Workflow v0.1.11**, **CI HCS v0.1.16**, **CI Confluence v0.1.0**, **CI OMERO v0.1.3**, **CI Analysis v0.5.7** and **CI MCP Server v0.1.2** are included, together with **CI DL Segmentation v0.4.10** and **CI Spectral Unmixing v0.1.2**. Open
+**CI Workflow v0.1.11**, **CI HCS v0.1.16**, **CI Confluence v0.1.0**, **CI OMERO v0.1.3**, **CI Analysis v0.5.7** and **CI MCP Server v0.1.2** are included, together with **CI DL Segmentation v0.4.11** and **CI Spectral Unmixing v0.1.2**. Open
 **Extensions → CI Workflow → Open Workflow…** to connect steps, or
 **Extensions → CI Analysis → Open Analysis…** to run a script.
 Connect the **Results** output to **Save Results** to save script output and
