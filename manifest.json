@@ -1092,9 +1092,9 @@
                                         "sha256":  "5eefca59150ea393f66be9c765835ba2a672f251e024f89fdb731d1a9c5a5a34"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-analysis-0.5.5.jar",
-                                        "bytes":  286719,
-                                        "sha256":  "770961ddbf15084722238f66fb23779e998f1011c386fe6bf79f55cb14468135"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-analysis-0.5.6.jar",
+                                        "bytes":  302091,
+                                        "sha256":  "c8e5dc6516cf528189bfc69fb09095db22102cc8334617d7b4e906e26e39e6be"
                                     },
                                     {
                                         "path":  "QuPathExtensions/extensions/qupath-ci-mcp-server-0.1.1.jar",

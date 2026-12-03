@@ -2,6 +2,8 @@
 set "QUPATH_BASE=%~dp0.."
 for %%I in ("%QUPATH_BASE%") do set "QUPATH_BASE=%%~fI"
 set "QUPATH_FULL_PYTHON=%QUPATH_BASE%\PythonEnvs\qupathenv\python.exe"
+set "QUPATH_FULL_RSCRIPT="
+if exist "%QUPATH_BASE%\REnvs\qupath-r\bin\Rscript.exe" set "QUPATH_FULL_RSCRIPT=%QUPATH_BASE%\REnvs\qupath-r\bin\Rscript.exe"
 set "PATH=%QUPATH_BASE%\PythonEnvs\qupathenv;%QUPATH_BASE%\PythonEnvs\qupathenv\Library\bin;%QUPATH_BASE%\PythonEnvs\qupathenv\Scripts;%PATH%"
 set "CELLPOSE3_LEGACY_LOCAL_MODELS_PATH=%QUPATH_BASE%\models\cellpose3"
 set "CELLPOSE_LOCAL_MODELS_PATH=%QUPATH_BASE%\models\cellpose-sam"

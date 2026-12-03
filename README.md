@@ -16,7 +16,7 @@ Open a chat with terminal access and paste the following prompt. [Full installat
 Install QuPath 7 Standalone Full for Windows on my computer. Read INSTALL_WITH_AI.md and README.md at https://github.com/Cellular-Imaging-Amsterdam-UMC/QuPath7-StandAlone-Full and follow the installation checklist. Ask for the destination and resolve CPU or CUDA before installing. Use the original release and model sources, keep the installation separate from existing projects, and verify it with RunDiagnostics.cmd before reporting the outcome.
 ```
 
-**CI Workflow v0.1.10**, **CI HCS v0.1.16**, **CI OMERO v0.1.0** and **CI Analysis v0.5.5** are included, together with **CI DL Segmentation v0.4.10** and **CI Spectral Unmixing v0.1.2**. Open
+**CI Workflow v0.1.10**, **CI HCS v0.1.16**, **CI OMERO v0.1.0** and **CI Analysis v0.5.6** are included, together with **CI DL Segmentation v0.4.10** and **CI Spectral Unmixing v0.1.2**. Open
 **Extensions → CI Workflow → Open Workflow…** to connect steps, or
 **Extensions → CI Analysis → Open Analysis…** to run a script.
 Connect the **Results** output to **Save Results** to save script output and
@@ -26,7 +26,16 @@ Use the **Plates** tab to browse Incucyte archives, ImageXpress Pico experiments
 
 The setup installs the official QuPath OMERO extension v0.2.6 and OMERO.java 5.6.17 with Ice. Sign in through **Extensions → OMERO → Browse server…**, then choose **Plates → Open OMERO plate…**. CI Workflow can send script results, ROIs and labelled OME-Zarr to OMERO. Publishing OME-Zarr uses a BIOMERO shared folder and importer. [CI OMERO documentation](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-omero)
 
-[CI Workflow release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-workflow/releases/tag/v0.1.10) · [CI HCS release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-hcs-ome-zarr/releases/tag/v0.1.16) · [CI Analysis release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-analysis/releases/tag/v0.5.5) · [CI DL Segmentation release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-dl-segmentation/releases/tag/v0.4.10)
+[CI Workflow release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-workflow/releases/tag/v0.1.10) · [CI HCS release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-hcs-ome-zarr/releases/tag/v0.1.16) · [CI Analysis release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-analysis/releases/tag/v0.5.6) · [CI DL Segmentation release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-dl-segmentation/releases/tag/v0.4.10)
+
+### R for CI Analysis
+
+Run `powershell -File .\tools\Install-AnalysisR.ps1` from the checkout to
+install CRAN R 4.6.2 in `REnvs\qupath-r`. The helper installs and verifies
+`jsonlite`, `readr`, `dplyr`, `ggplot2`, `ragg`, and `svglite`.
+Start QuPath with the Standalone Full launcher and use
+**CI Analysis → Settings → Test R**. Choose **Language → R** and click
+**New** for the starter, or import an existing `.R` script.
 
 **CI Deconvolve** is included and uses the shared Python runtime. Open an image and choose **Extensions → CI Deconvolve → Run deconvolution**. The run log closes after a successful export. QuPath adds compatible results to the project, preserves channel colors and opens the first result. [CI Deconvolve documentation](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-deconvolve)
 
