@@ -164,15 +164,6 @@ foreach ($file in @('epoch_0_iter_700000.pt', 'open_clip_pytorch_model.bin',
 if (-not $fluoresfmReady) {
     Write-Check 'INFO' 'Install FluoResFM with tools\Install-FluoResFMModels.ps1 and rerun diagnostics.'
 }
-foreach ($model in @('cellsam_general', 'cellsam_extra')) {
-    $path = "models\cellsam\$model.pt"
-    $checkpoint = Get-Item -LiteralPath (Join-Path $repoRoot $path) -ErrorAction SilentlyContinue
-    if ($checkpoint -and -not $checkpoint.PSIsContainer -and $checkpoint.Length -gt 0) {
-        Write-Check 'PASS' "CellSAM checkpoint found: $path"
-    } else {
-        Add-Warn "Optional CellSAM checkpoint is missing or empty: $path (see the CellSAM installation steps in README.md)."
-    }
-}
 
 Write-Host ""
 Write-Host "---- Extension jars ----"
@@ -246,7 +237,6 @@ checks = {
     'StarDist PyTorch': ('cistardist_pytorch', 'stardist.geometry', 'onnx'),
     'InstanSeg': ('instanseg',),
     'Spotiflow': ('spotiflow.model',),
-    'CellSAM': ('cellSAM',),
     'microSAM': ('micro_sam.util',),
     'CI Deconvolve': ('ci_deconvolve',),
     'CI Analysis PDF reports': ('reportlab', 'resvg_py'),

@@ -24,5 +24,4 @@ seaborn==0.13.2
 reportlab==4.4.10
 resvg_py==0.5.0
 micro-sam==1.8.14
-cellSAM @ git+https://github.com/vanvalenlab/cellSAM.git@362a8e521bcd7313d5cb280bcd4cfc12977c1e9f
 mobile-sam @ git+https://github.com/ChaoningZhang/MobileSAM.git@f706ad9c4eb7f219c00d9050e46328518ffb65d2
