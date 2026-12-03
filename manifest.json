@@ -1092,14 +1092,24 @@
                                         "sha256":  "5eefca59150ea393f66be9c765835ba2a672f251e024f89fdb731d1a9c5a5a34"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-analysis-0.5.6.jar",
-                                        "bytes":  302091,
-                                        "sha256":  "c8e5dc6516cf528189bfc69fb09095db22102cc8334617d7b4e906e26e39e6be"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-confluence-0.1.0.jar",
+                                        "bytes":  88031,
+                                        "sha256":  "e3c3b7a95b3210e8d87eb1b70a4c62b78b0c50c4db102c132d8699a724c9392d"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-mcp-server-0.1.1.jar",
-                                        "bytes":  30905,
-                                        "sha256":  "33757421679cf636a657b9dc9d12109da5f28e37373af58b7fff00fcd28f7f48"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-omero-0.1.2.jar",
+                                        "bytes":  66330,
+                                        "sha256":  "7fa8097976f192fe60d19840e75c4e1c5292f3a97755846014dd8e6779e13fcc"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-analysis-0.5.7.jar",
+                                        "bytes":  303913,
+                                        "sha256":  "dccb5663e4d56c14a6374a67582438a40c959df7376c1f477e6d624169635ea7"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-mcp-server-0.1.2.jar",
+                                        "bytes":  30936,
+                                        "sha256":  "dad7cc6b1e12d81d905c0923a0af21250ab3f1ad4158fe4f1e6b08a40441ecb3"
                                     },
                                     {
                                         "path":  "QuPathExtensions/extensions/qupath-ci-object-classifier-0.1.0.jar",
@@ -1112,9 +1122,9 @@
                                         "sha256":  "8aac5a68bc2fa15d74f7548ba1aee8e34fd1acdd790f6979c29679249f1a95d7"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-workflow-0.1.10.jar",
-                                        "bytes":  230177,
-                                        "sha256":  "5c6ee191a1814549349f347b6ed33e4f73ea685d8719b464cee0329a88f73c8f"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-workflow-0.1.11.jar",
+                                        "bytes":  231691,
+                                        "sha256":  "48f66f37369462da4abc80a9a7facc57a12bcc7c124110762fef0dfac28609e3"
                                     },
                                     {
                                         "path":  "QuPathExtensions/extensions/qupath-extension-spotiflow-0.4.1.jar",

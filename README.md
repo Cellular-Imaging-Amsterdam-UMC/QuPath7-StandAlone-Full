@@ -16,7 +16,7 @@ Open a chat with terminal access and paste the following prompt. [Full installat
 Install QuPath 7 Standalone Full for Windows on my computer. Read INSTALL_WITH_AI.md and README.md at https://github.com/Cellular-Imaging-Amsterdam-UMC/QuPath7-StandAlone-Full and follow the installation checklist. Ask for the destination and resolve CPU or CUDA before installing. Use the original release and model sources, keep the installation separate from existing projects, and verify it with RunDiagnostics.cmd before reporting the outcome.
 ```
 
-**CI Workflow v0.1.10**, **CI HCS v0.1.16**, **CI OMERO v0.1.0** and **CI Analysis v0.5.6** are included, together with **CI DL Segmentation v0.4.10** and **CI Spectral Unmixing v0.1.2**. Open
+**CI Workflow v0.1.11**, **CI HCS v0.1.16**, **CI Confluence v0.1.0**, **CI OMERO v0.1.2**, **CI Analysis v0.5.7** and **CI MCP Server v0.1.2** are included, together with **CI DL Segmentation v0.4.10** and **CI Spectral Unmixing v0.1.2**. Open
 **Extensions → CI Workflow → Open Workflow…** to connect steps, or
 **Extensions → CI Analysis → Open Analysis…** to run a script.
 Connect the **Results** output to **Save Results** to save script output and
@@ -24,9 +24,11 @@ optionally one PDF. The bundle includes CI MCP Server, CI Object Classifier,
 the workflow-enabled CI extensions, and the Python packages for PDF reports.
 Use the **Plates** tab to browse Incucyte archives, ImageXpress Pico experiments and local OME-Zarr 0.4 plates. For Incucyte, select the `.icarch` file beside `EssenFiles`. Click a field in the tree to preview it and choose **Calibration…** to review XY, Z and time calibration. Choose **Add to project** to keep a field in the project. **HCS Plate** uses the Incucyte plate map when available and forwards selected wells as time series. **Import segmentation labels as QuPath objects** can also supply objects from supported OME-Zarr masks.
 
-The setup installs the official QuPath OMERO extension v0.2.6 and OMERO.java 5.6.17 with Ice. Sign in through **Extensions → OMERO → Browse server…**, then choose **Plates → Open OMERO plate…**. CI Workflow can send script results, ROIs and labelled OME-Zarr to OMERO. Publishing OME-Zarr uses a BIOMERO shared folder and importer. [CI OMERO documentation](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-omero)
+Connect **HCS Plate → Confluence** to measure cell coverage and review well curves. Send **Confluence → Results** to **CI Analysis** to use the field and well measurements in a script, or to **Save Results** to export the report outputs.
 
-[CI Workflow release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-workflow/releases/tag/v0.1.10) · [CI HCS release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-hcs-ome-zarr/releases/tag/v0.1.16) · [CI Analysis release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-analysis/releases/tag/v0.5.6) · [CI DL Segmentation release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-dl-segmentation/releases/tag/v0.4.10)
+The setup installs the official QuPath OMERO extension v0.2.6 and OMERO.java 5.6.17 with Ice. Sign in through **Extensions → OMERO → Browse server…**, then choose **Plates → Open OMERO plate…**. Connect CI Analysis **Results** to **Send to OMERO** to attach PNG/SVG plots, CSV tables or logs to a plate or dataset. [CI OMERO documentation](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-omero)
+
+[CI Workflow release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-workflow/releases/tag/v0.1.11) · [CI Confluence release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-confluence/releases/tag/v0.1.0) · [CI OMERO release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-omero/releases/tag/v0.1.2) · [CI Analysis release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-analysis/releases/tag/v0.5.7)
 
 ### R for CI Analysis
 
