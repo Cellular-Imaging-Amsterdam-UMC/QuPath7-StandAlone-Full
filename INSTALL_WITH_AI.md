@@ -18,3 +18,7 @@ Install the QuPath 7 Standalone Full suite for Windows x64 on my computer. The s
 6. **Verify and start.** Run `RunDiagnostics.cmd /quick`, followed by `RunDiagnostics.cmd` for Python imports. Run `RunQuPath7.0.cmd --bootstrap-only` to initialize the portable setting paths and wrapper commands. Report the exact diagnostics status. If optional files were skipped because of hardware, space or source terms, list them and distinguish those from a failing import or malformed core installation. Start `RunQuPath7.0.cmd` after successful checks. OMERO login and BIOMERO shared storage configuration happen in the running QuPath environment.
 
 Use official sources if a download host changes. A private workstation cache, generated installer, personal configuration or model directory belongs on the installing computer.
+
+## Incucyte plate support
+
+The checkout includes CI HCS 0.1.15, CI Workflow 0.1.10, CI DL Segmentation 0.4.10, CI Analysis 0.5.5 and CI Spectral Unmixing 0.1.2. The five release JARs are already available in `QuPathExtensions\extensions`. Use **Plates → Open Incucyte** to open the archive folder, or import an `.icarch` marker from the project. [Incucyte installation and workflow guide](https://cellular-imaging-amsterdam-umc.github.io/qupath-ci-catalog/install.html#incucyte)
