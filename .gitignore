@@ -10,7 +10,19 @@ QuPath-v0.7.0-Windows/
 QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/
 releases_zips/  
 dist/
-/models/
+/models/*
+!/models/stardist/
+/models/stardist/*
+!/models/stardist/SD_Foci_Aggregates/
+!/models/stardist/SD_Foci_Finn/
+!/models/stardist/SD_Nuclei_Versatile/
+/models/stardist/*/*
+!/models/stardist/*/config.json
+!/models/stardist/*/thresholds.json
+!/models/stardist/SD_Foci_Aggregates/SD_Foci_Aggregates.pt
+!/models/stardist/SD_Foci_Finn/SD_Foci_Finn.pt
+!/models/stardist/SD_Nuclei_Versatile/SD_Nuclei_Versatile.pt
+/QuPathExtensions/extensions/qupath-ci-denoise-*.jar
 /cellpose_models/
 /instanseg_models/
 /stardist_models/*.pb

@@ -17,6 +17,7 @@ $checksums = @{
     'qupath-extension-omero-0.2.6.jar'               = '561dcd2382a492544fa35782d048395d320a92dda52505dfa5412e702aad6321'
     'qupath-extension-omero-0.2.6-javadoc.jar'      = 'ce5af67db64e9537da15e7ad9d50ab4486f299f92225cae23a3114b3cec62fa0'
     'OMERO.java-5.6.17-ice36.zip'                  = '7a3f0b973cf0d5e22a52342def681277384a6df356665fae3b71027af1b60ae7'
+    'qupath-ci-denoise-0.4.1.jar'                  = '6c13c04175708bee75785cd851820c5044996b15edfdd1b91adbd8069af5f2f7'
 }
 
 function Test-Asset([string]$Path, [string]$Name) {
@@ -60,6 +61,7 @@ $version = Join-Path $omero 'v0.2.6'
 $download = 'https://github.com/qupath/qupath-extension-omero/releases/download/v0.2.6'
 Install-Asset $download 'qupath-extension-omero-0.2.6.jar' (Join-Path $version 'main-jar')
 Install-Asset $download 'qupath-extension-omero-0.2.6-javadoc.jar' (Join-Path $version 'javadocs-dependencies')
+Install-Asset 'https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-denoise/releases/download/v0.4.1' 'qupath-ci-denoise-0.4.1.jar' (Join-Path $root 'QuPathExtensions/extensions')
 $dependencies = Join-Path $version 'optional-dependencies'
 $libs = Join-Path $dependencies 'OMERO.java-5.6.17-ice36/libs'
 $requiredIce = 'ice.jar', 'icegrid.jar', 'omero-blitz.jar', 'omero-gateway.jar', 'omero-model.jar'
@@ -107,5 +109,5 @@ foreach ($release in $releases) {
         }
     }
 }
-Write-Host '[PASS] OMERO 0.2.6, DJL 0.4.3 and QuPath Training 0.1.1 are installed.'
+Write-Host '[PASS] OMERO 0.2.6, DJL 0.4.3, QuPath Training 0.1.1 and CI Denoise 0.4.1 are installed.'
 

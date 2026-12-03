@@ -46,7 +46,7 @@ for name in list_registered():
 $prepareSpotiflow | & $python - $spotiflowCache
 if ($LASTEXITCODE -ne 0) { throw 'Could not prepare the offline Spotiflow cache.' }
 
-foreach ($folder in 'cellpose3', 'cellpose-sam', 'stardist', 'instanseg') {
+foreach ($folder in 'cellpose3', 'cellpose-sam', 'instanseg') {
     Copy-Directory (Join-Path $ci "models/$folder") (Join-Path $root "models/$folder")
 }
 $expected = @{ 'cpdino' = 1213987717L; 'cpdino-vitb' = 343599997L }

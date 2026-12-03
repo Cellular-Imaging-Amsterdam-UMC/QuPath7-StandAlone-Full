@@ -41,7 +41,7 @@ Start QuPath with the Standalone Full launcher and use
 
 **CI Deconvolve** is included and uses the shared Python runtime. Open an image and choose **Extensions → CI Deconvolve → Run deconvolution**. The run log closes after a successful export. QuPath adds compatible results to the project, preserves channel colors and opens the first result. [CI Deconvolve documentation](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-deconvolve)
 
-**CI Denoise** includes Noise2Noise-FMD and a **Denoising strength** control that starts at 100%. **FluoResFM (deconvolution)** uses the bundled model files and requires NVIDIA CUDA. Open a fluorescence image and choose **Extensions → CI Denoise → Run Denoising**. QuPath adds successful results to the project and opens the first result. The progress display counts processing and export tiles. For Noise2Noise-FMD, **Auto** in **Advanced settings** uses NVIDIA CUDA when the bundled PyTorch environment can initialize it, with a CPU fallback. Select the full image or annotations, choose OME-Zarr or OME-TIFF, and optionally enable **Create max-Z projection** to project the denoised slices. [CI Denoise documentation](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-denoise)
+**CI Denoise** includes Noise2Noise-FMD and a **Denoising strength** control that starts at 100%. **FluoResFM (deconvolution)** uses separately downloaded model files and requires NVIDIA CUDA. Open a fluorescence image and choose **Extensions → CI Denoise → Run Denoising**. QuPath adds successful results to the project and opens the first result. The progress display counts processing and export tiles. For Noise2Noise-FMD, **Auto** in **Advanced settings** uses NVIDIA CUDA when the bundled PyTorch environment can initialize it, with a CPU fallback. Select the full image or annotations, choose OME-Zarr or OME-TIFF, and optionally enable **Create max-Z projection** to project the denoised slices. [CI Denoise documentation](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-denoise)
 
 **CI Spectral Unmixing** is bundled as v0.1.2. Open a multichannel fluorescence image and choose **Extensions → CI Spectral Unmixing → Run Unmixing**. Choose linear bleed-through correction or PICASSO-style unmixing and export an OME-TIFF plus a JSON report. The bundled JAR includes the GPL-3.0-or-later license and upstream notices. [Release and corresponding source](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-spectral-unmixing/releases/tag/v0.1.2)
 
@@ -51,7 +51,7 @@ Start QuPath with the Standalone Full launcher and use
 | --- | --- |
 | Cellpose 3.x | `models/cellpose3` |
 | Cellpose-SAM 4+ | `models/cellpose-sam` with `cpsam_v2`, `cpsam`, `cpdino`, and `cpdino-vitb` |
-| StarDist PyTorch | `models/stardist` |
+| StarDist PyTorch | `models/stardist` contains the three versioned checkpoints `SD_Foci_Aggregates`, `SD_Foci_Finn` and `SD_Nuclei_Versatile` |
 | StarDist-QP | `stardist_models` |
 | InstanSeg | `models/instanseg` |
 | Spotiflow | `spotiflow_models/models` with all six registered model folders and their ZIPs |
