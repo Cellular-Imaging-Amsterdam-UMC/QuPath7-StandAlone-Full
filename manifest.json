@@ -1107,9 +1107,9 @@
                                         "sha256":  "961409b8f28dab3d2f57cdb2f8ae29ecf724e0acea945be6e5e175679fbfd838"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-hcs-ome-zarr-0.1.15.jar",
-                                        "bytes":  342869,
-                                        "sha256":  "6889f39e08a5fdc2cc4dd109b14e430fe5ba6bd40f9c26da055972cfa859e433"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-hcs-ome-zarr-0.1.16.jar",
+                                        "bytes":  352297,
+                                        "sha256":  "8aac5a68bc2fa15d74f7548ba1aee8e34fd1acdd790f6979c29679249f1a95d7"
                                     },
                                     {
                                         "path":  "QuPathExtensions/extensions/qupath-ci-workflow-0.1.10.jar",

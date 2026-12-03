@@ -21,4 +21,4 @@ Use official sources if a download host changes. A private workstation cache, ge
 
 ## Incucyte plate support
 
-The checkout includes CI HCS 0.1.15, CI Workflow 0.1.10, CI DL Segmentation 0.4.10, CI Analysis 0.5.5 and CI Spectral Unmixing 0.1.2. The five release JARs are already available in `QuPathExtensions\extensions`. Use **Plates → Open Incucyte** to open the archive folder, or import an `.icarch` marker from the project. [Incucyte installation and workflow guide](https://cellular-imaging-amsterdam-umc.github.io/qupath-ci-catalog/install.html#incucyte)
+The checkout includes CI HCS 0.1.16, CI Workflow 0.1.10, CI DL Segmentation 0.4.10, CI Analysis 0.5.5 and CI Spectral Unmixing 0.1.2. The five release JARs are already available in `QuPathExtensions\extensions`. Use **Plates → Open Incucyte** to select the archive’s `.icarch` file. [Incucyte installation and workflow guide](https://cellular-imaging-amsterdam-umc.github.io/qupath-ci-catalog/install.html#incucyte)
