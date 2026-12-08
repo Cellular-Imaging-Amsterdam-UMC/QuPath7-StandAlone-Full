@@ -120,7 +120,10 @@ try {
                 def names = gui.getMenu('Extensions', false).items*.text.findAll {
                     it !in ['CI Analysis', 'CI MCP Server', 'CI Object Classifier', 'CI Workflow']
                 }
-                def expected = ['CI Deconvolve', 'CI Denoise', 'CI Deep Learning Segmentation', 'CI Pixel Classifier', 'CI Spectral Unmixing', 'CI Tools']
+                def expected = [
+                    'CI Confluence', 'CI Deconvolve', 'CI Denoise', 'CI Deep Learning Segmentation',
+                    'CI HCS', 'CI OMERO', 'CI Pixel Classifier', 'CI Spectral Unmixing', 'CI Tools'
+                ]
                 def start = names.indexOf(expected.first())
                 assert names.drop(start).take(expected.size()) == expected:
                     "CI extensions are not grouped in the Extensions menu: $names"
@@ -283,7 +286,9 @@ try {
                 root.applyCss()
                 root.layout()
                 def tabs = (TabPane) root.lookup('.tab-pane')
-                assert tabs?.tabs?.size() == 7: 'Expected seven prediction methods'
+                def expectedMethods = ['Cellpose 3.x', 'Cellpose-SAM 4+', 'Stardist', 'Stardist-QP', 'InstanSeg', 'Spotiflow']
+                assert tabs?.tabs*.text == expectedMethods: "Unexpected prediction methods: ${tabs?.tabs*.text}"
+                tabs.selectionModel.select(tabs.tabs.find { it.text == 'Cellpose 3.x' })
                 def advanced = tabs.selectionModel.selectedItem.content.lookupAll('.titled-pane')
                     .find { it instanceof TitledPane && it.text == 'Advanced settings' }
                 def device = advanced?.content?.children?.find { it instanceof ComboBox && it.items.contains('CPU') }
