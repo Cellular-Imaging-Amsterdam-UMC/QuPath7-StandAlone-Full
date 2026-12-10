@@ -1,13 +1,13 @@
 ﻿{
     "schemaVersion":  1,
-    "generatedAt":  "2026-12-10T16:41:06.2941844Z",
+    "generatedAt":  "2026-12-10T18:45:45.3944147Z",
     "platform":  "windows",
     "qupath":  {
                    "version":  "0.7.1",
                    "executablePresent":  true
                },
     "git":  {
-                "commit":  "2be734f10dedd802830869dd84e7c7cafb579edc"
+                "commit":  "caceb6a27657eb30b07462ab79b0a0dba9c75d0a"
             },
     "extensions":  {
                        "catalog":  [
@@ -1019,9 +1019,9 @@
                                         "sha256":  "9eef0ed06c151f66dd3271b70671ddcd9ac11ca39cdc3559b0d62cba9e12ed40"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-analysis-0.5.7.jar",
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-analysis-0.5.8.jar",
                                         "bytes":  372244,
-                                        "sha256":  "e9ca0f71ba1e8654d450f9ad5f4c077efba9be83483ac34288cd57e287b7428c"
+                                        "sha256":  "689c4e8212ce0fcdf7d980b9206f1b1c3bffd2a0d09c3fef06a68187c6821e8e"
                                     },
                                     {
                                         "path":  "QuPathExtensions/extensions/qupath-ci-confluence-0.1.0.jar",
@@ -1079,9 +1079,9 @@
                                         "sha256":  "5eefca59150ea393f66be9c765835ba2a672f251e024f89fdb731d1a9c5a5a34"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-workflow-0.1.11.jar",
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-workflow-0.1.12.jar",
                                         "bytes":  236268,
-                                        "sha256":  "f7efbfb28b302bebdcc4a50a56f3cc1bb0bd0cee83e5b9d5192fdcd5f7093686"
+                                        "sha256":  "7425e8094158c2c10d6f7b06ee94c402463772cf2bb1abf966126bd55639352f"
                                     }
                                 ]
                    },

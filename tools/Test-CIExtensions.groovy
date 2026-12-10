@@ -88,10 +88,51 @@ try {
             onFx {
                 actionFrom(workflow, 'Open Workflow', 'qupath-ci-workflow')
                 actionFrom(analysis, 'Open Analysis', 'qupath-ci-analysis')
-                actionFrom(analysis, 'Interactive Analysis', 'qupath-ci-analysis')
                 actionFrom(analysis, 'Export project data', 'qupath-ci-analysis')
                 actionFrom(classifier, 'Apply Object Classifier', 'qupath-ci-object-classifier')
                 actionFrom(mcp, 'Local MCP', 'qupath-ci-mcp-server')
+            }
+            def data = sample('diagnostics-interactive-analysis') { graphics ->
+                graphics.color = Color.BLACK
+                graphics.fillRect(0, 0, 256, 192)
+            }
+            def interactive = onFx {
+                data.hierarchy.addObject(rectangle(12, 12, 200, 150, null))
+                [5.0, 12.0, 20.0].eachWithIndex { value, i ->
+                    def roi = ROIs.createRectangleROI(24 + i * 18, 30, 12, 12, ImagePlane.getDefaultPlane())
+                    def detection = PathObjects.createDetectionObject(roi)
+                    detection.measurementList.put('Diagnostic intensity', value)
+                    data.hierarchy.addObject(detection)
+                }
+                gui.viewer.setImageData(data)
+                def workflowAction = actionFrom(workflow, 'Open Workflow', 'qupath-ci-workflow')
+                def loader = workflowAction.onAction.class.classLoader
+                def kinds = Class.forName('qupath.ext.ciworkflow.Workflow$Kind', false, loader)
+                assert kinds.enumConstants.any { it.name() == 'INTERACTIVE_ANALYSIS' }
+                actionFrom(analysis, 'Interactive Analysis', 'qupath-ci-analysis').fire()
+                def opened = window('CI Analysis \u00B7 Interactive Analysis')
+                assert opened != null: 'Interactive Analysis did not open'
+                def root = opened.scene.root
+                root.applyCss()
+                root.layout()
+                def axis = root.lookup('#interactive-x')
+                assert axis != null: 'The histogram measurement selector is missing'
+                axis.value = 'Diagnostic intensity'
+                axis.editor.text = 'Diagnostic intensity'
+                root.lookup('#interactive-generate').fire()
+                opened
+            }
+            try {
+                def plotted = waitFor(75) {
+                    def root = interactive.scene.root
+                    root.applyCss()
+                    root.layout()
+                    root.lookup('#analysis-plots-items')?.value?.title() == 'Histogram'
+                }
+                assert plotted: 'Interactive Analysis did not generate a histogram'
+                println 'INTERACTIVE_ANALYSIS_SMOKE_OK'
+            } finally {
+                onFx { interactive.hide() }
             }
             println 'CI Workflow, CI Analysis, CI Object Classifier and CI MCP Server loaded from the bundle.'
         },

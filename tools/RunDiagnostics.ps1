@@ -179,7 +179,8 @@ Test-ExpectedJar 'qupath-ci-hcs-ome-zarr' 'CI HCS' 'qupath.ext.cihcs.CIHcsExtens
 Test-ExpectedJar 'qupath-ci-omero' 'CI OMERO' 'qupath.ext.ciomero.CIOmeroExtension' `
     -Resources @('qupath/ext/ciomero/WorkflowOmeroResults.class', 'META-INF/services/qupath.ext.cihcs.HcsPlateProvider')
 Test-ExpectedJar 'qupath-ci-analysis' 'CI Analysis' 'qupath.ext.cianalysis.CIAnalysisExtension' `
-    -Resources @('qupath/ext/cianalysis/SaveResults.class', 'qupath/ext/cianalysis/results-report.py')
+    -Resources @('qupath/ext/cianalysis/SaveResults.class', 'qupath/ext/cianalysis/results-report.py',
+        'qupath/ext/cianalysis/WorkflowInteractiveAnalysis.class', 'qupath/ext/cianalysis/interactive-charts.py')
 Test-ExpectedJar 'qupath-ci-mcp-server' 'CI MCP Server' 'qupath.ext.cimcp.CIMcpServer'
 Test-ExpectedJar 'qupath-extension-stardist' 'StarDist'
 Test-ExpectedJar 'qupath-ci-deconvolve' 'CI Deconvolve' 'qupath.ext.cideconvolve.CIDeconvolveExtension' `
