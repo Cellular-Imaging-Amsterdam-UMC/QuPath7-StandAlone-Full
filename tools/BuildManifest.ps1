@@ -40,7 +40,7 @@ function Get-FileInfoEntry {
     }
 }
 
-$qupathExe = Join-Path $repoRoot "QuPath-v0.7.0-Windows\QuPath-0.7.0.exe"
+$qupathExe = Join-Path $repoRoot "QuPath-v0.7.1-Windows\QuPath-0.7.1.exe"
 $registryPath = Join-Path $repoRoot "QuPathExtensions\extensions\catalogs\registry.json"
 $python = Join-Path $repoRoot "PythonEnvs\qupathenv\python.exe"
 
@@ -63,7 +63,7 @@ $jars = Get-ChildItem -LiteralPath (Join-Path $repoRoot "QuPathExtensions\extens
     Sort-Object FullName |
     ForEach-Object { Get-FileInfoEntry $_ }
 
-$modelFolders = foreach ($rel in @("stardist_models", "cellpose_models", "instanseg_models", "spotiflow_models", "models/cellpose3", "models/cellpose-sam", "models/stardist", "models/instanseg", "models/microsam", "models/fluoresfm")) {
+$modelFolders = foreach ($rel in @("stardist_models", "models/spotiflow", "models/cellpose3", "models/cellpose-sam", "models/stardist", "models/instanseg", "models/microsam", "models/fluoresfm")) {
     $path = Join-Path $repoRoot $rel
     $files = if (Test-Path -LiteralPath $path -PathType Container) {
         Get-ChildItem -LiteralPath $path -Recurse -File -ErrorAction SilentlyContinue
@@ -98,7 +98,7 @@ $manifest = [ordered]@{
     generatedAt = (Get-Date).ToUniversalTime().ToString("o")
     platform = "windows"
     qupath = [ordered]@{
-        version = "0.7.0"
+        version = "0.7.1"
         executablePresent = (Test-Path -LiteralPath $qupathExe -PathType Leaf)
     }
     git = [ordered]@{

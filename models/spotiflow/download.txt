@@ -1,0 +1,11 @@
+Offline Spotiflow models
+
+Store each extracted model under models/spotiflow/models/<name> with its
+config.yaml, best.pt and accompanying configuration files. CI DL opens the
+folder directly. Prediction and diagnostics work with these extracted files.
+
+Model names
+general, hybiss, synth_complex, synth_3d, smfish_3d, fluo_live
+
+Model source
+https://github.com/weigertlab/spotiflow-models/releases/tag/0.6.0

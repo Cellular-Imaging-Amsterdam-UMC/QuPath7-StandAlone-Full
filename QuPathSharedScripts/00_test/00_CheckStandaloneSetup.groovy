@@ -33,9 +33,9 @@ println "Base: ${base}"
 
 checkDir("QUPATH_BASE", base)
 checkDir("StarDist models", System.getenv("STARDIST_LOCAL_MODELS_PATH") ?: new File(base, "stardist_models").absolutePath)
-checkDir("Cellpose models", System.getenv("CELLPOSE3_LEGACY_LOCAL_MODELS_PATH") ?: new File(base, "cellpose_models").absolutePath)
-checkDir("InstanSeg models", System.getenv("INSTANSEG_LOCAL_MODELS_PATH") ?: new File(base, "instanseg_models").absolutePath)
-checkDir("Spotiflow models", System.getenv("SPOTIFLOW_LOCAL_MODELS_PATH") ?: System.getenv("SPOTIFLOW_CACHE_DIR") ?: new File(base, "spotiflow_models").absolutePath)
+checkDir("CI DL Cellpose 3 models", System.getenv("CELLPOSE3_LEGACY_LOCAL_MODELS_PATH") ?: new File(base, "models/cellpose3").absolutePath)
+checkDir("CI DL InstanSeg models", System.getenv("CI_DL_INSTANSEG_MODELS") ?: new File(base, "models/instanseg").absolutePath)
+checkDir("Spotiflow models", System.getenv("SPOTIFLOW_LOCAL_MODELS_PATH") ?: System.getenv("SPOTIFLOW_CACHE_DIR") ?: new File(base, "models/spotiflow").absolutePath)
 checkFile("Portable Python", new File(base, "PythonEnvs/qupathenv/python.exe").absolutePath)
 checkDir("QuPath user path", PathPrefs.userPathProperty().get()?.toString())
 checkDir("QuPath scripts path", PathPrefs.scriptsPathProperty().get()?.toString())
@@ -43,9 +43,6 @@ checkDir("QuPath scripts path", PathPrefs.scriptsPathProperty().get()?.toString(
 def extDir = new File(base, "QuPathExtensions/extensions")
 [
     [label: "StarDist", matcher: { it == "qupath-extension-stardist-0.6.0.jar" }],
-    [label: "Cellpose", matcher: { it == "qupath-extension-cellpose-0.12.1.jar" }],
-    [label: "InstanSeg", matcher: { it == "qupath-extension-instanseg-0.1.7.jar" }],
-    [label: "Spotiflow", matcher: { it == "qupath-extension-spotiflow-0.4.1.jar" }],
     [label: "CI Deconvolve", matcher: { it ==~ /qupath-ci-deconvolve-.*\.jar/ }]
 ].each { ext ->
     def foundName = null

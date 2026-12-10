@@ -1,6 +1,6 @@
 # QuPath Shared Scripts
 
-These scripts are available from QuPath because `RunQuPath7.0.cmd` points the
+These scripts are available from QuPath because `RunQuPath7.1.cmd` points the
 QuPath scripts path to this folder.
 
 ## Segmentation and training

@@ -8,11 +8,6 @@
       "deletable": false,
       "extensions": [
         {
-          "name": "QuPath InstanSeg extension",
-          "installedVersion": "v0.1.7",
-          "optionalDependenciesInstalled": false
-        },
-        {
           "name": "QuPath OMERO extension",
           "installedVersion": "v0.2.6",
           "optionalDependenciesInstalled": true
@@ -45,18 +40,7 @@
       "uri": "https://github.com/BIOP/qupath-biop-catalog",
       "rawUri": "https://raw.githubusercontent.com/BIOP/qupath-biop-catalog/main/catalog.json",
       "deletable": true,
-      "extensions": [
-        {
-          "name": "QuPath Warpy extension",
-          "installedVersion": "v0.5.0",
-          "optionalDependenciesInstalled": false
-        },
-        {
-          "name": "QuPath ABBA extension",
-          "installedVersion": "v0.5.0",
-          "optionalDependenciesInstalled": false
-        }
-      ]
+      "extensions": []
     }
   ]
 }

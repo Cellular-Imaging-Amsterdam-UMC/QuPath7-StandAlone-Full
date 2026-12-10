@@ -1,12 +1,12 @@
 # QuPath 7 Standalone Full for Windows
 
-This repository assembles QuPath 0.7.0, the CI extensions and scripts, and a shared Python 3.12 environment on your Windows computer. Download the QuPath runtime and model files from their original publishers. The launcher uses a dedicated QuPath preferences profile.
+This repository assembles QuPath 0.7.1, the CI extensions and scripts, and a shared Python 3.12 environment on your Windows computer. Download the QuPath runtime and model files from their original publishers. The launcher uses a dedicated QuPath preferences profile.
 
 ## Install on Windows
 
 1. Clone this repository into a folder where you can write files. Use the [Codex or Claude Code installation prompt](INSTALL_WITH_AI.md) for a guided installation from official sources, or follow its checklist in PowerShell.
 2. Run `.\RunDiagnostics.cmd /quick`, then `.\RunDiagnostics.cmd` to verify Python. The model files can take several gigabytes. The setup guide identifies their publishers and explains how to check the selected backends.
-3. Start **RunQuPath7.0.cmd**. Open **Extensions → CI Deep Learning Segmentation → Prediction** or **Training**. For a general introduction, see the [QuPath project](https://qupath.github.io/) and the [CI extension catalog](https://cellular-imaging-amsterdam-umc.github.io/qupath-ci-catalog/).
+3. Start **RunQuPath7.1.cmd**. Open **Extensions → CI Deep Learning Segmentation → Prediction** or **Training**. For a general introduction, see the [QuPath project](https://qupath.github.io/) and the [CI extension catalog](https://cellular-imaging-amsterdam-umc.github.io/qupath-ci-catalog/).
 
 ## Install with Codex or Claude Code
 
@@ -50,11 +50,11 @@ Start QuPath with the Standalone Full launcher and use
 | Backend | Local checkpoints |
 | --- | --- |
 | Cellpose 3.x | `models/cellpose3` |
-| Cellpose-SAM 4+ | `models/cellpose-sam` with `cpsam_v2`, `cpsam`, `cpdino`, and `cpdino-vitb` |
+| Cellpose-SAM 4+ | `models/cellpose-sam` with Cellpose-SAM v2, Cellpose-DINO and Cellpose-DINO Compact |
 | StarDist PyTorch | `models/stardist` contains the three versioned checkpoints `SD_Foci_Aggregates`, `SD_Foci_Finn` and `SD_Nuclei_Versatile` |
 | StarDist-QP | `stardist_models` |
-| InstanSeg | `models/instanseg` |
-| Spotiflow | `spotiflow_models/models` with all six registered model folders and their ZIPs |
+| InstanSeg (CI DL) | `models/instanseg` |
+| Spotiflow | `models/spotiflow/models` with the six extracted model folders |
 | µSAM | `models/microsam/vit_b_lm.pt` and `vit_t_lm.pt` |
 | CI Denoise | Noise2Noise-FMD in the extension JAR. FluoResFM weights, BiomedCLIP text weights and the BiomedBERT tokenizer in `models/fluoresfm` |
 
@@ -66,7 +66,7 @@ The repository contains configuration, scripts and the released CI extension JAR
 
 ```powershell
 .\tools\Prepare-Full.ps1 -BaseStandalone '..\PortableQuPath' -CiSegmentation '..\cisegmentation'
-.\RunQuPath7.0.cmd --bootstrap-only
+.\RunQuPath7.1.cmd --bootstrap-only
 ```
 
 Preparation installs the pinned QuPath extension updates, fills the Spotiflow cache and fetches missing CellposeDINO, µSAM and FluoResFM files. The scripts and configuration in this repository use [MIT](LICENSE). QuPath, each extension, Python dependency and model retain their respective upstream terms.
@@ -79,11 +79,13 @@ Close QuPath and run `.\tools\Update-CIDLSegmentation.ps1` to install the latest
 
 - `.\RunDiagnostics.cmd /quick` checks the bundle, extension JARs and model files for each bundled model family, including FluoResFM and the six Spotiflow caches.
 - `.\RunDiagnostics.cmd` also imports each Python backend, reports the PyTorch version and checks CUDA availability. CPU-only systems can pass diagnostics.
-- `.\RunDiagnostics.cmd /full` also checks the ABBA atlas import action and both script menu items, validates the CI Workflow, CI Analysis, CI MCP Server, CI Object Classifier, CI Deconvolve, CI Denoise and CI Spectral Unmixing menus, opens the unmixing dialog, and runs Noise2Noise-FMD inference. With PyTorch CUDA available it also runs FluoResFM deconvolution and verifies the OME-TIFF output. It trains and checks a pixel classifier, opens the CI DL windows and runs an offline Cellpose 3 CPU prediction using a preferences profile specific to this bundle's location.
+- `.\RunDiagnostics.cmd /full` validates the CI Workflow, CI Analysis, CI MCP Server, CI Object Classifier, CI Deconvolve, CI Denoise and CI Spectral Unmixing menus, opens the unmixing dialog, and runs Noise2Noise-FMD inference. It runs a local CI DL Spotiflow prediction in a ZIP-free cache with network access blocked. It also checks the SHA-256, size and timestamps of any existing cached ZIPs before and after inference. With PyTorch CUDA available it also runs FluoResFM deconvolution and verifies the OME-TIFF output. It trains and checks a pixel classifier, opens the CI DL windows and runs an offline Cellpose 3 CPU prediction using a preferences profile specific to this bundle's location.
 
 A failed diagnostic returns a nonzero exit code. Check the printed summary for missing files or Python imports.
 
-The bundled ABBA 0.5.0 JAR includes a resource alias for the **Code snippets** menu item. The upstream JAR ships the same script as `example_manipulate_atlas_annotations.groovy`. If you reinstall ABBA 0.5.0 from the catalog, close QuPath and run `.\tools\Repair-ABBA.ps1` to restore the alias.
+CI DL Segmentation supplies Cellpose, InstanSeg and Spotiflow through the
+portable Python environment. Legacy scripts that import BIOP Cellpose or
+Spotiflow classes require their corresponding native extension.
 
 ## Model documentation
 

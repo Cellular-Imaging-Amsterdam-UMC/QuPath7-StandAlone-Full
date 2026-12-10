@@ -11,6 +11,7 @@ $ErrorActionPreference = "Stop"
 
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $repoRoot = (Resolve-Path (Join-Path $scriptDir "..")).Path
+$cellposeModels = & (Join-Path $repoRoot 'tools/Get-CellposeModelAssets.ps1')
 $repoParent = Split-Path -Parent $repoRoot
 $rootName = Split-Path -Leaf $repoRoot
 
@@ -42,9 +43,9 @@ if ((Test-Path -LiteralPath $PayloadPath) -and -not $DryRun) {
 }
 
 $requiredPaths = @(
-    "RunQuPath7.0.cmd",
+    "RunQuPath7.1.cmd",
     "RunDiagnostics.cmd",
-    "QuPath-v0.7.0-Windows\QuPath-0.7.0.exe",
+    "QuPath-v0.7.1-Windows\QuPath-0.7.1.exe",
     "QuPathPrefs\QuPathPlus.xml",
     "QuPathExtensions",
     "QuPathSharedScripts",
@@ -91,7 +92,14 @@ function Get-ExcludeReason {
     if ($r -eq "createzip" -or $r.StartsWith("createzip/")) { return "zip tooling/output" }
     if ($r -eq "releases_zips" -or $r.StartsWith("releases_zips/")) { return "release output" }
     if ($r -eq "QuPath-Course.zip") { return "old release zip" }
+    if ($r -match '^models/(cellpose3|cellpose-sam)/([^/]+)$') {
+        $family, $model = $Matches[1], $Matches[2]
+        foreach ($pattern in $cellposeModels.Retired[$family]) {
+            if ($model -like $pattern) { return "retired Cellpose model" }
+        }
+    }
     if ($r -eq "spotiflow_cache" -or $r.StartsWith("spotiflow_cache/")) { return "old Spotiflow cache" }
+    if ($r -match '^models/spotiflow/models/[^/]+\.zip$') { return "Spotiflow model archive" }
 
     if ($r -eq "PythonEnvs/cellpose3_spotiflow" -or $r.StartsWith("PythonEnvs/cellpose3_spotiflow/")) {
         return "old Python environment"

@@ -9,6 +9,7 @@ $ErrorActionPreference = "Stop"
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $repoParent = Split-Path -Parent $repoRoot
 $rootName = Split-Path -Leaf $repoRoot
+$cellposeModels = & (Join-Path $repoRoot 'tools/Get-CellposeModelAssets.ps1')
 
 if ([string]::IsNullOrWhiteSpace($OutputPath)) {
     $stamp = Get-Date -Format "yyyyMMdd_HHmmss"
@@ -25,15 +26,12 @@ if (Test-Path -LiteralPath $OutputPath) {
 }
 
 $requiredPaths = @(
-    "RunQuPath7.0.cmd",
+    "RunQuPath7.1.cmd",
     "RunDiagnostics.cmd",
     "tools\FullEnvironment.cmd",
     "PythonEnvs\requirements-models.txt",
-    "models\cellpose-sam\cpsam_v2",
-    "models\cellpose-sam\cpsam",
-    "models\cellpose-sam\cpdino",
-    "models\cellpose-sam\cpdino-vitb",
-    "models\cellpose3\cyto3",
+    "tools\Get-CellposeModelAssets.ps1",
+    "tools\Install-CellposeModels.ps1",
     "models\stardist\SD_Nuclei_Versatile\config.json",
     "models\instanseg\single_channel_nuclei\instanseg.pt",
     "models\microsam\vit_b_lm.pt",
@@ -43,15 +41,9 @@ $requiredPaths = @(
     "models\fluoresfm\tokenizer\config.json",
     "models\fluoresfm\tokenizer\tokenizer_config.json",
     "models\fluoresfm\tokenizer\vocab.txt",
-    "spotiflow_models\models\general\best.pt",
-    "spotiflow_models\models\general.zip",
-    "spotiflow_models\models\hybiss.zip",
-    "spotiflow_models\models\synth_complex.zip",
-    "spotiflow_models\models\synth_3d.zip",
-    "spotiflow_models\models\smfish_3d.zip",
-    "spotiflow_models\models\fluo_live.zip",
-    "QuPath-v0.7.0-Windows\QuPath-0.7.0.exe",
-    "QuPath-v0.7.0-Windows\QuPath-0.7.0 (console).exe",
+    "models\spotiflow\models\general\best.pt",
+    "QuPath-v0.7.1-Windows\QuPath-0.7.1.exe",
+    "QuPath-v0.7.1-Windows\QuPath-0.7.1 (console).exe",
     "QuPathPrefs\QuPathPlus.xml",
     "QuPathPrefs\BootstrapAndImportPrefs.groovy",
     "QuPathExtensions\extensions",
@@ -61,10 +53,14 @@ $requiredPaths = @(
     "PythonEnvs\requirements-cpu.txt",
     "tools\Install-FluoResFMModels.ps1",
     "tools\RunDiagnostics.ps1",
+    "tools\Test-SpotiflowOffline.py",
     "tools\Test-CIExtensions.groovy",
     "tools\CheckExtensionCatalog.ps1",
     "tools\BuildManifest.ps1"
 )
+$requiredPaths += foreach ($family in $cellposeModels.Required.Keys) {
+    foreach ($asset in $cellposeModels.Required[$family]) { "models\$family\$asset" }
+}
 $ciDl = @(Get-ChildItem -LiteralPath (Join-Path $repoRoot 'QuPathExtensions/extensions') -File |
     Where-Object Name -match '^qupath-ci-dl-segmentation-[0-9]+\.[0-9]+\.[0-9]+\.jar$')
 if ($ciDl.Count -ne 1) { throw 'Install exactly one CI DL Segmentation JAR before packaging.' }
@@ -122,6 +118,7 @@ $SevenZipPath = (Resolve-Path -LiteralPath $SevenZipPath).Path
 # Keep the existing release exclusions. Apply bytecode exclusions at every depth.
 $excludedPaths = @(
     ".git", ".gitignore", "createzip", "dist", "releases_zips", "QuPath-Course.zip", "spotiflow_cache",
+    "models\spotiflow\models\*.zip",
     "manifest.local.json", "PythonEnvs\qupathenv\Scripts\.portable_prefix",
     "PythonEnvs\cellpose3_spotiflow", "QuPathExtensions\ci-dl-library.json", "QuPathExtensions\ci-dl-library.json.lock", "QuPathExtensions\ci-dl-models",
     "extensions_test\qupath-extension-smoke-project", "extensions_test\spotiflow-cli-test",
@@ -129,6 +126,9 @@ $excludedPaths = @(
     "extensions_test\cideconvolve-smoke-test-trial*", "extensions_test\segmentation_extension_montage.png",
     "extensions_test\cideconvolve_extension_montage.png"
 )
+$excludedPaths += foreach ($family in $cellposeModels.Retired.Keys) {
+    foreach ($model in $cellposeModels.Retired[$family]) { "models\$family\$model" }
+}
 $exclusions = @($excludedPaths | ForEach-Object { "-x!$rootName\$_" })
 $exclusions += @("-xr!__pycache__", "-xr!*.pyc", "-xr!*.pyo", "-xr!$rootName\PythonEnvs\qupathenv\*.pdb")
 
@@ -191,5 +191,5 @@ try {
 
 $zipFile = Get-Item -LiteralPath $OutputPath
 Write-Host ("[PASS] Created and verified {0:N1} MB ZIP: {1}" -f ($zipFile.Length / 1MB), $OutputPath)
-Write-Host "Extract the ZIP and run $rootName\RunQuPath7.0.cmd"
+Write-Host "Extract the ZIP and run $rootName\RunQuPath7.1.cmd"
 

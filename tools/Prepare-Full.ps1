@@ -9,15 +9,17 @@ $base = (Resolve-Path -LiteralPath $BaseStandalone).Path
 $ci = (Resolve-Path -LiteralPath $CiSegmentation).Path
 if ($base -eq $root) { throw 'BaseStandalone must be a separate original portable installation.' }
 
-function Copy-Directory($source, $destination) {
+function Copy-Directory($source, $destination, [string[]]$excludedFiles = @()) {
     if (-not (Test-Path -LiteralPath $source -PathType Container)) { throw "Missing source folder: $source" }
-    & robocopy $source $destination /E /XJ /R:1 /W:1 /MT:8 /XD __pycache__ /XF *.pyc *.pdb /NFL /NDL /NP
+    & robocopy $source $destination /E /XJ /R:1 /W:1 /MT:8 /XD __pycache__ /XF *.pyc *.pdb @excludedFiles /NFL /NDL /NP
     if ($LASTEXITCODE -ge 8) { throw "Could not copy $source." }
 }
 
-foreach ($folder in 'QuPath-v0.7.0-Windows', 'cellpose_models', 'stardist_models', 'instanseg_models', 'spotiflow_models') {
-    Copy-Directory (Join-Path $base $folder) (Join-Path $root $folder)
+$runtime = 'QuPath-v0.7.1-Windows'
+if (-not (Test-Path -LiteralPath (Join-Path $root "$runtime/QuPath-0.7.1.exe") -PathType Leaf)) {
+    Copy-Directory (Join-Path $base $runtime) (Join-Path $root $runtime)
 }
+Copy-Directory (Join-Path $base 'stardist_models') (Join-Path $root 'stardist_models')
 $prefix = Join-Path $root 'PythonEnvs/qupathenv'
 if (-not (Test-Path -LiteralPath (Join-Path $prefix 'python.exe'))) {
     Copy-Directory (Join-Path $base 'PythonEnvs/qupathenv') $prefix
@@ -31,36 +33,34 @@ if ($LASTEXITCODE -ne 0) { throw 'Dependency installation failed.' }
 & $python -m pip check
 if ($LASTEXITCODE -ne 0) { throw 'The shared Python environment has inconsistent dependencies.' }
 
-# Spotiflow looks up its registered ZIPs even when the model folders already exist.
-$spotiflowCache = Join-Path $root 'spotiflow_models/models'
-$prepareSpotiflow = @'
-from pathlib import Path
-import sys
-
-from spotiflow.model.pretrained import get_pretrained_model_path, list_registered
-
-cache = Path(sys.argv[1])
-for name in list_registered():
-    print(get_pretrained_model_path(name, cache_dir=cache))
-'@
-$prepareSpotiflow | & $python - $spotiflowCache
-if ($LASTEXITCODE -ne 0) { throw 'Could not prepare the offline Spotiflow cache.' }
-
-foreach ($folder in 'cellpose3', 'cellpose-sam', 'instanseg') {
-    Copy-Directory (Join-Path $ci "models/$folder") (Join-Path $root "models/$folder")
+# CI DL reads extracted Spotiflow model folders directly.
+$spotiflow = Join-Path $root 'models/spotiflow'
+if (-not (Test-Path -LiteralPath (Join-Path $spotiflow 'models') -PathType Container)) {
+    $source = @('models/spotiflow', 'spotiflow_models') | ForEach-Object { Join-Path $base $_ } |
+        Where-Object { Test-Path -LiteralPath (Join-Path $_ 'models') -PathType Container } | Select-Object -First 1
+    if ($source) { Copy-Directory $source $spotiflow @('*.zip') }
 }
-$expected = @{ 'cpdino' = 1213987717L; 'cpdino-vitb' = 343599997L }
-foreach ($model in $expected.Keys) {
-    $file = Join-Path $root "models/cellpose-sam/$model"
-    if (-not (Test-Path -LiteralPath $file -PathType Leaf)) {
-        & curl.exe -fLsS --retry 3 "https://huggingface.co/mouseland/cellpose-sam/resolve/main/$model" --output "$file.partial"
-        if ($LASTEXITCODE -ne 0 -or (Get-Item -LiteralPath "$file.partial").Length -ne $expected[$model]) {
-            throw "Could not download the expected $model checkpoint."
+$spotiflowCache = Join-Path $spotiflow 'models'
+foreach ($name in 'general', 'hybiss', 'synth_complex', 'synth_3d', 'smfish_3d', 'fluo_live') {
+    foreach ($asset in 'config.yaml', 'best.pt', 'thresholds.yaml') {
+        $path = Join-Path $spotiflowCache "$name/$asset"
+        if (!(Test-Path -LiteralPath $path -PathType Leaf)) {
+            throw "Missing extracted Spotiflow model file: $path. Supply the unpacked model folder."
         }
-        Move-Item -LiteralPath "$file.partial" -Destination $file
     }
-    if ((Get-Item -LiteralPath $file).Length -ne $expected[$model]) { throw "Unexpected size for $file." }
 }
+
+$cellposeModels = & (Join-Path $PSScriptRoot 'Get-CellposeModelAssets.ps1')
+foreach ($family in $cellposeModels.Required.Keys) {
+    $source = Join-Path $ci "models/$family"
+    $destination = Join-Path $root "models/$family"
+    if (Test-Path -LiteralPath $source -PathType Container) {
+        & robocopy $source $destination @($cellposeModels.Required[$family]) /R:1 /W:1 /NFL /NDL /NP
+        if ($LASTEXITCODE -ge 8) { throw "Could not copy $source." }
+    }
+}
+Copy-Directory (Join-Path $ci 'models/instanseg') (Join-Path $root 'models/instanseg')
+& (Join-Path $PSScriptRoot 'Install-CellposeModels.ps1')
 $microDirectory = (New-Item -ItemType Directory -Force (Join-Path $root 'models/microsam')).FullName
 function Install-MicroSamModel([string]$FileName, [string]$Hash, [string[]]$Urls) {
     $file = Join-Path $microDirectory $FileName

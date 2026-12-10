@@ -19,7 +19,7 @@ $catalogUris = @{
 function Get-LatestCompatibleRelease {
     param(
         [object]$Extension,
-        [string]$QuPathVersion = "v0.7.0"
+        [string]$QuPathVersion = "v0.7.1"
     )
     foreach ($release in $Extension.releases) {
         $min = $release.version_range.min

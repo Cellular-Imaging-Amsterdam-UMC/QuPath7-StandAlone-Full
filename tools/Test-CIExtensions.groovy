@@ -8,6 +8,7 @@ import java.util.concurrent.TimeUnit
 import javafx.application.Platform
 import javafx.scene.control.Button
 import javafx.scene.control.ComboBox
+import javafx.scene.control.MenuButton
 import javafx.scene.control.TabPane
 import javafx.scene.control.TitledPane
 import javafx.stage.Stage
@@ -79,19 +80,6 @@ try {
         menu
     }
     def tests = [
-        ABBA_SMOKE_OK: {
-            def menu = extension('ABBA')
-            onFx {
-                assert menu.items.any { it.text == 'Load Atlas Annotations into Open Image' && it.onAction != null }:
-                    'ABBA atlas import action is missing'
-                def scripts = menu.items.find { it.text == 'Scripts' }
-                ['Code snippets', 'Compute cell centroid atlas coordinates'].each { label ->
-                    assert scripts?.items?.any { it.text == label && it.onAction != null }:
-                        "ABBA did not load its bundled script menu item: $label"
-                }
-            }
-            println 'ABBA loaded its atlas import action and both bundled scripts.'
-        },
         CI_WORKFLOW_BUNDLE_SMOKE_OK: {
             def workflow = extension('CI Workflow')
             def analysis = extension('CI Analysis')
@@ -100,6 +88,7 @@ try {
             onFx {
                 actionFrom(workflow, 'Open Workflow', 'qupath-ci-workflow')
                 actionFrom(analysis, 'Open Analysis', 'qupath-ci-analysis')
+                actionFrom(analysis, 'Interactive Analysis', 'qupath-ci-analysis')
                 actionFrom(analysis, 'Export project data', 'qupath-ci-analysis')
                 actionFrom(classifier, 'Apply Object Classifier', 'qupath-ci-object-classifier')
                 actionFrom(mcp, 'Local MCP', 'qupath-ci-mcp-server')
@@ -288,7 +277,23 @@ try {
                 def tabs = (TabPane) root.lookup('.tab-pane')
                 def expectedMethods = ['Cellpose 3.x', 'Cellpose-SAM 4+', 'Stardist', 'Stardist-QP', 'InstanSeg', 'Spotiflow']
                 assert tabs?.tabs*.text == expectedMethods: "Unexpected prediction methods: ${tabs?.tabs*.text}"
+                tabs.selectionModel.select(tabs.tabs.find { it.text == 'Cellpose-SAM 4+' })
+                root.applyCss()
+                root.layout()
+                def samPresets = tabs.selectionModel.selectedItem.content.lookupAll('.menu-button')
+                    .find { it instanceof MenuButton && it.text == 'Presets' }
+                assert samPresets?.items*.text?.take(3) == ['Cellpose-SAM v2 \u00B7 ViT-L',
+                    'Cellpose-DINO \u00B7 ViT-L', 'Cellpose-DINO Compact \u00B7 ViT-B']
                 tabs.selectionModel.select(tabs.tabs.find { it.text == 'Cellpose 3.x' })
+                root.applyCss()
+                root.layout()
+                def cp3 = tabs.selectionModel.selectedItem.content
+                def cp3Presets = cp3.lookupAll('.menu-button').find { it instanceof MenuButton && it.text == 'Presets' }
+                assert cp3Presets?.items*.text?.contains('Cellpose 3 \u00B7 TissueNet')
+                def generalist = cp3Presets.items.find { it.text == 'Cellpose 3 \u00B7 Generalist' }
+                assert generalist != null: 'Cellpose Generalist preset was not listed by its display name'
+                generalist.fire()
+                assert cp3.lookup('.model-selection')?.text == generalist.text
                 def advanced = tabs.selectionModel.selectedItem.content.lookupAll('.titled-pane')
                     .find { it instanceof TitledPane && it.text == 'Advanced settings' }
                 def device = advanced?.content?.children?.find { it instanceof ComboBox && it.items.contains('CPU') }

@@ -1,7 +1,7 @@
 # Installs the QuPath 0.7 extension updates used by the portable build.
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
-$app = Join-Path $root 'QuPath-v0.7.0-Windows/app'
+$app = Join-Path $root 'QuPath-v0.7.1-Windows/app'
 $catalogs = Join-Path $root 'QuPathExtensions/extensions/catalogs'
 $omero = Join-Path $catalogs 'QuPath catalog/QuPath OMERO extension'
 $cache = (New-Item -ItemType Directory -Force (Join-Path $root 'dist/extension-updates')).FullName

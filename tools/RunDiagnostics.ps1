@@ -106,10 +106,10 @@ Write-Host "Mode: $(if ($Full) { 'full' } elseif ($Quick) { 'quick' } else { 'st
 Write-Host ""
 
 Write-Host "---- Core paths ----"
-Test-RequiredPath "RunQuPath7.0.cmd" "Launcher" | Out-Null
+Test-RequiredPath "RunQuPath7.1.cmd" "Launcher" | Out-Null
 Test-RequiredPath "tools\FullEnvironment.cmd" "Portable environment configuration" | Out-Null
-Test-RequiredPath "QuPath-v0.7.0-Windows\QuPath-0.7.0.exe" "QuPath GUI" | Out-Null
-Test-RequiredPath "QuPath-v0.7.0-Windows\QuPath-0.7.0 (console).exe" "QuPath console" | Out-Null
+Test-RequiredPath "QuPath-v0.7.1-Windows\QuPath-0.7.1.exe" "QuPath GUI" | Out-Null
+Test-RequiredPath "QuPath-v0.7.1-Windows\QuPath-0.7.1 (console).exe" "QuPath console" | Out-Null
 Test-RequiredPath "QuPathPrefs\QuPathPlus.xml" "Preferences XML" | Out-Null
 Test-RequiredPath "QuPathPrefs\BootstrapAndImportPrefs.groovy" "Preference bootstrap" | Out-Null
 Test-RequiredPath "QuPathExtensions\extensions" "Extension folder" -Directory | Out-Null
@@ -118,18 +118,18 @@ Test-RequiredPath "PythonEnvs\qupathenv\python.exe" "Portable Python" | Out-Null
 
 Write-Host ""
 Write-Host '---- Offline model assets ----'
-$cellpose3 = @(
-    'cyto3', 'nucleitorch_0', 'cyto2_cp3', 'tissuenet_cp3', 'livecell_cp3', 'yeast_PhC_cp3', 'yeast_BF_cp3',
-    'bact_phase_cp3', 'bact_fluor_cp3', 'deepbacs_cp3', 'cyto2torch_0', 'cytotorch_0', 'CPx', 'transformer_cp3',
-    'neurips_cellpose_default', 'neurips_cellpose_transformer', 'neurips_grayscale_cyto2',
-    'CP', 'TN1', 'TN2', 'TN3', 'LC1', 'LC2', 'LC3', 'LC4',
-    'size_cyto3.npy', 'size_cytotorch_0.npy', 'size_cyto2torch_0.npy', 'size_nucleitorch_0.npy'
-)
-foreach ($file in $cellpose3) {
-    Test-RequiredPath "models\cellpose3\$file" 'Cellpose 3 asset' | Out-Null
-}
-foreach ($model in @('cpsam_v2', 'cpsam', 'cpdino', 'cpdino-vitb')) {
-    Test-RequiredPath "models\cellpose-sam\$model" "Cellpose-SAM $model" | Out-Null
+$cellposeModels = & (Join-Path $repoRoot 'tools/Get-CellposeModelAssets.ps1')
+foreach ($family in @('cellpose3', 'cellpose-sam')) {
+    foreach ($asset in $cellposeModels.Required[$family]) {
+        Test-RequiredPath "models\$family\$asset" 'Cellpose asset' | Out-Null
+    }
+    $folder = Join-Path $repoRoot "models/$family"
+    if (Test-Path -LiteralPath $folder -PathType Container) {
+        foreach ($pattern in $cellposeModels.Retired[$family]) {
+            Get-ChildItem -LiteralPath $folder -File -Filter $pattern | Where-Object Name -Like $pattern |
+                ForEach-Object { Add-Fail "Retired Cellpose asset still installed: models/$family/$($_.Name)" }
+        }
+    }
 }
 foreach ($model in @('SD_Nuclei_Versatile', 'SD_Foci_Aggregates', 'SD_Foci_Finn')) {
     foreach ($file in @("$model.pt", 'config.json', 'thresholds.json')) {
@@ -139,17 +139,14 @@ foreach ($model in @('SD_Nuclei_Versatile', 'SD_Foci_Aggregates', 'SD_Foci_Finn'
 foreach ($file in @('dsb2018_heavy_augment.pb', 'he_heavy_augment.pb', 'aggr.pb', 'NucleiFoci.pb')) {
     Test-RequiredPath "stardist_models\$file" 'StarDist-QP model' | Out-Null
 }
-foreach ($folder in @('models\instanseg', 'instanseg_models')) {
-    foreach ($model in @('brightfield_nuclei', 'fluorescence_nuclei_and_cells', 'single_channel_nuclei')) {
-        foreach ($file in @('instanseg.pt', 'rdf.yaml')) {
-            Test-RequiredPath "$folder\$model\$file" 'InstanSeg asset' | Out-Null
-        }
+foreach ($model in @('brightfield_nuclei', 'fluorescence_nuclei_and_cells', 'single_channel_nuclei')) {
+    foreach ($file in @('instanseg.pt', 'rdf.yaml')) {
+        Test-RequiredPath "models\instanseg\$model\$file" 'CI DL InstanSeg asset' | Out-Null
     }
 }
 foreach ($model in @('general', 'hybiss', 'synth_complex', 'synth_3d', 'smfish_3d', 'fluo_live')) {
-    Test-RequiredPath "spotiflow_models\models\$model.zip" 'Spotiflow offline archive' | Out-Null
     foreach ($file in @('best.pt', 'config.yaml', 'thresholds.yaml')) {
-        Test-RequiredPath "spotiflow_models\models\$model\$file" 'Spotiflow asset' | Out-Null
+        Test-RequiredPath "models\spotiflow\models\$model\$file" 'Spotiflow asset' | Out-Null
     }
 }
 Test-RequiredPath 'models\microsam\vit_b_lm.pt' 'microSAM ViT-B checkpoint' | Out-Null
@@ -185,9 +182,6 @@ Test-ExpectedJar 'qupath-ci-analysis' 'CI Analysis' 'qupath.ext.cianalysis.CIAna
     -Resources @('qupath/ext/cianalysis/SaveResults.class', 'qupath/ext/cianalysis/results-report.py')
 Test-ExpectedJar 'qupath-ci-mcp-server' 'CI MCP Server' 'qupath.ext.cimcp.CIMcpServer'
 Test-ExpectedJar 'qupath-extension-stardist' 'StarDist'
-Test-ExpectedJar 'qupath-extension-cellpose' 'Cellpose'
-Test-ExpectedJar 'qupath-extension-instanseg' 'InstanSeg'
-Test-ExpectedJar 'qupath-extension-spotiflow' 'Spotiflow'
 Test-ExpectedJar 'qupath-ci-deconvolve' 'CI Deconvolve' 'qupath.ext.cideconvolve.CIDeconvolveExtension' `
     -Resources @('qupath/ext/cideconvolve/workspace.css', 'qupath/ext/cideconvolve/WorkflowDeconvolution.class')
 Test-ExpectedJar 'qupath-ci-denoise' 'CI Denoise' 'qupath.ext.cidenoise.CIDenoiseExtension' `
@@ -213,9 +207,6 @@ foreach ($name in 'ice.jar', 'icegrid.jar', 'omero-blitz.jar', 'omero-gateway.ja
 Test-ExpectedJar 'qupath-extension-align' 'Align'
 Test-ExpectedJar 'qupath-extension-stitching' 'Stitching'
 Test-ExpectedJar 'qupath-extension-snapshots' 'Snapshots'
-Test-ExpectedJar 'qupath-extension-abba' 'ABBA' 'qupath.ext.biop.abba.ABBAExtension' `
-    -Resources @('scripts/Code_snippets.groovy', 'scripts/Compute_cell_centroid_atlas_coordinates.groovy')
-Test-ExpectedJar 'qupath-extension-warpy' 'Warpy'
 
 Write-Host ""
 $smokeScript = 'tools\Test-CIExtensions.groovy'
@@ -267,10 +258,19 @@ raise SystemExit(int(failed))
     }
 }
 
+if ($Full -and (Test-Path -LiteralPath $python -PathType Leaf)) {
+    Write-Host "---- Offline Spotiflow prediction ----"
+    $spotiflowTest = 'tools/Test-SpotiflowOffline.py'
+    if (Test-RequiredPath $spotiflowTest 'Offline Spotiflow prediction test') {
+        & $python (Join-Path $repoRoot $spotiflowTest) $repoRoot
+        if ($LASTEXITCODE -ne 0) { Add-Fail "Offline Spotiflow prediction or model ZIP verification failed." }
+    }
+}
+
 if ($Full -and $smokeReady) {
     Write-Host ""
     Write-Host "---- Full smoke tests ----"
-    $console = Join-Path $repoRoot 'QuPath-v0.7.0-Windows\QuPath-0.7.0 (console).exe'
+    $console = Join-Path $repoRoot 'QuPath-v0.7.1-Windows\QuPath-0.7.1 (console).exe'
     if (Test-Path -LiteralPath $console -PathType Leaf) {
         $env:QUPATH_BASE = $repoRoot
         $testFluoresfm = $fluoresfmReady -and $hasCuda
@@ -289,7 +289,6 @@ if ($Full -and $smokeReady) {
             script (Join-Path $repoRoot $smokeScript) | ForEach-Object { Write-Host $_; $_ }
         $exitCode = $LASTEXITCODE
         $markers = [ordered]@{
-            ABBA_SMOKE_OK = 'ABBA'
             CI_DECONVOLVE_SMOKE_OK = 'CI Deconvolve'
             CI_DENOISE_SMOKE_OK = 'CI Denoise'
             CI_SPECTRAL_UNMIXING_SMOKE_OK = 'CI Spectral Unmixing'
