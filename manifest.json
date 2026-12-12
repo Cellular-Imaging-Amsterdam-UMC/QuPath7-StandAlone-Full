@@ -1,13 +1,13 @@
 ﻿{
     "schemaVersion":  1,
-    "generatedAt":  "2026-12-12T17:05:22.6173025Z",
+    "generatedAt":  "2026-12-12T17:25:50.0283909Z",
     "platform":  "windows",
     "qupath":  {
                    "version":  "0.7.1",
                    "executablePresent":  true
                },
     "git":  {
-                "commit":  "539e58ccfa6009bd550fd6c7ecbd9784f76bef97"
+                "commit":  "508c75ddf91c87f137b22634d5683c4ff1f67b6d"
             },
     "extensions":  {
                        "catalog":  [
@@ -1039,9 +1039,9 @@
                                         "sha256":  "6c13c04175708bee75785cd851820c5044996b15edfdd1b91adbd8069af5f2f7"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-dl-segmentation-0.4.12.jar",
-                                        "bytes":  640421,
-                                        "sha256":  "fc6f452f1b75dda8286adc6b68b66a47f2b8b3ede9dc73ed9d3b9b5b4ac5d80c"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-dl-segmentation-0.4.13.jar",
+                                        "bytes":  655509,
+                                        "sha256":  "0b24494585365150c981447e83974c7fc9dbf57c5127d968f759a11e941da4ac"
                                     },
                                     {
                                         "path":  "QuPathExtensions/extensions/qupath-ci-hcs-ome-zarr-0.1.16.jar",

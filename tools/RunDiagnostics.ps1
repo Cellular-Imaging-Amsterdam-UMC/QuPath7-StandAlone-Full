@@ -167,7 +167,8 @@ Write-Host "---- Extension jars ----"
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 Test-ExpectedJar 'qupath-ci-dl-segmentation' 'CI DL Segmentation' 'qupath.ext.cidl.CiDeepLearningExtension' `
     -Resources @('qupath/ext/cidl/backend.py', 'qupath/ext/cidl/workspace.css', 'qupath/ext/cidl/WorkflowSegmentation.class',
-        'qupath/ext/cidl/ExpansionMethod.class', 'qupath/ext/cidl/PythonExpansion.class')
+        'qupath/ext/cidl/ExpansionMethod.class', 'qupath/ext/cidl/PythonExpansion.class',
+        'qupath/ext/cidl/IntensityMethod.class', 'qupath/ext/cidl/PythonIntensity.class')
 Test-ExpectedJar 'qupath-ci-pixel-classifier' 'CI Pixel Classifier' 'qupath.ext.cipixel.CiPixelClassifierExtension' `
     -Resources @('qupath/ext/cipixel/WorkflowPixels.class')
 Test-ExpectedJar 'qupath-ci-object-classifier' 'CI Object Classifier' 'qupath.ext.ciobjects.CIObjectClassifierExtension' `

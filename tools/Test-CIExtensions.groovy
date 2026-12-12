@@ -340,6 +340,9 @@ try {
                 def expansion = advanced?.content?.lookup('#cell-expansion-method')
                 assert !advanced.expanded && expansion?.value?.toString() == 'Automatic'
                 assert expansion.items*.toString() == ['Automatic', 'QuPath', 'Python']
+                def intensity = advanced.content.lookup('#intensity-method')
+                assert intensity?.value?.toString() == 'Automatic'
+                assert intensity.items*.toString() == ['Automatic', 'QuPath', 'Python']
                 def device = advanced?.content?.children?.find { it instanceof ComboBox && it.items.contains('CPU') }
                 assert device != null: 'Cellpose compute device setting is missing'
                 device.value = 'CPU'
