@@ -166,7 +166,8 @@ Write-Host ""
 Write-Host "---- Extension jars ----"
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 Test-ExpectedJar 'qupath-ci-dl-segmentation' 'CI DL Segmentation' 'qupath.ext.cidl.CiDeepLearningExtension' `
-    -Resources @('qupath/ext/cidl/backend.py', 'qupath/ext/cidl/workspace.css', 'qupath/ext/cidl/WorkflowSegmentation.class')
+    -Resources @('qupath/ext/cidl/backend.py', 'qupath/ext/cidl/workspace.css', 'qupath/ext/cidl/WorkflowSegmentation.class',
+        'qupath/ext/cidl/ExpansionMethod.class', 'qupath/ext/cidl/PythonExpansion.class')
 Test-ExpectedJar 'qupath-ci-pixel-classifier' 'CI Pixel Classifier' 'qupath.ext.cipixel.CiPixelClassifierExtension' `
     -Resources @('qupath/ext/cipixel/WorkflowPixels.class')
 Test-ExpectedJar 'qupath-ci-object-classifier' 'CI Object Classifier' 'qupath.ext.ciobjects.CIObjectClassifierExtension' `
@@ -228,6 +229,7 @@ checks = {
     'Cellpose-SAM and DINOv3': ('cellpose.models', 'dinov3.models.vision_transformer', 'transformers'),
     'StarDist PyTorch': ('cistardist_pytorch', 'stardist.geometry', 'onnx'),
     'InstanSeg': ('instanseg',),
+    'CI DL cell expansion': ('numpy', 'scipy.ndimage'),
     'Spotiflow': ('spotiflow.model',),
     'microSAM': ('micro_sam.util',),
     'CI Deconvolve': ('ci_deconvolve',),
