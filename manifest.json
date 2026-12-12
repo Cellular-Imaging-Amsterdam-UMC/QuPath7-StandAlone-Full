@@ -1,13 +1,13 @@
 ﻿{
     "schemaVersion":  1,
-    "generatedAt":  "2026-12-12T17:25:50.0283909Z",
+    "generatedAt":  "2026-12-12T17:39:42.2993437Z",
     "platform":  "windows",
     "qupath":  {
                    "version":  "0.7.1",
                    "executablePresent":  true
                },
     "git":  {
-                "commit":  "508c75ddf91c87f137b22634d5683c4ff1f67b6d"
+                "commit":  "b5b523f7f3e7af940228cc7894b6f26e1e24bee7"
             },
     "extensions":  {
                        "catalog":  [
@@ -1029,9 +1029,9 @@
                                         "sha256":  "e3c3b7a95b3210e8d87eb1b70a4c62b78b0c50c4db102c132d8699a724c9392d"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-deconvolve-0.4.5.jar",
-                                        "bytes":  121336,
-                                        "sha256":  "69a2d05f652f65eb2b7d5d557270ef84397a52da6c633c4c52214bb8786c4d3c"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-deconvolve-0.4.6.jar",
+                                        "bytes":  121976,
+                                        "sha256":  "8e982b54020954abfcafb90856ab697290cea3aab3a45b09b47d5d8b062e6617"
                                     },
                                     {
                                         "path":  "QuPathExtensions/extensions/qupath-ci-denoise-0.4.1.jar",
@@ -1064,9 +1064,9 @@
                                         "sha256":  "0b0aca35203a868f578e27b85cce9bf2d9f9a53a48b53cf6f9a0e96872a37503"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-pixel-classifier-0.3.3.jar",
-                                        "bytes":  188029,
-                                        "sha256":  "dbffcaa22b160251c2a3afd92081161c473a8dd4c248bea71119be43fd8fbc34"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-pixel-classifier-0.3.4.jar",
+                                        "bytes":  188030,
+                                        "sha256":  "f9495e282f18b3dff7e94ec09189251353e6fa1c9d86176be17a7a7425d49e3f"
                                     },
                                     {
                                         "path":  "QuPathExtensions/extensions/qupath-ci-spectral-unmixing-0.1.2.jar",

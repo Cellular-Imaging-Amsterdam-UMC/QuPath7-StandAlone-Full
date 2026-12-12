@@ -16,7 +16,7 @@ Open a chat with terminal access and paste the following prompt. [Full installat
 Install QuPath 7 Standalone Full for Windows on my computer. Read INSTALL_WITH_AI.md and README.md at https://github.com/Cellular-Imaging-Amsterdam-UMC/QuPath7-StandAlone-Full and follow the installation checklist. Ask for the destination and resolve CPU or CUDA before installing. Use the original release and model sources, keep the installation separate from existing projects, and verify it with RunDiagnostics.cmd before reporting the outcome.
 ```
 
-**CI Workflow v0.1.15**, **CI HCS v0.1.16**, **CI Confluence v0.1.0**, **CI OMERO v0.1.3**, **CI Analysis v0.5.9** and **CI MCP Server v0.1.2** are included, together with **CI DL Segmentation v0.4.13** and **CI Spectral Unmixing v0.1.2**. Open
+**CI Workflow v0.1.15**, **CI HCS v0.1.16**, **CI Confluence v0.1.0**, **CI OMERO v0.1.3**, **CI Analysis v0.5.9** and **CI MCP Server v0.1.2** are included, together with **CI Deconvolve v0.4.6**, **CI Pixel Classifier v0.3.4**, **CI DL Segmentation v0.4.13** and **CI Spectral Unmixing v0.1.2**. Open
 **Extensions → CI Workflow → Open Workflow…** to connect steps, or
 **Extensions → CI Analysis → Open Analysis…** to run a script. Use **Interactive Analysis…** or the **Interactive Analysis** workflow step to plot measurements.
 In **Project images → Choose images**, assign image groups such as Control and Treatment. The **Image group** column is available in QuPath measurement tables after a run and in CI Analysis scripts. Interactive Analysis can filter groups and compare them by classification.
