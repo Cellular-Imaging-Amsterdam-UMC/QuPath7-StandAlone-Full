@@ -16,9 +16,10 @@ Open a chat with terminal access and paste the following prompt. [Full installat
 Install QuPath 7 Standalone Full for Windows on my computer. Read INSTALL_WITH_AI.md and README.md at https://github.com/Cellular-Imaging-Amsterdam-UMC/QuPath7-StandAlone-Full and follow the installation checklist. Ask for the destination and resolve CPU or CUDA before installing. Use the original release and model sources, keep the installation separate from existing projects, and verify it with RunDiagnostics.cmd before reporting the outcome.
 ```
 
-**CI Workflow v0.1.14**, **CI HCS v0.1.16**, **CI Confluence v0.1.0**, **CI OMERO v0.1.3**, **CI Analysis v0.5.8** and **CI MCP Server v0.1.2** are included, together with **CI DL Segmentation v0.4.11** and **CI Spectral Unmixing v0.1.2**. Open
+**CI Workflow v0.1.15**, **CI HCS v0.1.16**, **CI Confluence v0.1.0**, **CI OMERO v0.1.3**, **CI Analysis v0.5.9** and **CI MCP Server v0.1.2** are included, together with **CI DL Segmentation v0.4.11** and **CI Spectral Unmixing v0.1.2**. Open
 **Extensions → CI Workflow → Open Workflow…** to connect steps, or
 **Extensions → CI Analysis → Open Analysis…** to run a script. Use **Interactive Analysis…** or the **Interactive Analysis** workflow step to plot measurements.
+In **Project images → Choose images**, assign image groups such as Control and Treatment. The **Image group** column is available in QuPath measurement tables after a run and in CI Analysis scripts. Interactive Analysis can filter groups and compare them by classification.
 Use **Measurements** for native shape and intensity features across all channels. **Extra Measurements** adds mask, intensity, overlap, spatial and colocalization values to the QuPath tables using the included Python environment.
 Connect the **Results** output to **Save Results** to export tables, plots and other results, with an optional PDF. The bundle includes CI MCP Server, CI Object Classifier,
 the workflow-enabled CI extensions, and the Python packages for PDF reports.
@@ -28,7 +29,7 @@ Connect **HCS Plate → Confluence** to measure cell coverage and review well cu
 
 The setup installs the official QuPath OMERO extension v0.2.6 and OMERO.java 5.6.17 with Ice. Sign in through **Extensions → OMERO → Browse server…**, then choose **Plates → Open OMERO plate…**. Use **Recent servers** to prefill the sign-in form with one of your five last-used addresses. Connect CI Analysis **Results** to **Send to OMERO** to attach PNG/SVG plots, CSV tables or logs to a plate or dataset. [CI OMERO documentation](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-omero)
 
-[CI Workflow release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-workflow/releases/tag/v0.1.14) · [CI Confluence release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-confluence/releases/tag/v0.1.0) · [CI OMERO release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-omero/releases/tag/v0.1.3) · [CI Analysis release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-analysis/releases/tag/v0.5.8)
+[CI Workflow release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-workflow/releases/tag/v0.1.15) · [CI Confluence release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-confluence/releases/tag/v0.1.0) · [CI OMERO release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-omero/releases/tag/v0.1.3) · [CI Analysis release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-analysis/releases/tag/v0.5.9)
 
 ### R for CI Analysis
 
