@@ -1,13 +1,13 @@
 ﻿{
     "schemaVersion":  1,
-    "generatedAt":  "2026-12-13T10:28:48.1289804Z",
+    "generatedAt":  "2026-12-13T10:51:25.5362415Z",
     "platform":  "windows",
     "qupath":  {
                    "version":  "0.7.1",
                    "executablePresent":  true
                },
     "git":  {
-                "commit":  "e310207d5b78be32194bb348d71b033e704d31ec"
+                "commit":  "4b98b45d56f48dde1e499b3945c354affd877a1b"
             },
     "extensions":  {
                        "catalog":  [
@@ -1029,14 +1029,14 @@
                                         "sha256":  "e3c3b7a95b3210e8d87eb1b70a4c62b78b0c50c4db102c132d8699a724c9392d"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-deconvolve-0.4.8.jar",
-                                        "bytes":  157756,
-                                        "sha256":  "113c06ef2caa4001ebbe6dec0bec8c4ac3f9ca0076e477640020c65778df5cd9"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-deconvolve-0.4.9.jar",
+                                        "bytes":  159701,
+                                        "sha256":  "b9bc93c6e1e96e3e0f8a7f5183c1a7ed5e154ca387f4eb5a5bf9e2cfdd05a11d"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-denoise-0.4.1.jar",
-                                        "bytes":  8584113,
-                                        "sha256":  "6c13c04175708bee75785cd851820c5044996b15edfdd1b91adbd8069af5f2f7"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-denoise-0.4.2.jar",
+                                        "bytes":  8590766,
+                                        "sha256":  "e3fe3ba30ba81efb7e287f2eaa5542cb3d0288a560356ad8666703ca74468f3a"
                                     },
                                     {
                                         "path":  "QuPathExtensions/extensions/qupath-ci-dl-segmentation-0.4.13.jar",
@@ -1079,9 +1079,9 @@
                                         "sha256":  "5eefca59150ea393f66be9c765835ba2a672f251e024f89fdb731d1a9c5a5a34"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-workflow-0.1.16.jar",
-                                        "bytes":  264382,
-                                        "sha256":  "32ca1db38bae5fc65b88af3559e9f7911992ebf2df5af3957fc51cccba36953c"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-workflow-0.1.17.jar",
+                                        "bytes":  264794,
+                                        "sha256":  "113af8464ff7ec4c19a5c99f9607042b191f95255e3929a922a1a4b56a6dd982"
                                     }
                                 ]
                    },
