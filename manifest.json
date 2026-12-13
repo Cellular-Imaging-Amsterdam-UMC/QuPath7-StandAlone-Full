@@ -1,13 +1,13 @@
 ﻿{
     "schemaVersion":  1,
-    "generatedAt":  "2026-12-13T10:51:25.5362415Z",
+    "generatedAt":  "2026-12-13T11:51:01.4815849Z",
     "platform":  "windows",
     "qupath":  {
                    "version":  "0.7.1",
                    "executablePresent":  true
                },
     "git":  {
-                "commit":  "4b98b45d56f48dde1e499b3945c354affd877a1b"
+                "commit":  "1ed2e1421e5820971ad0c0a94cfe515a99001e82"
             },
     "extensions":  {
                        "catalog":  [
@@ -1034,9 +1034,9 @@
                                         "sha256":  "b9bc93c6e1e96e3e0f8a7f5183c1a7ed5e154ca387f4eb5a5bf9e2cfdd05a11d"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-denoise-0.4.2.jar",
-                                        "bytes":  8590766,
-                                        "sha256":  "e3fe3ba30ba81efb7e287f2eaa5542cb3d0288a560356ad8666703ca74468f3a"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-denoise-0.4.3.jar",
+                                        "bytes":  8590819,
+                                        "sha256":  "ae4038b90e467d2c700e4567fd280f79a5583f13235fd084b9eab6b9e5ab727f"
                                     },
                                     {
                                         "path":  "QuPathExtensions/extensions/qupath-ci-dl-segmentation-0.4.13.jar",
@@ -1079,9 +1079,9 @@
                                         "sha256":  "5eefca59150ea393f66be9c765835ba2a672f251e024f89fdb731d1a9c5a5a34"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-workflow-0.1.17.jar",
-                                        "bytes":  264794,
-                                        "sha256":  "113af8464ff7ec4c19a5c99f9607042b191f95255e3929a922a1a4b56a6dd982"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-workflow-0.1.18.jar",
+                                        "bytes":  273955,
+                                        "sha256":  "e1de65e6508ef9c9aba3d058e1f5e6eedb2974fa420c0e1972274b1ab08f0605"
                                     }
                                 ]
                    },
@@ -1423,7 +1423,7 @@
                                                     "2026.6.17",
                                                     "7.7.0",
                                                     "3.4.7",
-                                                    "3.1.1",
+                                                    "3.1.2",
                                                     "0.4.1",
                                                     "8.4.2",
                                                     "3.1.2",
