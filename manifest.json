@@ -1,13 +1,13 @@
 ﻿{
     "schemaVersion":  1,
-    "generatedAt":  "2026-12-13T10:08:44.8826758Z",
+    "generatedAt":  "2026-12-13T10:28:48.1289804Z",
     "platform":  "windows",
     "qupath":  {
                    "version":  "0.7.1",
                    "executablePresent":  true
                },
     "git":  {
-                "commit":  "0b636f52603dbb8eb7e2448b951a9ba610dec076"
+                "commit":  "e310207d5b78be32194bb348d71b033e704d31ec"
             },
     "extensions":  {
                        "catalog":  [
@@ -1029,9 +1029,9 @@
                                         "sha256":  "e3c3b7a95b3210e8d87eb1b70a4c62b78b0c50c4db102c132d8699a724c9392d"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-deconvolve-0.4.7.jar",
-                                        "bytes":  157145,
-                                        "sha256":  "b7c527ad05e78f18ff05411925b8aa6a533adc16d373abf6f915fb8571c18392"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-deconvolve-0.4.8.jar",
+                                        "bytes":  157756,
+                                        "sha256":  "113c06ef2caa4001ebbe6dec0bec8c4ac3f9ca0076e477640020c65778df5cd9"
                                     },
                                     {
                                         "path":  "QuPathExtensions/extensions/qupath-ci-denoise-0.4.1.jar",
@@ -1423,7 +1423,7 @@
                                                     "2026.6.17",
                                                     "7.7.0",
                                                     "3.4.7",
-                                                    "3.1.0",
+                                                    "3.1.1",
                                                     "0.4.1",
                                                     "8.4.2",
                                                     "3.1.2",

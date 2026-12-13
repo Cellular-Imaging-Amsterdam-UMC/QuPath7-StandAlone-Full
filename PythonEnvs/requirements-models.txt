@@ -10,7 +10,7 @@ instanseg-torch==0.1.1
 spotiflow==0.6.5
 transformers==4.57.6
 dinov3 @ git+https://github.com/facebookresearch/dinov3.git@6876159a11b4df116f30f667f8c9888617df0751
-ci-deconvolve==3.1.0
+ci-deconvolve @ https://github.com/Cellular-Imaging-Amsterdam-UMC/cideconvolve/releases/download/ci-deconvolve-v3.1.1/ci_deconvolve-3.1.1-py3-none-any.whl#sha256=e32ebcdb376c6d7b838cb817713ab4e41ca228168467ce683b759c61b7f4c181
 ome-zarr==0.18.0
 numpy==2.0.2
 zarr==3.1.5
