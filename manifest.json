@@ -1,13 +1,13 @@
 ﻿{
     "schemaVersion":  1,
-    "generatedAt":  "2026-12-13T11:51:01.4815849Z",
+    "generatedAt":  "2026-12-13T14:48:07.5306554Z",
     "platform":  "windows",
     "qupath":  {
                    "version":  "0.7.1",
                    "executablePresent":  true
                },
     "git":  {
-                "commit":  "1ed2e1421e5820971ad0c0a94cfe515a99001e82"
+                "commit":  "371b288e8f80e9f97a772e439430d5b9440081a0"
             },
     "extensions":  {
                        "catalog":  [
@@ -1019,9 +1019,9 @@
                                         "sha256":  "9eef0ed06c151f66dd3271b70671ddcd9ac11ca39cdc3559b0d62cba9e12ed40"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-analysis-0.5.9.jar",
-                                        "bytes":  375068,
-                                        "sha256":  "2a47270ca9b5f3780d09aa47c154cd55dc30f8d803be4bb410d82144148d2665"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-analysis-0.5.10.jar",
+                                        "bytes":  375148,
+                                        "sha256":  "cd69ca3f1c334fac0f19f227ba395e1fe6d008f0f2ecb46d837c23d4ba994a7d"
                                     },
                                     {
                                         "path":  "QuPathExtensions/extensions/qupath-ci-confluence-0.1.0.jar",
@@ -1029,14 +1029,14 @@
                                         "sha256":  "e3c3b7a95b3210e8d87eb1b70a4c62b78b0c50c4db102c132d8699a724c9392d"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-deconvolve-0.4.9.jar",
-                                        "bytes":  159701,
-                                        "sha256":  "b9bc93c6e1e96e3e0f8a7f5183c1a7ed5e154ca387f4eb5a5bf9e2cfdd05a11d"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-deconvolve-0.4.10.jar",
+                                        "bytes":  160946,
+                                        "sha256":  "4d7b50b8a675eef68e363ca38baf0b43b5db16a9923fab8bae0fe7c8efecd4f4"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-denoise-0.4.3.jar",
-                                        "bytes":  8590819,
-                                        "sha256":  "ae4038b90e467d2c700e4567fd280f79a5583f13235fd084b9eab6b9e5ab727f"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-denoise-0.4.4.jar",
+                                        "bytes":  8591330,
+                                        "sha256":  "402ec6403cc040eceecdd9179e543832ceaf11de85b0d287b712254beb5313ed"
                                     },
                                     {
                                         "path":  "QuPathExtensions/extensions/qupath-ci-dl-segmentation-0.4.13.jar",
@@ -1044,9 +1044,9 @@
                                         "sha256":  "0b24494585365150c981447e83974c7fc9dbf57c5127d968f759a11e941da4ac"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-hcs-ome-zarr-0.1.16.jar",
-                                        "bytes":  352297,
-                                        "sha256":  "8aac5a68bc2fa15d74f7548ba1aee8e34fd1acdd790f6979c29679249f1a95d7"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-hcs-ome-zarr-0.1.17.jar",
+                                        "bytes":  360233,
+                                        "sha256":  "ea3f66bb59a7c8948b880663a250d4fc32151ab5a6084f639c8719aea0047234"
                                     },
                                     {
                                         "path":  "QuPathExtensions/extensions/qupath-ci-mcp-server-0.1.2.jar",
@@ -1069,9 +1069,9 @@
                                         "sha256":  "f9495e282f18b3dff7e94ec09189251353e6fa1c9d86176be17a7a7425d49e3f"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-spectral-unmixing-0.1.2.jar",
-                                        "bytes":  98087,
-                                        "sha256":  "269d4ff812807022c7b761fb2c7e166e099b67a04e41bca8df546e0b6060f896"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-spectral-unmixing-0.1.3.jar",
+                                        "bytes":  98166,
+                                        "sha256":  "63bed7c44f071311dcde6452cf5a6819c50e89f4e55a3debcfdfbf5ca2bcf1c3"
                                     },
                                     {
                                         "path":  "QuPathExtensions/extensions/qupath-ci-tools-0.4.1.jar",
@@ -1079,9 +1079,9 @@
                                         "sha256":  "5eefca59150ea393f66be9c765835ba2a672f251e024f89fdb731d1a9c5a5a34"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-workflow-0.1.18.jar",
-                                        "bytes":  273955,
-                                        "sha256":  "e1de65e6508ef9c9aba3d058e1f5e6eedb2974fa420c0e1972274b1ab08f0605"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-workflow-0.1.19.jar",
+                                        "bytes":  285027,
+                                        "sha256":  "ee0141cc57a54de8583aed1620e1575eb266b8bfa3ad2a37ee29547e7829625c"
                                     }
                                 ]
                    },
@@ -1216,11 +1216,15 @@
                                                  "ilpy",
                                                  "imagecodecs",
                                                  "ImageIO",
+                                                 "importlib_resources",
                                                  "in-n-out",
                                                  "instanseg-torch",
                                                  "ipykernel",
                                                  "ipython",
                                                  "ipython_pygments_lexers",
+                                                 "itkwasm",
+                                                 "itkwasm-downsample",
+                                                 "itkwasm-downsample-wasi",
                                                  "jedi",
                                                  "Jinja2",
                                                  "jmespath",
@@ -1266,6 +1270,7 @@
                                                  "natsort",
                                                  "nest-asyncio2",
                                                  "networkx",
+                                                 "ngff-zarr",
                                                  "npe2",
                                                  "numba",
                                                  "numcodecs",
@@ -1326,6 +1331,7 @@
                                                  "requests",
                                                  "resvg_py",
                                                  "rich",
+                                                 "rich-argparse",
                                                  "roifile",
                                                  "rpds-py",
                                                  "ruyaml",
@@ -1381,6 +1387,7 @@
                                                  "urllib3",
                                                  "vispy",
                                                  "wandb",
+                                                 "wasmtime",
                                                  "wcwidth",
                                                  "Werkzeug",
                                                  "wheel",
@@ -1423,7 +1430,7 @@
                                                     "2026.6.17",
                                                     "7.7.0",
                                                     "3.4.7",
-                                                    "3.1.2",
+                                                    "3.1.3",
                                                     "0.4.1",
                                                     "8.4.2",
                                                     "3.1.2",
@@ -1481,11 +1488,15 @@
                                                     "0.6.1",
                                                     "2026.3.6",
                                                     "2.37.3",
+                                                    "7.1.0",
                                                     "0.2.1",
                                                     "0.1.1",
                                                     "7.4.0",
                                                     "9.19.1",
                                                     "1.1.1",
+                                                    "1.0b201",
+                                                    "2.0.2",
+                                                    "2.0.2",
                                                     "0.20.1",
                                                     "3.1.6",
                                                     "1.1.0",
@@ -1531,6 +1542,7 @@
                                                     "8.4.0",
                                                     "1.7.4",
                                                     "3.6.1",
+                                                    "0.38.0",
                                                     "0.10.2",
                                                     "0.66.0",
                                                     "0.16.5",
@@ -1591,6 +1603,7 @@
                                                     "2.34.2",
                                                     "0.5.0",
                                                     "15.0.0",
+                                                    "1.8.0",
                                                     "2026.2.10",
                                                     "2026.9.1",
                                                     "0.91.0",
@@ -1646,6 +1659,7 @@
                                                     "2.7.0",
                                                     "0.17.0",
                                                     "0.28.0",
+                                                    "51.0.0",
                                                     "0.9.5",
                                                     "3.1.8",
                                                     "0.48.0",

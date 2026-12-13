@@ -174,7 +174,7 @@ Test-ExpectedJar 'qupath-ci-pixel-classifier' 'CI Pixel Classifier' 'qupath.ext.
 Test-ExpectedJar 'qupath-ci-object-classifier' 'CI Object Classifier' 'qupath.ext.ciobjects.CIObjectClassifierExtension' `
     -Resources @('qupath/ext/ciobjects/WorkflowObjects.class', 'META-INF/qupath-ci/skills/qupath-ci-object-classifier/SKILL.md')
 Test-ExpectedJar 'qupath-ci-workflow' 'CI Workflow' 'qupath.ext.ciworkflow.CIWorkflowExtension' `
-    -Resources @('qupath/ext/ciworkflow/graph/index.html', 'qupath/ext/ciworkflow/WorkflowRunDirectory.class')
+    -Resources @('qupath/ext/ciworkflow/graph/index.html', 'qupath/ext/ciworkflow/compact_ngff.py', 'qupath/ext/ciworkflow/WorkflowRunDirectory.class')
 Test-ExpectedJar 'qupath-ci-hcs-ome-zarr' 'CI HCS' 'qupath.ext.cihcs.CIHcsExtension' `
     -Resources @('qupath/ext/cihcs/HcsServerBuilder.class', 'qupath/ext/cihcs/WorkflowHcsPlate.class',
         'qupath/ext/cihcs/HcsPlateProvider.class', 'qupath/ext/cihcs/hcs.css')
@@ -234,6 +234,7 @@ checks = {
     'Spotiflow': ('spotiflow.model',),
     'microSAM': ('micro_sam.util',),
     'CI Deconvolve': ('ci_deconvolve',),
+    'Compact OME-Zarr': ('ngff_zarr', 'numcodecs', 'dask.array'),
     'CI Analysis PDF reports': ('reportlab', 'resvg_py'),
 }
 print('Python ' + sys.version.split()[0], flush=True)
