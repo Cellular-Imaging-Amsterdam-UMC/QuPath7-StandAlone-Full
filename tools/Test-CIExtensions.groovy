@@ -86,6 +86,11 @@ try {
             def classifier = extension('CI Object Classifier')
             def mcp = extension('CI MCP Server')
             onFx {
+                def guides = gui.getMenu('Extensions', false).items.findAll { it.properties.get('ci.guide') }
+                assert guides.size() >= 13
+                assert guides.every { it.items*.text.containsAll(['Open example Groovy script','Open documentation']) }
+                assert gui.toolBar.items.find { it.id == 'ci-quick-workflow' }
+                assert gui.toolBar.items.find { it.id == 'ci-quick-extensions' }
                 actionFrom(workflow, 'Open Workflow', 'qupath-ci-workflow')
                 actionFrom(analysis, 'Open Analysis', 'qupath-ci-analysis')
                 actionFrom(analysis, 'Export project data', 'qupath-ci-analysis')
@@ -115,6 +120,7 @@ try {
                 def root = opened.scene.root
                 root.applyCss()
                 root.layout()
+                assert !root.lookup('#analysis-output-tabs').tabs*.text.contains('Images')
                 def axis = root.lookup('#interactive-x')
                 assert axis != null: 'The histogram measurement selector is missing'
                 axis.value = 'Diagnostic intensity'
