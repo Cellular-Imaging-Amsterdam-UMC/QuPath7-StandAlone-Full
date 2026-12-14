@@ -1079,9 +1079,9 @@
                                         "sha256":  "5eefca59150ea393f66be9c765835ba2a672f251e024f89fdb731d1a9c5a5a34"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-workflow-0.1.19.jar",
-                                        "bytes":  285027,
-                                        "sha256":  "ee0141cc57a54de8583aed1620e1575eb266b8bfa3ad2a37ee29547e7829625c"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-workflow-0.1.20.jar",
+                                        "bytes":  286133,
+                                        "sha256":  "82e167f130f820335c8a0cdae4484fa72b33c15a75c2856c4a21be55484eabcf"
                                     }
                                 ]
                    },

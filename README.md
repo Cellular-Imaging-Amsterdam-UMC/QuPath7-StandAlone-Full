@@ -2,7 +2,7 @@
 
 This repository assembles QuPath 0.7.1, the CI extensions and scripts, and a shared Python 3.12 environment on your Windows computer. Download the QuPath runtime and model files from their original publishers. The launcher uses a dedicated QuPath preferences profile.
 
-CI Workflow uses `ngff-zarr==0.38.0` for [compact OME-Zarr storage](https://cellular-imaging-amsterdam-umc.github.io/qupath-ci-catalog/workflow.html#compact-storage). Allow temporary disk space for a second copy of the largest output during the final pass and check each step's `ngff-storage.log` for fallback messages.
+CI Workflow uses `ngff-zarr==0.38.0` for [compact OME-Zarr storage](https://cellular-imaging-amsterdam-umc.github.io/qupath-ci-catalog/workflow.html#compact-storage). Allow temporary disk space for a second copy of the largest output during the final pass and check each step's `ngff-storage.log` for fallback messages. HCS fields use Blosc Zstandard and up to four resolutions. Automatic 96 px plate thumbnails require a separate BIOMERO importer configuration on the server.
 
 ## Install on Windows
 
@@ -18,7 +18,7 @@ Open a chat with terminal access and paste the following prompt. [Full installat
 Install QuPath 7 Standalone Full for Windows on my computer. Read INSTALL_WITH_AI.md and README.md at https://github.com/Cellular-Imaging-Amsterdam-UMC/QuPath7-StandAlone-Full and follow the installation checklist. Ask for the destination and resolve CPU or CUDA before installing. Use the original release and model sources, keep the installation separate from existing projects, and verify it with RunDiagnostics.cmd before reporting the outcome.
 ```
 
-**CI Workflow v0.1.19**, **CI HCS v0.1.17**, **CI Confluence v0.1.0**, **CI OMERO v0.1.3**, **CI Analysis v0.5.10** and **CI MCP Server v0.1.2** are included, together with **CI Deconvolve v0.4.10**, **CI Pixel Classifier v0.3.4**, **CI DL Segmentation v0.4.13** and **CI Spectral Unmixing v0.1.3**. Open
+**CI Workflow v0.1.20**, **CI HCS v0.1.17**, **CI Confluence v0.1.0**, **CI OMERO v0.1.3**, **CI Analysis v0.5.10** and **CI MCP Server v0.1.2** are included, together with **CI Deconvolve v0.4.10**, **CI Pixel Classifier v0.3.4**, **CI DL Segmentation v0.4.13** and **CI Spectral Unmixing v0.1.3**. Open
 **Extensions → CI Workflow → Open Workflow…** to connect steps, or
 **Extensions → CI Analysis → Open Analysis…** to run a script. Use **Interactive Analysis…** or the **Interactive Analysis** workflow step to plot measurements.
 In **Project images → Choose images**, assign image groups such as Control and Treatment. The **Image group** column is available in QuPath measurement tables after a run and in CI Analysis scripts. Interactive Analysis can filter groups and compare them by classification.
@@ -32,7 +32,7 @@ Connect **HCS Plate → Confluence** to measure cell coverage and review well cu
 
 The setup installs the official QuPath OMERO extension v0.2.6 and OMERO.java 5.6.17 with Ice. Sign in through **Extensions → OMERO → Browse server…**, then choose **Plates → Open OMERO plate…**. Use **Recent servers** to prefill the sign-in form with one of your five last-used addresses. Connect CI Analysis **Results** to **Send to OMERO** to attach PNG/SVG plots, CSV tables or logs to a plate or dataset. [CI OMERO documentation](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-omero)
 
-[CI Workflow release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-workflow/releases/tag/v0.1.19) · [CI Confluence release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-confluence/releases/tag/v0.1.0) · [CI OMERO release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-omero/releases/tag/v0.1.3) · [CI Analysis release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-analysis/releases/tag/v0.5.10)
+[CI Workflow release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-workflow/releases/tag/v0.1.20) · [CI Confluence release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-confluence/releases/tag/v0.1.0) · [CI OMERO release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-omero/releases/tag/v0.1.3) · [CI Analysis release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-analysis/releases/tag/v0.5.10)
 
 ### R for CI Analysis
 
