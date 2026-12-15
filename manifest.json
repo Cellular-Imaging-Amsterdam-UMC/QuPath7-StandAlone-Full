@@ -1,13 +1,13 @@
 ﻿{
     "schemaVersion":  1,
-    "generatedAt":  "2026-12-14T18:11:42.7903101Z",
+    "generatedAt":  "2026-12-15T10:26:37.1020227Z",
     "platform":  "windows",
     "qupath":  {
                    "version":  "0.7.1",
                    "executablePresent":  true
                },
     "git":  {
-                "commit":  "e35037872af3969f72258ffd97383855f8a56f5a"
+                "commit":  "6f0bd853b029959b1ac73a1b7e44b102e485a160"
             },
     "extensions":  {
                        "catalog":  [
@@ -1019,9 +1019,9 @@
                                         "sha256":  "9eef0ed06c151f66dd3271b70671ddcd9ac11ca39cdc3559b0d62cba9e12ed40"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-analysis-0.5.12.jar",
-                                        "bytes":  384752,
-                                        "sha256":  "05dec16a68f2254a9020713957d542787273e15df725c81fa03c64f297650c88"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-analysis-0.5.13.jar",
+                                        "bytes":  392274,
+                                        "sha256":  "076d5a4ebf7e730b691ed8320e399417ae106c0b93b813449d012c73b2428afb"
                                     },
                                     {
                                         "path":  "QuPathExtensions/extensions/qupath-ci-confluence-0.1.1.jar",
@@ -1079,9 +1079,9 @@
                                         "sha256":  "ea2fc4100e94b00e772b20b31e5c8f69246f93118456ed9f483d1a954015e68d"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-workflow-0.1.26.jar",
-                                        "bytes":  372014,
-                                        "sha256":  "9e7684b3fe581f82bdcefc42886850f5d12aa1322653b6f17775ff7045e80aaf"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-workflow-0.1.27.jar",
+                                        "bytes":  384240,
+                                        "sha256":  "eb096ab757389939235560cfc4691dcc368759fbecea7bdd6c2335fec7fe6516"
                                     }
                                 ]
                    },
