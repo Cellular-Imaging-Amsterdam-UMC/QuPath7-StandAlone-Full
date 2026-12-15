@@ -1,13 +1,13 @@
 ﻿{
     "schemaVersion":  1,
-    "generatedAt":  "2026-12-15T12:52:43.7591959Z",
+    "generatedAt":  "2026-12-15T14:24:45.8289637Z",
     "platform":  "windows",
     "qupath":  {
                    "version":  "0.7.1",
                    "executablePresent":  true
                },
     "git":  {
-                "commit":  "496c945c2504731ecfc1879ebfcb8625237bef54"
+                "commit":  "084d87df4b801683c9bc7258ff3e5dfbfd6687a1"
             },
     "extensions":  {
                        "catalog":  [
@@ -1024,9 +1024,9 @@
                                         "sha256":  "076d5a4ebf7e730b691ed8320e399417ae106c0b93b813449d012c73b2428afb"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-confluence-0.1.1.jar",
-                                        "bytes":  93828,
-                                        "sha256":  "c98de0551391d699e2d8998ddaece42e31ddff374b8049c95d9036e74fec23ce"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-confluence-0.1.2.jar",
+                                        "bytes":  100310,
+                                        "sha256":  "52f251b5145c85368fe95613d92ae4f0597c0fd5b1ce799eae0a8f0d63526ce8"
                                     },
                                     {
                                         "path":  "QuPathExtensions/extensions/qupath-ci-deconvolve-0.4.11.jar",
@@ -1044,9 +1044,9 @@
                                         "sha256":  "bf58bf433c2fc8da019d4600518c952e74d472500bcd2cf6c1b3f38690e5297a"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-hcs-ome-zarr-0.1.19.jar",
-                                        "bytes":  366094,
-                                        "sha256":  "f31738b63559f96cfd9563a109d63ac7c2b9266596caf57dea3739e49e383220"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-hcs-ome-zarr-0.1.20.jar",
+                                        "bytes":  366647,
+                                        "sha256":  "0690535ed3900eec120f59c1387d8e00e5931f05781c450cf584abe4b8c64419"
                                     },
                                     {
                                         "path":  "QuPathExtensions/extensions/qupath-ci-mcp-server-0.1.3.jar",
@@ -1079,9 +1079,9 @@
                                         "sha256":  "ea2fc4100e94b00e772b20b31e5c8f69246f93118456ed9f483d1a954015e68d"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-workflow-0.1.31.jar",
-                                        "bytes":  422088,
-                                        "sha256":  "b40509dc85f90dae9312920ea3affea71071e6256c11b2b6d1d3a8e037dbaca5"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-workflow-0.1.32.jar",
+                                        "bytes":  424649,
+                                        "sha256":  "d3017cc81bbb96e4b00ac25bf27aed155681f1cd2ab0ea29923cebb3e6946b95"
                                     }
                                 ]
                    },
