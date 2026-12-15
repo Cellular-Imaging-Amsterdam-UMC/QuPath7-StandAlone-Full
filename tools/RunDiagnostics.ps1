@@ -171,6 +171,13 @@ Test-ExpectedJar 'qupath-ci-dl-segmentation' 'CI DL Segmentation' 'qupath.ext.ci
         'qupath/ext/cidl/IntensityMethod.class', 'qupath/ext/cidl/PythonIntensity.class')
 Test-ExpectedJar 'qupath-ci-pixel-classifier' 'CI Pixel Classifier' 'qupath.ext.cipixel.CiPixelClassifierExtension' `
     -Resources @('qupath/ext/cipixel/WorkflowPixels.class')
+Test-ExpectedJar 'qupath-ci-trackastra' 'CI Trackastra' 'qupath.ext.citrack.CITrackastraExtension' `
+    -Resources @('qupath/ext/citrack/WorkflowTracking.class', 'qupath/ext/citrack/link.py', 'META-INF/qupath-ci/skills/qupath-ci-trackastra/SKILL.md')
+foreach ($tracker in 'general_2d','ctc') {
+    foreach ($file in 'config.yaml','train_config.yaml','model.pt','download.json') {
+        Test-RequiredPath "models/trackastra/$tracker/$file" 'Trackastra asset' | Out-Null
+    }
+}
 Test-ExpectedJar 'qupath-ci-object-classifier' 'CI Object Classifier' 'qupath.ext.ciobjects.CIObjectClassifierExtension' `
     -Resources @('qupath/ext/ciobjects/WorkflowObjects.class', 'META-INF/qupath-ci/skills/qupath-ci-object-classifier/SKILL.md')
 Test-ExpectedJar 'qupath-ci-workflow' 'CI Workflow' 'qupath.ext.ciworkflow.CIWorkflowExtension' `
@@ -231,6 +238,7 @@ checks = {
     'StarDist PyTorch': ('cistardist_pytorch', 'stardist.geometry', 'onnx'),
     'InstanSeg': ('instanseg',),
     'CI DL cell expansion': ('numpy', 'scipy.ndimage'),
+    'Trackastra': ('trackastra.model', 'dask.array'),
     'Spotiflow': ('spotiflow.model',),
     'microSAM': ('micro_sam.util',),
     'CI Deconvolve': ('ci_deconvolve',),

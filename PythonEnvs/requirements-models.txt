@@ -8,6 +8,7 @@ stardist==0.9.2
 onnx==1.23.2
 instanseg-torch==0.1.1
 spotiflow==0.6.5
+trackastra==0.5.6
 transformers==4.57.6
 dinov3 @ git+https://github.com/facebookresearch/dinov3.git@6876159a11b4df116f30f667f8c9888617df0751
 ci-deconvolve @ https://github.com/Cellular-Imaging-Amsterdam-UMC/cideconvolve/releases/download/ci-deconvolve-v3.1.4/ci_deconvolve-3.1.4-py3-none-any.whl#sha256=833d4357e884c08f28b54a9d9ec262ab23bfd4f27f89444d506c7c15999daa62

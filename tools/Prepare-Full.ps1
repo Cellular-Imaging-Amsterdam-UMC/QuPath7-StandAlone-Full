@@ -89,5 +89,6 @@ Install-MicroSamModel 'vit_t_lm.pt' '32b92ab64959088878a1cc3e52b9b64aaa0ba4b24c9
     'https://huggingface.co/amorsi/micro-sam-vit-t-lm/resolve/main/model.pt'
 )
 & (Join-Path $PSScriptRoot 'Install-FluoResFMModels.ps1')
+& (Join-Path $PSScriptRoot 'Install-TrackastraModels.ps1')
 & (Join-Path $PSScriptRoot 'Update-QuPathExtensions.ps1')
 Write-Host '[PASS] Runtime and local model caches prepared.'
