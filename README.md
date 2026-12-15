@@ -22,7 +22,7 @@ Open a chat with terminal access and paste the following prompt. [Full installat
 Install QuPath 7 Standalone Full for Windows on my computer. Read INSTALL_WITH_AI.md and README.md at https://github.com/Cellular-Imaging-Amsterdam-UMC/QuPath7-StandAlone-Full and follow the installation checklist. Ask for the destination and resolve CPU or CUDA before installing. Use the original release and model sources, keep the installation separate from existing projects, and verify it with RunDiagnostics.cmd before reporting the outcome.
 ```
 
-**CI Workflow v0.1.32**, **CI HCS v0.1.20**, **CI Confluence v0.1.2**, **CI OMERO v0.1.4**, **CI Analysis v0.5.13** and **CI MCP Server v0.1.3** are included, together with **CI Deconvolve v0.4.11**, **CI Pixel Classifier v0.3.5**, **CI DL Segmentation v0.4.16** and **CI Spectral Unmixing v0.1.4**. Open
+**CI Workflow v0.1.33**, **CI HCS v0.1.20**, **CI Confluence v0.1.2**, **CI OMERO v0.1.4**, **CI Analysis v0.5.13** and **CI MCP Server v0.1.3** are included, together with **CI Deconvolve v0.4.11**, **CI Pixel Classifier v0.3.5**, **CI DL Segmentation v0.4.16** and **CI Spectral Unmixing v0.1.4**. Open
 **Extensions → CI Workflow → Open Workflow…** to connect steps, or
 **Extensions → CI Analysis → Open Analysis…** to run a script. Use **Interactive Analysis…** or the **Interactive Analysis** workflow step to plot measurements.
 In **Project images → Choose images**, assign image groups such as Control and Treatment. The **Image group** column is available in QuPath measurement tables after a run and in CI Analysis scripts. Interactive Analysis can filter groups and compare them by classification.
@@ -36,7 +36,7 @@ Connect **HCS Plate → Confluence** to measure cell coverage and review well cu
 
 The setup installs the official QuPath OMERO extension v0.2.6 and OMERO.java 5.6.17 with Ice. Sign in through **Extensions → OMERO → Browse server…**, then choose **Plates → Open OMERO plate…**. Use **Recent servers** to prefill the sign-in form with one of your five last-used addresses. Connect CI Analysis **Results** to **Send to OMERO** to attach PNG/SVG plots, CSV tables or logs to a plate or dataset. [CI OMERO documentation](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-omero)
 
-[CI Workflow release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-workflow/releases/tag/v0.1.32) · [CI Confluence release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-confluence/releases/tag/v0.1.2) · [CI OMERO release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-omero/releases/tag/v0.1.4) · [CI Analysis release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-analysis/releases/tag/v0.5.13)
+[CI Workflow release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-workflow/releases/tag/v0.1.33) · [CI Confluence release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-confluence/releases/tag/v0.1.2) · [CI OMERO release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-omero/releases/tag/v0.1.4) · [CI Analysis release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-analysis/releases/tag/v0.5.13)
 
 ### R for CI Analysis
 
