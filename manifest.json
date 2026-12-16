@@ -1,13 +1,13 @@
 {
     "schemaVersion":  1,
-    "generatedAt":  "2026-12-15T16:31:22.2152358Z",
+    "generatedAt":  "2026-12-16T12:24:45.9286946Z",
     "platform":  "windows",
     "qupath":  {
                    "version":  "0.7.1",
                    "executablePresent":  true
                },
     "git":  {
-                "commit":  "c758bb06d27cc10cd62956028c5b8775682c0f1b"
+                "commit":  "d0e8f41c7beb4af655c08e94e20e052116ae63e5"
             },
     "extensions":  {
                        "catalog":  [
@@ -1059,9 +1059,9 @@
                                         "sha256":  "b53d1e2e663eb2d19c3c18168db52db11194061394efffc51a42988a5bf8fbe4"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-omero-0.1.4.jar",
-                                        "bytes":  73706,
-                                        "sha256":  "f443d0d568eedc26c85f4f09a07dbec6bba3e323fdb61a648132fa10c71394f9"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-omero-0.1.5.jar",
+                                        "bytes":  73752,
+                                        "sha256":  "b76088671eebbe2a46a02f88ee00ad5bda469fbfac12309bd2e619882fd7277c"
                                     },
                                     {
                                         "path":  "QuPathExtensions/extensions/qupath-ci-pixel-classifier-0.3.5.jar",
@@ -1079,14 +1079,14 @@
                                         "sha256":  "ea2fc4100e94b00e772b20b31e5c8f69246f93118456ed9f483d1a954015e68d"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-trackastra-0.1.0.jar",
-                                        "bytes":  46145,
-                                        "sha256":  "4feb5c72babc38f182606df015533101cfc6d3abcb132a469a15f0f79d7d1fe6"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-trackastra-0.1.1.jar",
+                                        "bytes":  46411,
+                                        "sha256":  "bc962dd97ee82a14fe9e6dd05cd31969fcfe5cb374c062858e45d756ca6748c2"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-workflow-0.1.34.jar",
-                                        "bytes":  435076,
-                                        "sha256":  "2eeaf3f7e635bac560cfe03a8a63c7ab124dbb541835b697b5e65b29b14b9f10"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-workflow-0.1.35.jar",
+                                        "bytes":  443700,
+                                        "sha256":  "5a82ac0452a5b5603939f43281aa202b820f5371fedd1c3e9ee09bd8e48cd706"
                                     }
                                 ]
                    },
