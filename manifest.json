@@ -1,13 +1,13 @@
 {
     "schemaVersion":  1,
-    "generatedAt":  "2026-12-27T12:22:18.2301871Z",
+    "generatedAt":  "2026-12-27T13:46:16.1445940Z",
     "platform":  "windows",
     "qupath":  {
                    "version":  "0.7.1",
                    "executablePresent":  true
                },
     "git":  {
-                "commit":  "0db1c8df633099188f69a48b4baf4079aac50d61"
+                "commit":  "e2dfb05373e329c410abe622833005a51d0f567b"
             },
     "extensions":  {
                        "catalog":  [
@@ -1084,9 +1084,9 @@
                                         "sha256":  "bc962dd97ee82a14fe9e6dd05cd31969fcfe5cb374c062858e45d756ca6748c2"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-workflow-0.1.40.jar",
-                                        "bytes":  588491,
-                                        "sha256":  "2897a401d34122dc5d633634399dd3f8e0380c48497765aba6f36e4e00f7c104"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-workflow-0.1.41.jar",
+                                        "bytes":  592028,
+                                        "sha256":  "3161e1aa38e8f5714c4eab3a0eb8959e5acb249bf3d335afb8ff97094e356a55"
                                     }
                                 ]
                    },
