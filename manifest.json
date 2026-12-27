@@ -1,13 +1,13 @@
 {
     "schemaVersion":  1,
-    "generatedAt":  "2026-12-27T14:41:34.9131449Z",
+    "generatedAt":  "2026-12-27T16:20:29.6934689Z",
     "platform":  "windows",
     "qupath":  {
                    "version":  "0.7.1",
                    "executablePresent":  true
                },
     "git":  {
-                "commit":  "471875c032cb9dff0876e28233cb2fbef614370d"
+                "commit":  "1dcb693e397743d31514c4e2a21d4c0c9781c4a6"
             },
     "extensions":  {
                        "catalog":  [
@@ -1039,14 +1039,14 @@
                                         "sha256":  "c70da84781d6c13d21c8c8ad00c58b51636981cea66208e8654ce7801a1ba11c"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-dl-segmentation-0.4.16.jar",
-                                        "bytes":  676359,
-                                        "sha256":  "bf58bf433c2fc8da019d4600518c952e74d472500bcd2cf6c1b3f38690e5297a"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-dl-segmentation-0.4.17.jar",
+                                        "bytes":  677815,
+                                        "sha256":  "dba23b6766e2bec1a40adad6acebc40112497ba73cf658e5b7401feb60e5f07e"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-hcs-ome-zarr-0.1.20.jar",
-                                        "bytes":  366647,
-                                        "sha256":  "0690535ed3900eec120f59c1387d8e00e5931f05781c450cf584abe4b8c64419"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-hcs-ome-zarr-0.1.21.jar",
+                                        "bytes":  367231,
+                                        "sha256":  "c02bc2cdd50cf577f6612b069f9fd0579e05ce1468d47153d97b1d4ff42cd8a3"
                                     },
                                     {
                                         "path":  "QuPathExtensions/extensions/qupath-ci-mcp-server-0.1.4.jar",
@@ -1069,9 +1069,9 @@
                                         "sha256":  "9404e796ff9c5f3a220abdd32c721dad3c42a6837a0c989dff062f1258e6cac9"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-spectral-unmixing-0.1.5.jar",
-                                        "bytes":  107290,
-                                        "sha256":  "a898beb2c2ca14cf606f7a73d9babf552a0410a02cae21a9ef2a80de27fc6b14"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-spectral-unmixing-0.1.6.jar",
+                                        "bytes":  110199,
+                                        "sha256":  "ba9f881a889f29e9eb0087140fed5db7009f664d1e48ba9a20e55bef268a7585"
                                     },
                                     {
                                         "path":  "QuPathExtensions/extensions/qupath-ci-tools-0.4.2.jar",
@@ -1079,14 +1079,14 @@
                                         "sha256":  "ea2fc4100e94b00e772b20b31e5c8f69246f93118456ed9f483d1a954015e68d"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-trackastra-0.1.1.jar",
-                                        "bytes":  46411,
-                                        "sha256":  "bc962dd97ee82a14fe9e6dd05cd31969fcfe5cb374c062858e45d756ca6748c2"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-trackastra-0.1.2.jar",
+                                        "bytes":  47455,
+                                        "sha256":  "ba41b530bddcb24aa78280377f55ae22211d50e5a3dc843c0e80373ea016ed55"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-workflow-0.1.44.jar",
-                                        "bytes":  609423,
-                                        "sha256":  "9e767d76e75a5367e636fc138becf4d633f1bcfea90470333834ed840cb068ad"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-workflow-0.1.45.jar",
+                                        "bytes":  639093,
+                                        "sha256":  "1583e3ac43c2913f5c844e89173032f488794c1c1679702c3d299d5e538f50da"
                                     }
                                 ]
                    },
