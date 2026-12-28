@@ -1,13 +1,13 @@
 {
     "schemaVersion":  1,
-    "generatedAt":  "2026-12-27T17:52:08.3404539Z",
+    "generatedAt":  "2026-12-28T16:44:11.3089347Z",
     "platform":  "windows",
     "qupath":  {
                    "version":  "0.7.1",
                    "executablePresent":  true
                },
     "git":  {
-                "commit":  "c3740943848dc386c15827a32a060150385b2485"
+                "commit":  "3fa056768ea4f07b953dee80279da00e5f00c9c4"
             },
     "extensions":  {
                        "catalog":  [
@@ -1019,9 +1019,9 @@
                                         "sha256":  "9eef0ed06c151f66dd3271b70671ddcd9ac11ca39cdc3559b0d62cba9e12ed40"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-analysis-0.5.15.jar",
-                                        "bytes":  396098,
-                                        "sha256":  "4563b8c83a899f64036224987a87db1c872915c46336c14cdbbe5b98ddc9ef7b"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-analysis-0.5.16.jar",
+                                        "bytes":  480835,
+                                        "sha256":  "37a83df4930bf72a2fb72a6327ecdf0b15ae91a8d3a91031317927056e38d34b"
                                     },
                                     {
                                         "path":  "QuPathExtensions/extensions/qupath-ci-confluence-0.1.2.jar",
@@ -1042,6 +1042,11 @@
                                         "path":  "QuPathExtensions/extensions/qupath-ci-dl-segmentation-0.4.18.jar",
                                         "bytes":  688066,
                                         "sha256":  "24f1ec7c13883e8cde50de21b074a3bf71d90da4acee41601b2eec6ae5853439"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-drift-correction-0.1.0.jar",
+                                        "bytes":  105371,
+                                        "sha256":  "5e6cd2527e46447499f6d4579e8756280af9783af1d6935f9d640400d801b684"
                                     },
                                     {
                                         "path":  "QuPathExtensions/extensions/qupath-ci-hcs-ome-zarr-0.1.22.jar",
@@ -1084,9 +1089,9 @@
                                         "sha256":  "ba41b530bddcb24aa78280377f55ae22211d50e5a3dc843c0e80373ea016ed55"
                                     },
                                     {
-                                        "path":  "QuPathExtensions/extensions/qupath-ci-workflow-0.1.46.jar",
-                                        "bytes":  639576,
-                                        "sha256":  "90eef8af8670b83f91422e0c351c77e6fc031e411839612c9c40549748ab8d5e"
+                                        "path":  "QuPathExtensions/extensions/qupath-ci-workflow-0.1.47.jar",
+                                        "bytes":  707336,
+                                        "sha256":  "535d074488f2c02bb52ee4e6e3421d3367935c3cfad52a3c7154ab415646e639"
                                     }
                                 ]
                    },

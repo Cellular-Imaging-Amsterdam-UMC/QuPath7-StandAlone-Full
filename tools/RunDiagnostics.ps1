@@ -180,8 +180,11 @@ foreach ($tracker in 'general_2d','ctc') {
 }
 Test-ExpectedJar 'qupath-ci-object-classifier' 'CI Object Classifier' 'qupath.ext.ciobjects.CIObjectClassifierExtension' `
     -Resources @('qupath/ext/ciobjects/WorkflowObjects.class', 'META-INF/qupath-ci/skills/qupath-ci-object-classifier/SKILL.md')
+Test-ExpectedJar 'qupath-ci-drift-correction' 'CI Drift Correction' 'qupath.ext.cidrift.CIDriftCorrectionExtension' `
+    -Resources @('qupath/ext/cidrift/WorkflowDriftCorrection.class', 'META-INF/qupath-ci/skills/qupath-ci-drift-correction/SKILL.md')
 Test-ExpectedJar 'qupath-ci-workflow' 'CI Workflow' 'qupath.ext.ciworkflow.CIWorkflowExtension' `
-    -Resources @('qupath/ext/ciworkflow/graph/index.html', 'qupath/ext/ciworkflow/compact_ngff.py', 'qupath/ext/ciworkflow/WorkflowRunDirectory.class')
+    -Resources @('qupath/ext/ciworkflow/graph/index.html', 'qupath/ext/ciworkflow/compact_ngff.py', 'qupath/ext/ciworkflow/WorkflowRunDirectory.class',
+        'qupath/ext/ciworkflow/WorkflowMeasureFrames.class', 'qupath/ext/ciworkflow/WorkflowCompareSegmentations.class')
 Test-ExpectedJar 'qupath-ci-hcs-ome-zarr' 'CI HCS' 'qupath.ext.cihcs.CIHcsExtension' `
     -Resources @('qupath/ext/cihcs/HcsServerBuilder.class', 'qupath/ext/cihcs/WorkflowHcsPlate.class',
         'qupath/ext/cihcs/HcsPlateProvider.class', 'qupath/ext/cihcs/hcs.css')
@@ -189,7 +192,9 @@ Test-ExpectedJar 'qupath-ci-omero' 'CI OMERO' 'qupath.ext.ciomero.CIOmeroExtensi
     -Resources @('qupath/ext/ciomero/WorkflowOmeroResults.class', 'META-INF/services/qupath.ext.cihcs.HcsPlateProvider')
 Test-ExpectedJar 'qupath-ci-analysis' 'CI Analysis' 'qupath.ext.cianalysis.CIAnalysisExtension' `
     -Resources @('qupath/ext/cianalysis/SaveResults.class', 'qupath/ext/cianalysis/results-report.py',
-        'qupath/ext/cianalysis/WorkflowInteractiveAnalysis.class', 'qupath/ext/cianalysis/interactive-charts.py')
+        'qupath/ext/cianalysis/WorkflowInteractiveAnalysis.class', 'qupath/ext/cianalysis/interactive-charts.py',
+        'qupath/ext/cianalysis/WorkflowPlateAnalysis.class', 'qupath/ext/cianalysis/WorkflowTrackAnalysis.class',
+        'qupath/ext/cianalysis/plate-analysis.py', 'qupath/ext/cianalysis/track-analysis.py', 'qupath/ext/cianalysis/workflow-report.py')
 Test-ExpectedJar 'qupath-ci-mcp-server' 'CI MCP Server' 'qupath.ext.cimcp.CIMcpServer'
 Test-ExpectedJar 'qupath-extension-stardist' 'StarDist'
 Test-ExpectedJar 'qupath-ci-deconvolve' 'CI Deconvolve' 'qupath.ext.cideconvolve.CIDeconvolveExtension' `

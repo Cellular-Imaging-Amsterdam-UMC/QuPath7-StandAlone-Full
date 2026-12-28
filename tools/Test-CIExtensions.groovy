@@ -82,6 +82,7 @@ try {
     def tests = [
         CI_WORKFLOW_BUNDLE_SMOKE_OK: {
             def workflow = extension('CI Workflow')
+            def drift = extension('CI Drift Correction')
             def analysis = extension('CI Analysis')
             def classifier = extension('CI Object Classifier')
             def mcp = extension('CI MCP Server')
@@ -93,6 +94,9 @@ try {
                 assert gui.toolBar.items.find { it.id == 'ci-quick-extensions' }
                 actionFrom(workflow, 'Open Workflow', 'qupath-ci-workflow')
                 actionFrom(analysis, 'Open Analysis', 'qupath-ci-analysis')
+                actionFrom(analysis, 'Plate Analysis', 'qupath-ci-analysis')
+                actionFrom(analysis, 'Track Analysis', 'qupath-ci-analysis')
+                actionFrom(drift, 'Correct Drift', 'qupath-ci-drift-correction')
                 actionFrom(analysis, 'Export project data', 'qupath-ci-analysis')
                 actionFrom(classifier, 'Apply Object Classifier', 'qupath-ci-object-classifier')
                 actionFrom(mcp, 'Local MCP', 'qupath-ci-mcp-server')
@@ -158,7 +162,7 @@ try {
                 }
                 def expected = [
                     'CI Confluence', 'CI Deconvolve', 'CI Denoise', 'CI Deep Learning Segmentation',
-                    'CI HCS', 'CI OMERO', 'CI Pixel Classifier', 'CI Spectral Unmixing', 'CI Tools'
+                    'CI Drift Correction', 'CI HCS', 'CI OMERO', 'CI Pixel Classifier', 'CI Spectral Unmixing', 'CI Tools', 'CI Trackastra'
                 ]
                 def start = names.indexOf(expected.first())
                 assert names.drop(start).take(expected.size()) == expected:
