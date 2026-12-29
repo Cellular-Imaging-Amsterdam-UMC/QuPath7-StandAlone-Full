@@ -1,0 +1,13 @@
+# CPU inference only. Do not mix the PyTorch CUDA index into this environment.
+-c requirements.lock
+torch @ https://download-r2.pytorch.org/whl/cpu/torch-2.12.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=ae4bb28409f5370852bd71af221066236c38d647f780d9b0a7240c330a9c12df
+torchvision @ https://download-r2.pytorch.org/whl/cpu/torchvision-0.27.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=8428615cca9065fa64f01f804c57d890e3aec240292ecfd22a25de6fb50e0ee9
+cellpose==4.3
+cellpose3_legacy @ https://github.com/Cellular-Imaging-Amsterdam-UMC/cellpose3_legacy/archive/5789ad61c99a9e2fc8ea0a404f92d6ea1a6a9cd1.tar.gz#sha256=ca03ca89dfe5bbf56db9dcfc87eec6e1b4d4a95f4ae2f97409bda44542e83e97
+instanseg-torch==0.1.2
+cistardist-pytorch==0.4.1
+stardist==0.9.2
+opencv-python-headless==5.1.0.95
+spotiflow==0.6.5
+trackastra==0.5.6
+ci-deconvolve @ https://github.com/Cellular-Imaging-Amsterdam-UMC/cideconvolve/releases/download/ci-deconvolve-v3.1.4/ci_deconvolve-3.1.4-py3-none-any.whl#sha256=833d4357e884c08f28b54a9d9ec262ab23bfd4f27f89444d506c7c15999daa62

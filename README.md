@@ -8,6 +8,10 @@ The QuPath toolbar includes **CI Workflow** and **CI Extensions**. Use the grid 
 
 For [script-free object assignment](https://cellular-imaging-amsterdam-umc.github.io/qupath-ci-catalog/workflow.html#object-assignment), connect two CI DL Segmentation steps to Extra Measurements and route Measurements to Interactive Analysis for group percentages and plate heatmaps. Each Python model is loaded once per step for multi-image runs.
 
+## Headless CI Workflow
+
+[Build and test the Linux container with Docker Compose](docker/README.md) to run CI Workflow on local OME-Zarr images or plates without a desktop session. The same image can serve as the runtime for a Bilayers job on a Slurm worker. Model files stay on the worker or in an approved workflow bundle.
+
 ## Install on Windows
 
 1. Clone this repository into a folder where you can write files. Use the [Codex or Claude Code installation prompt](INSTALL_WITH_AI.md) for a guided installation from official sources, or follow its checklist in PowerShell.

@@ -1,0 +1,26 @@
+services:
+  qupath:
+    platform: linux/amd64
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: ${QUPATH_PROFILE:-cpu}
+    image: ${QUPATH_IMAGE:-local/qupath-ci-workflow:0.1.52}
+    command: ["--check"]
+    user: "${QUPATH_UID:-10001}:${QUPATH_GID:-10001}"
+    init: true
+    read_only: true
+    network_mode: none
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs:
+      - "/tmp:rw,exec,nosuid,nodev,size=${QUPATH_TMP_SIZE:-2g}"
+    environment:
+      - QUPATH_CI_BILAYERS
+      - QUPATH_CI_ANIMATION
+      - QUPATH_CI_STATUS
+      - SLURM_CPUS_PER_TASK
+    volumes:
+      - "${QUPATH_INPUT:-./docker/work/input}:/input:ro"
+      - "${QUPATH_OUTPUT:-./docker/work/output}:/output"
+      - "${QUPATH_MODELS:-./models}:/opt/qupath-ci/models:ro"

@@ -1,0 +1,89 @@
+#!/usr/local/bin/python3 -I
+"""Run the QuPath CI engine once with writable, per-job caches."""
+from pathlib import Path
+import os
+import signal
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path("/opt/qupath-ci")
+MAIN = "qupath.ext.ciworkflow.HeadlessWorkflow"
+
+
+def main(args):
+    if args in (["--help"], ["-h"]):
+        print("""qupath-ci <workflow.json> <empty-project-directory> [image.ome.zarr ...]
+  Pass image directories for Project images. Plate-only workflows use the paths in the JSON.
+  Only run trusted workflows. Use the Bilayers adapter for .ciworkflow.zip bundles.
+
+  --check         Check the engine and analysis dependencies
+  --check-models  Also import the CPU inference backends (cpu build)
+  --smoke         Test a synthetic OME-Zarr workflow in scratch space
+  --help          Show this help
+""")
+        return 0
+    with tempfile.TemporaryDirectory(prefix="qupath-ci-", dir=os.getenv("TMPDIR") or "/tmp") as work:
+        env = os.environ.copy()
+        for key in ["PYTHONPATH", "PYTHONHOME", "CLASSPATH"]:
+            env.pop(key, None)
+        env.update(HOME=work, TMPDIR=work, XDG_CACHE_HOME=f"{work}/cache",
+                   NUMBA_CACHE_DIR=f"{work}/numba", MPLCONFIGDIR=f"{work}/mpl",
+                   TORCHINDUCTOR_CACHE_DIR=f"{work}/torchinductor", TORCH_HOME=f"{work}/torch",
+                   QUPATH_BASE=str(ROOT), QUPATH_FULL_PYTHON=sys.executable)
+        # Native library extraction and Java user preferences must not require
+        # a writable image, passwd entry or mapped host home.
+        command = [
+            "/opt/java/openjdk/bin/java",
+            "-Djava.awt.headless=true", "--enable-native-access=ALL-UNNAMED",
+            f"-Djava.io.tmpdir={work}", f"-Duser.home={work}",
+            f"-Djava.util.prefs.userRoot={work}/prefs",
+            f"-Dorg.bytedeco.javacpp.cachedir={work}/javacpp",
+            "-XX:MaxRAMPercentage=50", "-XX:ActiveProcessorCount=" +
+            str(max(1, int(env.get("SLURM_CPUS_PER_TASK") or min(4, len(os.sched_getaffinity(0)))))),
+            "-cp", f"{ROOT}/app/*:{ROOT}/QuPathExtensions/extensions/*", MAIN, *args,
+        ]
+        if args == ["--smoke"]:
+            return subprocess.call([sys.executable, "-I", ROOT / "bin/smoke.py"], env=env)
+        if args in (["--check"], ["--check-models"]):
+            env.pop("QUPATH_CI_STATUS", None)
+            os.environ.clear()
+            os.environ.update(env)
+            import importlib.util
+            for key in ["numpy", "tifffile", "zarr", "numcodecs", "ngff_zarr", "matplotlib", "pandas"]:
+                mod = importlib.import_module(key)
+                print(key, getattr(mod, "__version__", "OK"), flush=True)
+            if args == ["--check-models"]:
+                if importlib.util.find_spec("torch") is None:
+                    print("Build with QUPATH_PROFILE=cpu for model support.", file=sys.stderr)
+                    return 1
+                for key in ["torch", "torchvision", "cellpose3_legacy.models", "cellpose.models",
+                            "instanseg", "cistardist_pytorch", "spotiflow.model", "trackastra.model",
+                            "ci_deconvolve.cli"]:
+                    mod = importlib.import_module(key)
+                    print(key, getattr(mod, "__version__", "OK"), flush=True)
+                if importlib.import_module("torch").version.cuda is not None:
+                    raise RuntimeError("The CPU profile requires a CPU-only PyTorch wheel.")
+            result = subprocess.run(command[:-1], env=env, capture_output=True, text=True)
+            if result.returncode != 2 or "Usage:" not in result.stderr + result.stdout:
+                sys.stderr.write(result.stdout + result.stderr)
+                return 1
+            jar, = (ROOT / "QuPathExtensions/extensions").glob("qupath-ci-workflow-*.jar")
+            print(jar.name, "engine OK")
+            return 0
+        process = subprocess.Popen(command, env=env, start_new_session=True)
+
+        def forward(signum, _frame):
+            try:
+                os.killpg(process.pid, signum)
+            except ProcessLookupError:
+                pass  # The worker may have finished before delivery.
+
+        signal.signal(signal.SIGTERM, forward)
+        signal.signal(signal.SIGINT, forward)
+        code = process.wait()
+        return code if code >= 0 else 128 - code
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -1,0 +1,10 @@
+**
+!docker/Dockerfile
+!docker/requirements.lock
+!docker/models.lock
+!docker/qupath-ci
+!docker/smoke.py
+!QuPathExtensions/extensions/qupath-ci-*.jar
+QuPathExtensions/extensions/qupath-ci-denoise-*.jar
+QuPathExtensions/extensions/qupath-ci-mcp-server-*.jar
+QuPathExtensions/extensions/qupath-ci-omero-*.jar
